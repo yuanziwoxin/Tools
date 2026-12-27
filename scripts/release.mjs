@@ -190,7 +190,7 @@ function commitNotes(tool, version, tag) {
   return log
     .split(/\r?\n/)
     .map((line) => line.trim())
-    .filter(Boolean)
+    .filter((line) => line && !/^- chore\(release\):/.test(line))
     .join('\n');
 }
 
