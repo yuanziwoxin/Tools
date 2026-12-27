@@ -63,7 +63,7 @@ node scripts/build.mjs --check  # 只校验 dist/ 与 src/ 是否一致，不写
 │  ├─ scripts/build.mjs      构建脚本：src/ → dist/
 │  ├─ dist/mind-map.html     已提交的单文件产物
 │  ├─ tests/                 构建可复现性与结构检查
-│  ├─ docs/en、docs/zh-CN    使用手册与能力全景图；docs/prototypes
+│  ├─ docs/en、docs/zh-CN    使用手册、能力全景图与归档的 1.0.0 之前历史变更日志；docs/prototypes
 │  ├─ assets/screenshots/    界面截图
 │  ├─ examples/              示例 .xmind 导图
 │  ├─ README.md / README.zh-CN.md
@@ -80,6 +80,7 @@ node scripts/build.mjs --check  # 只校验 dist/ 与 src/ 是否一致，不写
 │  ├─ scripts/build.mjs      构建脚本：src/ → dist/
 │  ├─ dist/schedule-manager.html  已提交的单文件产物
 │  ├─ tests/                 构建可复现性与结构检查
+│  ├─ docs/en、docs/zh-CN    归档的 0.1.0 之前历史变更日志
 │  ├─ README.md / README.zh-CN.md
 │  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ tmp/                      本地临时目录（已忽略，不入库）

@@ -102,6 +102,9 @@ schedule-manager/
 ├─ scripts/build.mjs            ← 构建脚本：src/ → dist/schedule-manager.html
 ├─ dist/schedule-manager.html   ← 已提交的单文件产物，供直接下载
 ├─ tests/build.test.mjs         ← 构建可复现性与结构检查（CI 运行）
+├─ docs/
+│  ├─ en/CHANGELOG-history.md   ← 归档的 0.1.0 之前历史轮次记录（English）
+│  └─ zh-CN/CHANGELOG-history.md ← 归档的 0.1.0 之前历史轮次记录（简体中文）
 ├─ README.md / README.zh-CN.md
 ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
 └─ VERSION                      ← 版本号唯一事实来源
@@ -150,25 +153,15 @@ node --test tests/*.test.mjs
 
 ---
 
-## 📋 版本历史（摘要）
+## 📋 更新日志
 
-> 自 2026-12-27 起，版本号按仓库统一的语义化版本规范从 **v0.1.0** 重新计数；下表 `v1.0`–`v2.52` 为保留的历史轮次编号，正式版本记录见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)。
-
-| 版本 | 主要变化 |
-| --- | --- |
-| v1.0 | 初版：7 视图单文件日程工具 |
-| v2.0 | 双入口（个人/团队）、日历三级下钻、Markdown + Excel 导出 |
-| v2.11 | 自动备份、源码拆分构建、周报/月报、甘特拖拽、依赖与阻塞链、回收站、全局搜索 |
-| v2.22–v2.30 | 重复日程、目标体系、桌面推送、统计趋势、工时计时器、数据体检、导入合并 |
-| v2.31–v2.42 | 存储配额诊断、真实完成时间、日程例外、.ics 导出、批量操作、快捷键与撤销、依赖连线、打印样式、可访问性 |
-| v2.46–v2.48 | 「本期截止 · 开始于更早」旁路区（视图 + 首页）、周报/月报双归期口径 |
-| v2.49–v2.52 | 视觉层级打磨：标题成为行内唯一主角、紧急度徽标四档按紧急度由深到浅、区块标题退到路标层、徽标统一宽度 |
+正式版本记录见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)；`0.1.0` 之前的轮次编号（`v1.0`–`v2.52`）归档在 [docs/zh-CN/CHANGELOG-history.md](docs/zh-CN/CHANGELOG-history.md)。
 
 ---
 
 ## 🗺 路线图
 
-**已完成**：备份恢复、甘特图、依赖链、回收站、搜索标签、重复日程、目标体系、桌面推送、统计趋势、批量操作、快捷键、.ics、可访问性等（详见版本历史）。
+**已完成**：备份恢复、甘特图、依赖链、回收站、搜索标签、重复日程、目标体系、桌面推送、统计趋势、批量操作、快捷键、.ics、可访问性等（详见 [更新日志](CHANGELOG.zh-CN.md) 与[历史版本记录](docs/zh-CN/CHANGELOG-history.md)）。
 
 **远期可选（P3）**：云端同步（对象存储 / WebDAV，保持本地优先）、PWA 离线缓存、导出文件口令加密、时刻粒度、深色模式。
 

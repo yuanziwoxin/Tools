@@ -63,3 +63,21 @@ test('documentation is organised in English and Chinese folders', () => {
   assert.ok(existsSync(join(ROOT, 'docs', 'en', 'feature-map.svg')));
   assert.ok(existsSync(join(ROOT, 'docs', 'zh-CN', 'feature-map.svg')));
 });
+
+test('pre-1.0.0 iteration history is archived under docs/', () => {
+  const en = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8');
+  const zh = readFileSync(join(ROOT, 'CHANGELOG.zh-CN.md'), 'utf8');
+  const cases = [
+    ['en', en, 'docs/en/CHANGELOG-history.md'],
+    ['zh-CN', zh, 'docs/zh-CN/CHANGELOG-history.md'],
+  ];
+  for (const [lang, changelog, link] of cases) {
+    const file = join(ROOT, 'docs', lang, 'CHANGELOG-history.md');
+    assert.ok(existsSync(file), `docs/${lang}/CHANGELOG-history.md should exist`);
+    const history = readFileSync(file, 'utf8');
+    assert.match(history, /^## v72\b/m, 'archived history should start with round v72');
+    assert.match(history, /^## v1\b/m, 'archived history should end with round v1');
+    assert.ok(changelog.includes(link), `CHANGELOG should link to ${link}`);
+    assert.doesNotMatch(changelog, /^## v\d+/m, 'main changelog should only contain SemVer sections');
+  }
+});

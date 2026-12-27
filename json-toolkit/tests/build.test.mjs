@@ -56,3 +56,13 @@ test('bilingual README files link to each other', () => {
   assert.ok(en.includes('README.zh-CN.md'));
   assert.ok(zh.includes('(README.md)'));
 });
+
+test('changelog is a single complete 0.1.0 record', () => {
+  for (const file of ['CHANGELOG.md', 'CHANGELOG.zh-CN.md']) {
+    const text = readFileSync(join(ROOT, file), 'utf8');
+    const headings = text.split(/\r?\n/).filter((line) => /^##\s+/.test(line));
+    assert.equal(headings.length, 1, `${file} should hold exactly one version section`);
+    assert.match(headings[0], /0\.1\.0/, `${file} should document 0.1.0`);
+    assert.doesNotMatch(text, /^## v\d+/m, `${file} should not keep legacy round headings`);
+  }
+});

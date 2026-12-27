@@ -63,7 +63,7 @@ node scripts/build.mjs --check  # verify dist/ matches src/ without writing
 │  ├─ scripts/build.mjs      Build script: src/ → dist/
 │  ├─ dist/mind-map.html     Committed single-file artifact
 │  ├─ tests/                 Build reproducibility and structure checks
-│  ├─ docs/en, docs/zh-CN    Usage guides and feature maps; docs/prototypes
+│  ├─ docs/en, docs/zh-CN    Usage guides, feature maps and archived pre-1.0.0 changelog history; docs/prototypes
 │  ├─ assets/screenshots/    UI screenshots
 │  ├─ examples/              Sample .xmind map
 │  ├─ README.md / README.zh-CN.md
@@ -80,6 +80,7 @@ node scripts/build.mjs --check  # verify dist/ matches src/ without writing
 │  ├─ scripts/build.mjs      Build script: src/ → dist/
 │  ├─ dist/schedule-manager.html  Committed single-file artifact
 │  ├─ tests/                 Build reproducibility and structure checks
+│  ├─ docs/en, docs/zh-CN    Archived pre-0.1.0 changelog history
 │  ├─ README.md / README.zh-CN.md
 │  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ tmp/                      Local scratch area (git-ignored, never committed)

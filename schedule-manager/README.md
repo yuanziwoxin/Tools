@@ -102,6 +102,9 @@ schedule-manager/
 ├─ scripts/build.mjs            ← build script: src/ → dist/schedule-manager.html
 ├─ dist/schedule-manager.html   ← committed single-file artifact for direct download
 ├─ tests/build.test.mjs         ← build reproducibility and structure checks (run in CI)
+├─ docs/
+│  ├─ en/CHANGELOG-history.md   ← archived pre-0.1.0 iteration history (English)
+│  └─ zh-CN/CHANGELOG-history.md ← archived pre-0.1.0 iteration history (简体中文)
 ├─ README.md / README.zh-CN.md
 ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
 └─ VERSION                      ← single source of truth for the version number
@@ -150,25 +153,15 @@ During development every change was additionally validated in these layers (the 
 
 ---
 
-## 📋 Changelog (Highlights)
+## 📋 Changelog
 
-> Version numbering restarted at **v0.1.0** on 2026-12-27 under the repository-wide Semantic Versioning scheme. The round numbers below (`v1.0`–`v2.52`) are the historical iteration numbers, kept for reference; the versioned record is in [CHANGELOG.md](CHANGELOG.md).
-
-| Version | Major changes |
-| --- | --- |
-| v1.0 | Initial release: 7 views in a single file |
-| v2.0 | Dual entry (personal/team), calendar drill-down, Markdown + Excel export |
-| v2.11 | Auto backup, split source + build, weekly/monthly reports, Gantt drag, dependency chains, trash, global search |
-| v2.22–v2.30 | Recurring tasks, goals, desktop notifications, statistics, time tracker, data health check, import merge |
-| v2.31–v2.42 | Storage quota diagnostics, real completion times, recurrence exceptions, .ics export, bulk actions, shortcuts & undo, dependency arrows, print stylesheet, accessibility |
-| v2.46–v2.48 | "Due in this period, started earlier" aside (views + home), dual date-anchor reporting |
-| v2.49–v2.52 | Visual hierarchy polish: task titles as the sole protagonist, urgency badges re-ordered dark-to-light, section titles demoted, uniform badge width |
+Versioned releases are recorded in [CHANGELOG.md](CHANGELOG.md). Earlier iteration rounds (`v1.0`–`v2.52`, before 0.1.0) are archived in [docs/en/CHANGELOG-history.md](docs/en/CHANGELOG-history.md).
 
 ---
 
 ## 🗺 Roadmap
 
-**Done**: backup/restore, Gantt, dependency chains, trash, search & tags, recurrence, goals, notifications, statistics, bulk actions, shortcuts, .ics, accessibility, and more (see changelog).
+**Done**: backup/restore, Gantt, dependency chains, trash, search & tags, recurrence, goals, notifications, statistics, bulk actions, shortcuts, .ics, accessibility, and more (see [CHANGELOG.md](CHANGELOG.md) and the archived [version history](docs/en/CHANGELOG-history.md)).
 
 **Future ideas (P3)**: optional cloud sync (object storage / WebDAV, staying local-first), PWA offline caching, password-protected export files, time-of-day granularity, dark mode.
 

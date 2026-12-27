@@ -257,8 +257,10 @@ mind-map/
 ├─ docs/
 │  ├─ en/USAGE.md             ← 完整使用手册（English）
 │  ├─ en/feature-map.svg      ← 能力全景图（English）
+│  ├─ en/CHANGELOG-history.md ← 归档的 1.0.0 之前历史轮次 v1–v72（英文要点版）
 │  ├─ zh-CN/USAGE.md          ← 完整使用手册（中文）
 │  ├─ zh-CN/feature-map.svg   ← 能力全景图（中文）
+│  ├─ zh-CN/CHANGELOG-history.md ← 归档的 1.0.0 之前历史轮次 v1–v72（逐条详录）
 │  └─ prototypes/             ← 设计原型图（SVG）
 ├─ assets/screenshots/        ← README 配图：*.png（中文界面）/ *.en.png（英文界面）
 ├─ examples/Gateway.xmind     ← 示例导图
@@ -298,7 +300,7 @@ node --test tests/*.test.mjs     # 构建可复现性 + 结构检查
 
 完整顺序见 `scripts/build.mjs` 中的 `MANIFEST`。
 
-> **文字样式改造（v56–v58 已落地）**：节点文字、外框标题、分组框标题、联系说明都支持全局 / 按类型 / 单对象统一调整，也支持只改选中的任意几个字；PNG / SVG / Word / PPT / JSON / 独立网页带样式，纯文字格式有可见降级提示。评估结论、三方案原型与分期验收见 `CHANGELOG.zh-CN.md` 的 v56–v58 条目，原型图见 `docs/prototypes/`。
+> **文字样式改造（v56–v58 已落地）**：节点文字、外框标题、分组框标题、联系说明都支持全局 / 按类型 / 单对象统一调整，也支持只改选中的任意几个字；PNG / SVG / Word / PPT / JSON / 独立网页带样式，纯文字格式有可见降级提示。评估结论、三方案原型与分期验收见 [`docs/zh-CN/CHANGELOG-history.md`](docs/zh-CN/CHANGELOG-history.md) 的 v56–v58 条目，原型图见 `docs/prototypes/`。
 
 ---
 

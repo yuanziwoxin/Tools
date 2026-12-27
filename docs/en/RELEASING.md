@@ -91,8 +91,9 @@ To do commit, tag and push in one step: `node scripts/release.mjs schedule-manag
 ### 3.5 Version rules
 
 - All tools follow Semantic Versioning `MAJOR.MINOR.PATCH`. The script accepts `major`, `minor`, `patch`, `premajor`, `preminor`, `prepatch`, `prerelease`, or an explicit `X.Y.Z` / `X.Y.Z-beta.1`.
-- `mind-map` starts at `1.0.0` (its earlier `v1`–`v72` numbers are historical iteration rounds kept in the changelog).
-- `json-toolkit` and `schedule-manager` start at `0.1.0`; while a tool is on `0.x`, breaking changes bump the minor version.
+- `mind-map` starts at `1.0.0` (its earlier `v1`–`v72` round numbers are archived in `mind-map/docs/en/CHANGELOG-history.md` and `mind-map/docs/zh-CN/CHANGELOG-history.md`).
+- `json-toolkit` and `schedule-manager` start at `0.1.0`; while a tool is on `0.x`, breaking changes bump the minor version. `schedule-manager`'s earlier `v1.0`–`v2.52` rounds are archived in `schedule-manager/docs/*/CHANGELOG-history.md`.
+- `CHANGELOG.md` only holds Semantic Versioning sections. Pre-versioning iteration history, when it exists, is archived under `<tool>/docs/<lang>/CHANGELOG-history.md` and linked from the top of the changelog; release notes matching only ever reads the main `CHANGELOG.md`.
 - Pre-release versions only publish GitHub pre-releases and never replace a stable release.
 
 ## 4. Maintaining an old version (maintenance branch)
@@ -161,7 +162,7 @@ Download links on GitHub:
 ## 7. Adding a new tool
 
 1. Create a kebab-case directory, e.g. `new-tool/`.
-2. Follow the standard tool layout: `src/` with numbered fragments (`00-head.html`, `10-*.js`, …, `99-tail.html`), `scripts/build.mjs` (concatenates the `MANIFEST` into `dist/new-tool.html`), the committed `dist/new-tool.html` artifact, `tests/` (at least one `*.test.mjs` runnable with `node --test`, including a `build --check` test), `README.md` (English), `README.zh-CN.md` (Chinese), `CHANGELOG.md`, `CHANGELOG.zh-CN.md` and `VERSION` (start at `0.1.0`). Add `docs/`, `assets/` or `examples/` when the tool needs them. A minimal tool that truly fits in one small HTML file may still keep a single `src/new-tool.html`; `scripts/release.mjs check` accepts either `src/<tool>.html` or `dist/<tool>.html` as the entry.
+2. Follow the standard tool layout: `src/` with numbered fragments (`00-head.html`, `10-*.js`, …, `99-tail.html`), `scripts/build.mjs` (concatenates the `MANIFEST` into `dist/new-tool.html`), the committed `dist/new-tool.html` artifact, `tests/` (at least one `*.test.mjs` runnable with `node --test`, including a `build --check` test), `README.md` (English), `README.zh-CN.md` (Chinese), `CHANGELOG.md`, `CHANGELOG.zh-CN.md` and `VERSION` (start at `0.1.0`). The changelog starts with the first SemVer section; any pre-versioning iteration history goes to `docs/<lang>/CHANGELOG-history.md`. Add `docs/`, `assets/` or `examples/` when the tool needs them. A minimal tool that truly fits in one small HTML file may still keep a single `src/new-tool.html`; `scripts/release.mjs check` accepts either `src/<tool>.html` or `dist/<tool>.html` as the entry.
 3. Add a row to the tools table in the root `README.md` and `README.zh-CN.md` (directory written as `` `new-tool/` ``).
 4. Run `node scripts/release.mjs check` and `node --test tests/*.test.mjs */tests/*.test.mjs`, and make sure both pass.
 5. Commit and create the baseline tag:

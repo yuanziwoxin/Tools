@@ -256,8 +256,10 @@ mind-map/
 ├─ docs/
 │  ├─ en/USAGE.md             ← full user guide (English)
 │  ├─ en/feature-map.svg      ← capability map (English)
+│  ├─ en/CHANGELOG-history.md ← archived pre-1.0.0 iteration rounds v1–v72 (English highlights)
 │  ├─ zh-CN/USAGE.md          ← full user guide (简体中文)
 │  ├─ zh-CN/feature-map.svg   ← capability map (中文)
+│  ├─ zh-CN/CHANGELOG-history.md ← archived pre-1.0.0 iteration rounds v1–v72 (full record)
 │  └─ prototypes/             ← design prototype figures (SVG)
 ├─ assets/screenshots/        ← README images: *.png (Chinese UI) / *.en.png (English UI)
 ├─ examples/Gateway.xmind     ← sample map
@@ -297,7 +299,7 @@ node --test tests/*.test.mjs     # build reproducibility + structure checks
 
 See `MANIFEST` in `scripts/build.mjs` for the complete, ordered list.
 
-> **Text styling (shipped in v56-v58)**: node text, boundary titles, group-frame titles and relationship labels all support global / by-type / per-object styling, plus styling just a few selected characters. PNG / SVG / Word / PPT / JSON / standalone HTML keep the styles; plain-text formats show a visible downgrade hint. See the v56–v58 entries in `CHANGELOG.md` for the assessment and per-phase verification; prototype figures are under `docs/prototypes/`.
+> **Text styling (shipped in v56-v58)**: node text, boundary titles, group-frame titles and relationship labels all support global / by-type / per-object styling, plus styling just a few selected characters. PNG / SVG / Word / PPT / JSON / standalone HTML keep the styles; plain-text formats show a visible downgrade hint. See the v56–v58 entries in [`docs/en/CHANGELOG-history.md`](docs/en/CHANGELOG-history.md) for the assessment and per-phase verification; prototype figures are under `docs/prototypes/`.
 
 ---
 

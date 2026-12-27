@@ -91,8 +91,9 @@ git push origin schedule-manager@v0.2.0
 ### 3.5 版本号规则
 
 - 所有工具统一遵循语义化版本 `MAJOR.MINOR.PATCH`；脚本支持 `major`、`minor`、`patch`、`premajor`、`preminor`、`prepatch`、`prerelease`，或直接写 `X.Y.Z` / `X.Y.Z-beta.1`。
-- `mind-map` 从 `1.0.0` 起算（此前的 `v1`–`v72` 是历史轮次编号，保留在更新日志中作记录）。
-- `json-toolkit` 与 `schedule-manager` 从 `0.1.0` 起算；`0.x` 阶段破坏性变更递增 minor 版本。
+- `mind-map` 从 `1.0.0` 起算（此前的 `v1`–`v72` 轮次编号已归档在 `mind-map/docs/en/CHANGELOG-history.md` 与 `mind-map/docs/zh-CN/CHANGELOG-history.md`）。
+- `json-toolkit` 与 `schedule-manager` 从 `0.1.0` 起算；`0.x` 阶段破坏性变更递增 minor 版本。`schedule-manager` 更早的 `v1.0`–`v2.52` 轮次已归档在 `schedule-manager/docs/*/CHANGELOG-history.md`。
+- `CHANGELOG.md` 只放语义化版本段落；版本化之前的轮次记录（如有）统一归档到 `<tool>/docs/<lang>/CHANGELOG-history.md`，并在更新日志顶部给出链接；发布说明匹配只读取主 `CHANGELOG.md`。
 - 预发布版本只发 GitHub prerelease，不覆盖正式版本。
 
 ## 4. 维护旧版本（维护分支）
@@ -161,7 +162,7 @@ GitHub 上对应的下载地址：
 ## 7. 新增一个工具
 
 1. 新建 kebab-case 目录，如 `new-tool/`。
-2. 按标准工具布局放置文件：`src/` 放按编号命名的分片（`00-head.html`、`10-*.js`、…、`99-tail.html`），`scripts/build.mjs` 按 `MANIFEST` 顺序把它们拼接成 `dist/new-tool.html` 并提交该产物；`tests/` 至少一个可用 `node --test` 运行的 `*.test.mjs`（含 `build --check` 校验）；`README.md`（英文）、`README.zh-CN.md`（中文）、`CHANGELOG.md`、`CHANGELOG.zh-CN.md` 与 `VERSION`（首个版本建议 `0.1.0`）；按需增加 `docs/`、`assets/`、`examples/`。确实只有一个很小的 HTML 文件的工具，也可以继续只保留 `src/new-tool.html`；`scripts/release.mjs check` 接受 `src/<tool>.html` 或 `dist/<tool>.html` 作为入口。
+2. 按标准工具布局放置文件：`src/` 放按编号命名的分片（`00-head.html`、`10-*.js`、…、`99-tail.html`），`scripts/build.mjs` 按 `MANIFEST` 顺序把它们拼接成 `dist/new-tool.html` 并提交该产物；`tests/` 至少一个可用 `node --test` 运行的 `*.test.mjs`（含 `build --check` 校验）；`README.md`（英文）、`README.zh-CN.md`（中文）、`CHANGELOG.md`、`CHANGELOG.zh-CN.md` 与 `VERSION`（首个版本建议 `0.1.0`）。更新日志从首个语义化版本段落开始；若有版本化之前的轮次记录，放到 `docs/<lang>/CHANGELOG-history.md`。按需增加 `docs/`、`assets/`、`examples/`。确实只有一个很小的 HTML 文件的工具，也可以继续只保留 `src/new-tool.html`；`scripts/release.mjs check` 接受 `src/<tool>.html` 或 `dist/<tool>.html` 作为入口。
 3. 在根 `README.md` 与 `README.zh-CN.md` 的工具表各加一行（目录写成 `` `new-tool/` ``）。
 4. 运行 `node scripts/release.mjs check` 与 `node --test tests/*.test.mjs */tests/*.test.mjs`，确认全部通过。
 5. 提交并打基线 tag：

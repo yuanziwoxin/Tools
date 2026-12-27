@@ -25,6 +25,7 @@ The format of this file is based on [Keep a Changelog](https://keepachangelog.co
 
 ### Changed
 - Tool entry files moved into standard locations: `mind-map/dist/mind-map.html`, `json-toolkit/dist/json-toolkit.html`, `schedule-manager/dist/schedule-manager.html`; each is rebuilt from `src/` by `node scripts/build.mjs`.
+- Changelog history policy: pre-versioning iteration rounds are archived under `<tool>/docs/<lang>/CHANGELOG-history.md` — `mind-map` rounds `v1`–`v72` and `schedule-manager` rounds `v1.0`–`v2.52`; the main `CHANGELOG.md` files now hold Semantic Versioning sections only. `json-toolkit` records its complete feature set in a single `0.1.0` entry.
 - Tool directories unified to kebab-case (`mind-map/`, `json-toolkit/`, `schedule-manager/`).
 - Tool versions restarted under the repository-wide Semantic Versioning scheme: `mind-map` at `1.0.0`, `json-toolkit` and `schedule-manager` at `0.1.0`.
 - Every tool now ships `README.md` (English) + `README.zh-CN.md` (Chinese) and `CHANGELOG.md` + `CHANGELOG.zh-CN.md`.

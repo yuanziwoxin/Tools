@@ -55,3 +55,21 @@ test('bilingual README files link to each other', () => {
   assert.ok(en.includes('README.zh-CN.md'));
   assert.ok(zh.includes('(README.md)'));
 });
+
+test('pre-0.1.0 iteration history is archived under docs/', () => {
+  const en = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8');
+  const zh = readFileSync(join(ROOT, 'CHANGELOG.zh-CN.md'), 'utf8');
+  const cases = [
+    ['en', en, 'docs/en/CHANGELOG-history.md'],
+    ['zh-CN', zh, 'docs/zh-CN/CHANGELOG-history.md'],
+  ];
+  for (const [lang, changelog, link] of cases) {
+    const file = join(ROOT, 'docs', lang, 'CHANGELOG-history.md');
+    assert.ok(existsSync(file), `docs/${lang}/CHANGELOG-history.md should exist`);
+    const history = readFileSync(file, 'utf8');
+    assert.match(history, /v1\.0/);
+    assert.match(history, /v2\.52/);
+    assert.ok(changelog.includes(link), `CHANGELOG should link to ${link}`);
+    assert.doesNotMatch(changelog, /^## v\d+/m, 'main changelog should only contain SemVer sections');
+  }
+});
