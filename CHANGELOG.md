@@ -14,6 +14,7 @@ The format of this file is based on [Keep a Changelog](https://keepachangelog.co
 ## 2026-12-27
 
 ### Added
+- Single-repository, per-tool versioning: a `VERSION` manifest per tool, annotated tags in the `<tool>@v<semver>` format, `scripts/release.mjs` and GitHub Actions CI / release workflows.
 - Community health files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`.
 - GitHub collaboration configuration: issue templates, pull request template, `CODEOWNERS`, Dependabot for GitHub Actions.
 - Bilingual documentation under `docs/en/` and `docs/zh-CN/`, including the releasing and versioning guide.
@@ -22,18 +23,10 @@ The format of this file is based on [Keep a Changelog](https://keepachangelog.co
 - `.editorconfig` and `Makefile` shortcuts for common tasks.
 
 ### Changed
+- Tool directories unified to kebab-case (`mind-map/`, `json-toolkit/`, `schedule-manager/`).
 - Tool versions restarted under the repository-wide Semantic Versioning scheme: `mind-map` at `1.0.0`, `json-toolkit` and `schedule-manager` at `0.1.0`.
 - Every tool now ships `README.md` (English) + `README.zh-CN.md` (Chinese) and `CHANGELOG.md` + `CHANGELOG.zh-CN.md`.
 - `schedule-manager` README pair renamed so English is the primary `README.md`; the previous `README.en.md` was removed.
 - Repository layout aligned with common open-source conventions (root community files, `.github/`, bilingual `docs/`).
-
-## 2026-12-27 (initial standardization)
-
-### Added
-- Single-repository, per-tool versioning: `VERSION` manifest per tool, annotated tags in the `<tool>@v<semver>` format, `scripts/release.mjs` and GitHub Actions CI / release workflows.
-- Root `README.md` tool index and releasing guide.
-
-### Changed
-- Tool directories unified to kebab-case (`mind-map/`, `json-toolkit/`, `schedule-manager/`).
 - Reference repository and scratch files moved to the git-ignored `tmp/` directory.
 - `.gitignore` and `.gitattributes` cleaned up.
