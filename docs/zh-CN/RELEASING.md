@@ -162,7 +162,7 @@ GitHub 上对应的下载地址：
 ## 7. 新增一个工具
 
 1. 新建 kebab-case 目录，如 `new-tool/`。
-2. 按标准工具布局放置文件：`src/` 放按编号命名的分片（`00-head.html`、`10-*.js`、…、`99-tail.html`），`scripts/build.mjs` 按 `MANIFEST` 顺序把它们拼接成 `dist/new-tool.html` 并提交该产物；`tests/` 至少一个可用 `node --test` 运行的 `*.test.mjs`（含 `build --check` 校验）；`README.md`（英文）、`README.zh-CN.md`（中文）、`CHANGELOG.md`、`CHANGELOG.zh-CN.md` 与 `VERSION`（首个版本建议 `0.1.0`）。更新日志从首个语义化版本段落开始；若有版本化之前的轮次记录，放到 `docs/<lang>/CHANGELOG-history.md`。按需增加 `docs/`、`assets/`、`examples/`。确实只有一个很小的 HTML 文件的工具，也可以继续只保留 `src/new-tool.html`；`scripts/release.mjs check` 接受 `src/<tool>.html` 或 `dist/<tool>.html` 作为入口。
+2. 按标准工具布局放置文件：`src/` 放按编号命名的分片（`00-head.html`、`10-*.js`、…、`99-tail.html`），`scripts/build.mjs` 按 `MANIFEST` 顺序把它们拼接成 `dist/new-tool.html` 并提交该产物；`tests/` 至少一个可用 `node --test` 运行的 `*.test.mjs`（含 `build --check` 校验）；`README.md`（英文）、`README.zh-CN.md`（中文）、`CHANGELOG.md`、`CHANGELOG.zh-CN.md` 与 `VERSION`（首个版本建议 `0.1.0`）。更新日志从首个语义化版本段落开始；若有版本化之前的轮次记录，放到 `docs/<lang>/CHANGELOG-history.md`。按需增加 `docs/`、`assets/`、`examples/`。所有工具（无论多小）都由 `src/` 分片经 `scripts/build.mjs` 拼接生成，不设单文件例外，`scripts/release.mjs check` 会强制校验这一点。
 3. 在根 `README.md` 与 `README.zh-CN.md` 的工具表各加一行（目录写成 `` `new-tool/` ``）。
 4. 运行 `node scripts/release.mjs check` 与 `node --test tests/*.test.mjs */tests/*.test.mjs`，确认全部通过。
 5. 提交并打基线 tag：

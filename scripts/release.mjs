@@ -139,7 +139,7 @@ function hasToken(haystack, token) {
 }
 
 // Reads the section for `version` from <tool>/CHANGELOG.md.
-// Heading styles supported: "## v72 · ...", "## v2.52 ...", "## [2.1.0] - ...", "## 2.1.0".
+// Heading styles supported: "## [2.1.0] - 2026-12-27", "## 2.1.0", "## v2.1.0".
 function changelogSection(tool, version) {
   const file = join(ROOT, tool, 'CHANGELOG.md');
   if (!existsSync(file)) return null;
@@ -227,16 +227,13 @@ function cmdCheck() {
       ? readdirSync(testsDir).filter((name) => name.endsWith('.test.mjs'))
       : [];
     if (testFiles.length === 0) errors.push(`${tool}: missing tests/*.test.mjs`);
-    const entry = [`src/${tool}.html`, `dist/${tool}.html`].find((rel) => existsSync(join(dir, rel)));
-    if (!entry) errors.push(`${tool}: missing entry file (expected src/${tool}.html or dist/${tool}.html)`);
-    const buildScript = join(dir, 'scripts', 'build.mjs');
-    if (existsSync(buildScript)) {
-      const fragments = existsSync(srcDir) ? readdirSync(srcDir) : [];
-      if (fragments.length === 0) errors.push(`${tool}: scripts/build.mjs exists but src/ has no source fragments`);
-      if (!existsSync(join(dir, 'dist', `${tool}.html`))) {
-        errors.push(`${tool}: scripts/build.mjs exists but dist/${tool}.html is missing`);
-      }
+    const entry = `dist/${tool}.html`;
+    if (!existsSync(join(dir, 'scripts', 'build.mjs'))) errors.push(`${tool}: missing scripts/build.mjs`);
+    const fragments = existsSync(srcDir) ? readdirSync(srcDir) : [];
+    if (!fragments.includes('00-head.html') || !fragments.includes('99-tail.html') || fragments.length < 2) {
+      errors.push(`${tool}: src/ must hold numbered fragments (00-head.html … 99-tail.html)`);
     }
+    if (!existsSync(join(dir, entry))) errors.push(`${tool}: missing dist/${tool}.html`);
     if (!rootReadme.includes(`\`${tool}/\``)) errors.push(`${tool}: not listed in root README.md tools table`);
     if (!rootReadmeZh.includes(`\`${tool}/\``)) errors.push(`${tool}: not listed in root README.zh-CN.md tools table`);
     rows.push(`  ${tool.padEnd(20)} ${version.padEnd(10)} ${(entry || '-').padEnd(32)} ${testFiles.length} test file(s)`);

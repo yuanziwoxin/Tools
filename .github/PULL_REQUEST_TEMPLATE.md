@@ -18,5 +18,6 @@
 - [ ] `node scripts/release.mjs check` passes
 - [ ] `node --test tests/*.test.mjs */tests/*.test.mjs` passes
 - [ ] Docs updated in English and Chinese where user-facing behaviour changed
-- [ ] No `tmp/`, build output or editor files included
+- [ ] If anything under `<tool>/src/` changed, `dist/<tool>.html` was rebuilt with `node scripts/build.mjs` and committed
+- [ ] No `tmp/`, editor files or build output other than each tool's committed `dist/<tool>.html` included
 - [ ] No `VERSION` bump or tag in this pull request (releases are cut by the maintainer)

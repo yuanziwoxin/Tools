@@ -7,7 +7,7 @@ var VIEWKEY='sched-mgr-view';
    否则每次开始 / 停止计时都会改动业务快照，污染自动备份与导出。
    累计时长会写回任务的 actual 与 timerDays（那才是业务数据）。 */
 var TIMERKEY='sched-mgr-timer';
-var VER='v2.52';
+var VER='v0.1.0';
 var editId=null,dlgKind=null;
 /* ---------- 存储写入失败原因诊断（P0-1，v2.31） ----------
    原来的 lsSet 用一个 catch(e) 吞掉所有异常，于是两种截然不同的故障被合并成同一句提示：

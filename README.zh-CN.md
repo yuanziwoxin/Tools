@@ -28,7 +28,7 @@
 └─ VERSION           # 该工具版本号的唯一事实来源
 ```
 
-> 版本说明：`mind-map` 的语义化版本从 `1.0.0` 起算，`json-toolkit` 与 `schedule-manager` 从 `0.1.0` 起算；更早的轮次编号作为历史记录保留在各工具的更新日志中。
+> 版本说明：`mind-map` 的语义化版本从 `1.0.0` 起算，`json-toolkit` 与 `schedule-manager` 从 `0.1.0` 起算；更早的轮次编号（`v1`–`v72` 等）归档在 `mind-map` 与 `schedule-manager` 的 `docs/<lang>/CHANGELOG-history.md` 中；`json-toolkit` 只保留一份完整的 `0.1.0` 记录。
 
 ## 快速开始
 

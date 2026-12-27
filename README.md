@@ -28,7 +28,7 @@ Each tool directory is a self-contained project:
 └─ VERSION           # single source of truth for the tool's version
 ```
 
-> Version note: `mind-map` starts its Semantic Versioning history at `1.0.0`; `json-toolkit` and `schedule-manager` start at `0.1.0`. Earlier iteration numbers are kept in each tool's changelog as history.
+> Version note: `mind-map` starts its Semantic Versioning history at `1.0.0`; `json-toolkit` and `schedule-manager` start at `0.1.0`. Earlier iteration numbers (`v1`–`v72`, etc.) are archived under `docs/<lang>/CHANGELOG-history.md` in `mind-map` and `schedule-manager`; `json-toolkit` keeps a single complete `0.1.0` record.
 
 ## Quick start
 

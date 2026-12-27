@@ -24,7 +24,7 @@
   <img src="https://img.shields.io/badge/UI-bilingual%20%C2%B7%20%E4%B8%AD%E8%8B%B1%E5%8F%8C%E8%AF%AD-0f9d8f" alt="bilingual interface"/>
 </p>
 
-Most mind-mapping tools want an account, a desktop client, a yearly subscription — or they keep your map on someone else's server. This one is **a single ~857 KB HTML file**: double-click to run, works with the network unplugged, and the map lives on your own disk.
+Most mind-mapping tools want an account, a desktop client, a yearly subscription — or they keep your map on someone else's server. This one is **a single ~880 KB HTML file**: double-click to run, works with the network unplugged, and the map lives on your own disk.
 
 > **Sharing is the install**: send the HTML file to anyone; they double-click it and hold exactly the same full tool — view it, edit it, export from it. No package, no login, no server.
 >
@@ -224,7 +224,7 @@ A few deliberate decisions:
 
 ## Under the hood
 
-**15,273 lines, ~857 KB, zero external dependencies.** A few things worth pointing at:
+**15,678 lines, ~880 KB, zero external dependencies.** A few things worth pointing at:
 
 **Layout**
 A hand-written tidy-tree (left→right) and a vertical org chart (top→bottom) share one coordinate convention (`x` = node's left edge, `y` = vertical centre), so positioning, bounds, fit-to-window, minimap and rubber-band selection all run from a single implementation. Collapsed subtrees never enter layout.
