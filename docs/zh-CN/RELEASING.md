@@ -37,6 +37,7 @@ git commit -m "feat(mind-map): support ..."
 
 - 一个提交只做一件事；跨工具改动拆成多个提交，或用 `chore(repo): ...`。
 - 不要提交 `tmp/`、`node_modules/`、个人配置、构建缓存。
+- **改完源码要重新构建**：所有工具都由 `src/` 分片拼接而成。改动 `<tool>/src/` 下任意文件后，在该工具目录执行 `node scripts/build.mjs`，并把重新生成的 `dist/<tool>.html` 放进同一个提交。`dist/` 与 `src/` 不一致时 CI 会失败（`node scripts/build.mjs --check`）。
 - 推送前先跑 `node scripts/release.mjs check`，确保目录结构、`VERSION`、README 索引一致。
 
 ### 2.3 合并
@@ -137,7 +138,7 @@ git tag -l 'mind-map@v*' --sort=-v:refname
 
 # 只看某个工具的提交历史
 git log --oneline -- mind-map/
-git log --follow -- mind-map/src/mind-map.html
+git log --oneline -- mind-map/src/          # 只看分片源码（dist/ 是构建产物）
 
 # 比较某工具两个版本之间的差异
 git diff mind-map@v1.0.0 mind-map@v1.1.0 -- mind-map/
@@ -160,7 +161,7 @@ GitHub 上对应的下载地址：
 ## 7. 新增一个工具
 
 1. 新建 kebab-case 目录，如 `new-tool/`。
-2. 按标准工具布局放置文件：`src/`（单文件工具放 `src/new-tool.html`；需要构建的工具放 `src/` 分片 + `scripts/build.mjs` + `dist/new-tool.html`）、`tests/`（至少一个可用 `node --test` 运行的 `*.test.mjs`）、`README.md`（英文）、`README.zh-CN.md`（中文）、`CHANGELOG.md`、`CHANGELOG.zh-CN.md` 与 `VERSION`（首个版本建议 `0.1.0`）；按需增加 `docs/`、`assets/`、`examples/`。
+2. 按标准工具布局放置文件：`src/` 放按编号命名的分片（`00-head.html`、`10-*.js`、…、`99-tail.html`），`scripts/build.mjs` 按 `MANIFEST` 顺序把它们拼接成 `dist/new-tool.html` 并提交该产物；`tests/` 至少一个可用 `node --test` 运行的 `*.test.mjs`（含 `build --check` 校验）；`README.md`（英文）、`README.zh-CN.md`（中文）、`CHANGELOG.md`、`CHANGELOG.zh-CN.md` 与 `VERSION`（首个版本建议 `0.1.0`）；按需增加 `docs/`、`assets/`、`examples/`。确实只有一个很小的 HTML 文件的工具，也可以继续只保留 `src/new-tool.html`；`scripts/release.mjs check` 接受 `src/<tool>.html` 或 `dist/<tool>.html` 作为入口。
 3. 在根 `README.md` 与 `README.zh-CN.md` 的工具表各加一行（目录写成 `` `new-tool/` ``）。
 4. 运行 `node scripts/release.mjs check` 与 `node --test tests/*.test.mjs */tests/*.test.mjs`，确认全部通过。
 5. 提交并打基线 tag：

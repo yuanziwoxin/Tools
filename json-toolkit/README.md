@@ -8,9 +8,9 @@
 ![tests](https://img.shields.io/badge/tests-448%20passing-brightgreen)
 
 > **One HTML file that replaces a whole tab-full of JSON utilities.**
-> No build step. No server. No CDN. No telemetry. Your data never leaves your machine.
+> No bundler. No server. No CDN. No telemetry. Your data never leaves your machine.
 
-`src/json-toolkit.html` is a self-contained, offline JSON workbench: format, validate, convert, query, diff, redact and debug JSON in a single browser tab. Double-click the file and it works — on a plane, in an air-gapped network, or from a USB stick.
+`dist/json-toolkit.html` is a self-contained, offline JSON workbench: format, validate, convert, query, diff, redact and debug JSON in a single browser tab. Double-click the file and it works — on a plane, in an air-gapped network, or from a USB stick.
 
 ---
 
@@ -41,21 +41,21 @@ It also tries to be honest about correctness: duplicate keys are reported instea
 
 **Option A — just use it**
 
-Download [`src/json-toolkit.html`](src/json-toolkit.html) and open it in any modern browser. That is the entire installation.
+Download [`dist/json-toolkit.html`](dist/json-toolkit.html) and open it in any modern browser. That is the entire installation.
 
 **Option B — clone the repository**
 
 ```bash
 git clone https://github.com/yuanziwoxin/Tools.git
 cd Tools/json-toolkit
-# Open src/json-toolkit.html in Chrome / Edge / Firefox / Safari
+# Open dist/json-toolkit.html in Chrome / Edge / Firefox / Safari
 ```
 
 A local server is **not** required. If you prefer one anyway:
 
 ```bash
 python -m http.server 8080
-# then visit http://localhost:8080/src/json-toolkit.html
+# then visit http://localhost:8080/dist/json-toolkit.html
 ```
 
 No npm install, no bundler, no login, no account.
@@ -113,7 +113,7 @@ No npm install, no bundler, no login, no account.
 
 ## Limits & known limitations
 
-These are intentional scope boundaries, not bugs. See the `LIMITS` constant table in `src/json-toolkit.html`.
+These are intentional scope boundaries, not bugs. See the `LIMITS` constant table in `src/10-limits.js`.
 
 | Threshold | Default | Purpose |
 |---|---|---|
@@ -135,16 +135,43 @@ These are intentional scope boundaries, not bugs. See the `LIMITS` constant tabl
 
 ```
 json-toolkit/
-├─ src/json-toolkit.html          # The entire application (HTML + CSS + JS)
-├─ tests/structure.test.mjs       # Zero-dependency structure checks (run in CI)
+├─ src/                           # 43 source fragments (HTML + JS), concatenated in MANIFEST order
+├─ scripts/build.mjs              # Build script: src/ → dist/json-toolkit.html
+├─ dist/json-toolkit.html         # Committed single-file artifact (HTML + CSS + JS)
+├─ tests/build.test.mjs           # Build reproducibility and structure checks (run in CI)
 ├─ README.md / README.zh-CN.md    # English / 简体中文 docs
 ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
 └─ VERSION                        # Single source of truth for the version number
 ```
 
+### Building from source
+
+The shipped file is a single self-contained HTML page, but the source is split by responsibility under `src/`. **Edit the fragments and rebuild — never edit `dist/json-toolkit.html` directly:**
+
+```bash
+node scripts/build.mjs           # concatenate src/ (in MANIFEST order) into dist/json-toolkit.html
+node scripts/build.mjs --check   # verify dist/ matches src/, no write
+```
+
+Fragments are **purely concatenated** in order — no bundler or transpiler. The authoritative order lives in `MANIFEST` inside `scripts/build.mjs`:
+
+| Fragment | Responsibility |
+| --- | --- |
+| `00-head.html` | DOCTYPE, styles, page skeleton and opening `<script>` |
+| `10-limits.js` | threshold table (`LIMITS`) |
+| `12-parse-strict.js` / `14-parse-loose.js` | strict JSON parser with line/column diagnostics / loose JSON5 parser |
+| `16-json-pointer.js` / `18-jsonpath.js` | JSON Pointer (RFC 6901) / JSONPath engine |
+| `20-decode.js` / `22-diff.js` | timestamp & Base64 helpers / line-level JSON diff |
+| `24-yaml.js` / `26-csv.js` / `28-highlight.js` | JSON ⇄ YAML / JSON ⇄ CSV / syntax highlighting |
+| `30-dom-state.js` / `32-tree.js` / `34-get-stats.js` | DOM refs, editor state, input handling / tree view / path lookup & statistics |
+| `36-theme.js` / `38-compare.js` / `40-decode-panel.js` / `42-storage-history.js` | themes / compare mode UI / decode panel / storage & history |
+| `50-ext-diff.js` … `66-ext-events.js` | diff summary, JSON Patch, JWT, full-text search, XML, masking, Schema validation, options, event binding |
+| `70-v2-precision.js` … `94-v2-about.js` | precision-safe mode, command palette, search & replace, NDJSON, quality scan, TOML/QueryString, mock generation, workspaces, accessibility, about |
+| `96-boot.js` / `99-tail.html` | startup initialisation and listeners / closing tags |
+
 ## Testing
 
-This repository ships a zero-dependency structure suite that checks the single-file app, its offline guarantees, the version manifest and the bilingual docs:
+This repository ships a zero-dependency suite that checks that `dist/json-toolkit.html` is reproduced byte-for-byte from `src/`, and verifies the single-file app, its offline guarantees, the version manifest and the bilingual docs:
 
 ```bash
 # Node.js 18+, nothing to install
@@ -161,9 +188,9 @@ Explicitly **out of scope**: i18n switching, cloud sync / URL fetching / online 
 
 Issues and pull requests are welcome. The project has a few non-negotiable constraints:
 
-1. **Keep it one file.** All app code stays in `src/json-toolkit.html`; no CDN, no external assets, no runtime dependencies.
+1. **Keep it one file.** The shipped artifact stays a single self-contained `dist/json-toolkit.html`; edit the fragments under `src/` and rebuild with `node scripts/build.mjs`. No CDN, no external assets, no runtime dependencies.
 2. **No network access.** Do not introduce `fetch`, remote fonts, analytics or telemetry.
-3. **Keep the tests green.** Run `node --test tests/*.test.mjs` and add assertions when you change behaviour.
+3. **Keep the tests green.** Run `node --test tests/*.test.mjs` (which includes `node scripts/build.mjs --check`) and add assertions when you change behaviour.
 4. **Record notable changes.** Add an entry to `CHANGELOG.md` and `CHANGELOG.zh-CN.md`; releases are cut by the maintainer following the repository releasing guide.
 
 For bug reports, please include the input JSON (redacted if needed), the browser/version, the exact steps and what you expected to see.

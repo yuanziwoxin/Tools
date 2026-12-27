@@ -146,7 +146,7 @@
 
 ## 快速开始
 
-1. 下载 [`src/mind-map.html`](src/mind-map.html)，放到一个固定的文件夹
+1. 下载 [`dist/mind-map.html`](dist/mind-map.html)，放到一个固定的文件夹
 2. **双击打开**（或在浏览器里 `Ctrl+O` 选择它）
 3. 首次打开是欢迎页，四条路任选
 
@@ -242,7 +242,7 @@ Office 和 XMind 文件是**手写 OOXML / ZIP**（内置 store + CRC32 打包�
 **质量保障**
 开发阶段用 jsdom 真实加载页面跑端到端交互测试，**65 套、4756 条断言**，再用真实 Chrome headless 复核布局、像素与导出产物（读缩略图 canvas 的真实像素、真的把 localStorage 写满 5 MB 验配额自救、用真实 `PointerEvent` 跑双指缩放并验算锚点、真实命中测试验证移动端抽屉不被遮罩吞掉）。导出的 docx / xlsx / pptx / xmind 用 Python `zipfile` 与 `python-pptx` 独立解包校验。
 
-每个修复都配「反证」：临时把代码还原成旧行为，确认同一批用例**真的会变红**（76 份反证脚本，跑完用 sha1 核对还原回去的确实是原件）。另有 50 组真 Chrome 探针负责 jsdom 量不到的部分。上述完整套件保留在开发工作区；本仓库提供零依赖的结构检查 [`tests/structure.test.mjs`](tests/structure.test.mjs)，由 CI 运行。
+每个修复都配「反证」：临时把代码还原成旧行为，确认同一批用例**真的会变红**（76 份反证脚本，跑完用 sha1 核对还原回去的确实是原件）。另有 50 组真 Chrome 探针负责 jsdom 量不到的部分。上述完整套件保留在开发工作区；本仓库提供零依赖的构建与结构检查 [`tests/build.test.mjs`](tests/build.test.mjs)，由 CI 运行。
 
 ---
 
@@ -250,8 +250,10 @@ Office 和 XMind 文件是**手写 OOXML / ZIP**（内置 store + CRC32 打包�
 
 ```
 mind-map/
-├─ src/mind-map.html          ← 全部功能在这一个文件里（HTML + CSS + JS，双击即用）
-├─ tests/structure.test.mjs   ← 零依赖结构检查（CI 运行）
+├─ src/                       ← 50 个源码分片（HTML + JS），按 MANIFEST 顺序拼接
+├─ scripts/build.mjs          ← 构建脚本：src/ → dist/mind-map.html
+├─ dist/mind-map.html         ← 已提交的单文件产物（HTML + CSS + JS，双击即用）
+├─ tests/build.test.mjs       ← 构建可复现性与结构检查（CI 运行）
 ├─ docs/
 │  ├─ en/USAGE.md             ← 完整使用手册（English）
 │  ├─ en/feature-map.svg      ← 能力全景图（English）
@@ -265,7 +267,36 @@ mind-map/
 └─ VERSION                    ← 版本号唯一事实来源
 ```
 
-在本目录运行 `node --test tests/*.test.mjs` 即可执行检查。
+### 开发者说明
+
+对外分发的是一个单文件 HTML，但源码按职责拆在 `src/` 下。**改代码请改分片再重新构建，不要直接改 `dist/mind-map.html`：**
+
+```bash
+node scripts/build.mjs           # 把 src/ 按 MANIFEST 顺序拼接成 dist/mind-map.html
+node scripts/build.mjs --check   # 只校验 dist/ 与 src/ 是否一致，不写盘
+node --test tests/*.test.mjs     # 构建可复现性 + 结构检查
+```
+
+- 分片之间是**纯字符串拼接**，不使用打包器或转译器；产物仍是零依赖、双击即用的单文件。
+- 分片文件名带两位序号前缀，权威顺序以 `scripts/build.mjs` 中的 `MANIFEST` 为准。
+
+| 分片 | 职责 |
+| --- | --- |
+| `00-head.html` | DOCTYPE、样式、页面骨架与 `<script>` 起始标签 |
+| `10-i18n.js` / `12-default-data.js` / `14-doc-parse.js` | 中英文词条表 / 空白导图数据 / Markdown 与大纲解析 |
+| `20-core-render.js` / `22-page-isolation.js` / `24-node-link.js` / `26-text-style.js` | 核心布局与渲染 / 多页面存档隔离 / 节点链接 / 文字样式统一模型 |
+| `30-model.js` / `32-prefs.js` / `34-storage.js` / `36-layout.js` | 建树、序列化与撤销 / 偏好设置 / 自动保存与历史 / 树形与组织结构布局 |
+| `38-find.js` / `40-bulk.js` / `42-outline.js` / `44-history-panel.js` / `46-workspace.js` | 查找替换 / 批量编辑 / 大纲面板 / 历史版本面板 / 工作区页签 |
+| `50-boundary.js` / `52-group-frame.js` / `54-frame-unify.js` / `56-relationship.js` / `58-node-image.js` / `60-summary.js` | 外框 / 分组框 / 统一外框 / 联系线 / 节点图片 / 概要 |
+| `62-drag-node.js` / `64-topbar.js` / `66-edit.js` / `68-file.js` | 拖拽改挂 / 顶栏命令栏 / 编辑 / 打开与保存 |
+| `70-export-zip-office.js` / `71-xmind-bridge.js` / `72-xmind-import.js` / `74-export-ppt.js` | ZIP、Word、Excel、XMind 导出 / XMind 二进制桥 / `.xmind` 读取 / PPT 导出 |
+| `76-export-png.js` / `78-export-formats.js` / `79-print.js` / `80-backup.js` | PNG 绘制 / JSON、Markdown、OPML、SVG 导出 / 打印 / 自动备份 |
+| `81-export-panel.js` / `82-fullscreen.js` / `83-guide.js` | 导出面板 / 全屏 / 左下角使用指南 |
+| `84-interaction.js` / `85-touch.js` / `86-shortcuts.js` / `87-a11y.js` / `88-paste.js` / `89-keyboard.js` | 画布拖拽与缩放 / 触屏手势 / 快捷键表 / 浮层可访问性 / 粘贴 / 键盘事件 |
+| `90-toolbar.js` / `91-appearance.js` / `92-fontstyle-panel.js` / `93-inline-toolbar.js` / `94-lang-runtime.js` | 工具栏绑定 / 外观与层级控件 / 文字样式面板 / 选中文字浮选栏 / 语言切换运行期 |
+| `99-tail.html` | 闭合 `</script>`、`</body>`、`</html>` |
+
+完整顺序见 `scripts/build.mjs` 中的 `MANIFEST`。
 
 > **文字样式改造（v56–v58 已落地）**：节点文字、外框标题、分组框标题、联系说明都支持全局 / 按类型 / 单对象统一调整，也支持只改选中的任意几个字；PNG / SVG / Word / PPT / JSON / 独立网页带样式，纯文字格式有可见降级提示。评估结论、三方案原型与分期验收见 `CHANGELOG.zh-CN.md` 的 v56–v58 条目，原型图见 `docs/prototypes/`。
 

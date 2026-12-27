@@ -146,7 +146,7 @@ One line to remember: **images / SVG / PDF / PPT·one slide** export "what you s
 
 ## Quick start
 
-1. Download [`src/mind-map.html`](src/mind-map.html) and keep it in a fixed folder
+1. Download [`dist/mind-map.html`](dist/mind-map.html) and keep it in a fixed folder
 2. **Double-click it** (or press `Ctrl+O` in a browser and pick it)
 3. The first screen offers four ways in
 
@@ -241,7 +241,7 @@ The search switches (`Aa` / whole word / regex) are not three matchers: one `fin
 **How it is verified**
 During development, jsdom loads the real page and runs end-to-end interaction tests — **65 suites, 4756 assertions** — then real Chrome headless covers what jsdom cannot: computed styles and true layout, real `PointerEvent` pinch zoom with anchor maths, real `elementFromPoint` hit testing (proving the mobile drawer isn't swallowed by the scrim), minimap canvas pixels, and genuinely filling localStorage to 5 MB to exercise quota recovery. Exports are unpacked and checked independently with Python `zipfile` and `python-pptx`.
 
-Every fix also gets a **counter-proof**: temporarily restore the old behaviour and confirm the same assertions **really turn red** — otherwise the test had no teeth (76 falsification scripts, each verifying the restored file with sha1), plus 50 real-Chrome probes for what jsdom cannot measure. Those full suites are maintained in the upstream development workspace; this repository ships the zero-dependency structure checks in [`tests/structure.test.mjs`](tests/structure.test.mjs), run in CI.
+Every fix also gets a **counter-proof**: temporarily restore the old behaviour and confirm the same assertions **really turn red** — otherwise the test had no teeth (76 falsification scripts, each verifying the restored file with sha1), plus 50 real-Chrome probes for what jsdom cannot measure. Those full suites are maintained in the upstream development workspace; this repository ships the zero-dependency build and structure checks in [`tests/build.test.mjs`](tests/build.test.mjs), run in CI.
 
 ---
 
@@ -249,8 +249,10 @@ Every fix also gets a **counter-proof**: temporarily restore the old behaviour a
 
 ```
 mind-map/
-├─ src/mind-map.html          ← the whole app: HTML + CSS + JS, double-click to run
-├─ tests/structure.test.mjs   ← zero-dependency structure checks (run in CI)
+├─ src/                       ← 50 source fragments (HTML + JS), concatenated in MANIFEST order
+├─ scripts/build.mjs          ← build script: src/ → dist/mind-map.html
+├─ dist/mind-map.html         ← committed single-file artifact: HTML + CSS + JS, double-click to run
+├─ tests/build.test.mjs       ← build reproducibility and structure checks (run in CI)
 ├─ docs/
 │  ├─ en/USAGE.md             ← full user guide (English)
 │  ├─ en/feature-map.svg      ← capability map (English)
@@ -264,7 +266,36 @@ mind-map/
 └─ VERSION                    ← single source of truth for the version number
 ```
 
-Run the checks with `node --test tests/*.test.mjs` from this directory.
+### For developers
+
+The distributed file is a single HTML file, but the source is split by responsibility under `src/`. **Edit the fragments and rebuild — never edit `dist/mind-map.html` directly:**
+
+```bash
+node scripts/build.mjs           # concatenate src/ (in MANIFEST order) into dist/mind-map.html
+node scripts/build.mjs --check   # verify dist/ matches src/, no write
+node --test tests/*.test.mjs     # build reproducibility + structure checks
+```
+
+- Fragments are **purely concatenated** in order — no bundler or transpiler; the artifact stays a zero-dependency, double-clickable single file.
+- Fragment names carry a two-digit ordering prefix; the authoritative order lives in `MANIFEST` inside `scripts/build.mjs`.
+
+| Fragment | Responsibility |
+| --- | --- |
+| `00-head.html` | DOCTYPE, styles, page skeleton and opening `<script>` |
+| `10-i18n.js` / `12-default-data.js` / `14-doc-parse.js` | bilingual string table / blank map / Markdown & outline parsing |
+| `20-core-render.js` / `22-page-isolation.js` / `24-node-link.js` / `26-text-style.js` | core layout & rendering / per-tab storage slots / node links / text style model |
+| `30-model.js` / `32-prefs.js` / `34-storage.js` / `36-layout.js` | tree build, serialize & undo / preferences / autosave & history / tree & org layout |
+| `38-find.js` / `40-bulk.js` / `42-outline.js` / `44-history-panel.js` / `46-workspace.js` | find & replace / bulk edits / outline panel / version history panel / workspace tabs |
+| `50-boundary.js` / `52-group-frame.js` / `54-frame-unify.js` / `56-relationship.js` / `58-node-image.js` / `60-summary.js` | boundaries / group frames / unified frames / relationships / node images / summaries |
+| `62-drag-node.js` / `64-topbar.js` / `66-edit.js` / `68-file.js` | drag to re-parent / command bar / editing / open & save |
+| `70-export-zip-office.js` / `71-xmind-bridge.js` / `72-xmind-import.js` / `74-export-ppt.js` | ZIP, Word, Excel and XMind export / XMind binary bridge / `.xmind` reader / PPT export |
+| `76-export-png.js` / `78-export-formats.js` / `79-print.js` / `80-backup.js` | PNG renderer / JSON, Markdown, OPML and SVG exports / print / auto backup |
+| `81-export-panel.js` / `82-fullscreen.js` / `83-guide.js` | export panel / fullscreen / in-app guide |
+| `84-interaction.js` / `85-touch.js` / `86-shortcuts.js` / `87-a11y.js` / `88-paste.js` / `89-keyboard.js` | canvas drag & zoom / touch gestures / shortcut table / overlay accessibility / paste / keyboard handling |
+| `90-toolbar.js` / `91-appearance.js` / `92-fontstyle-panel.js` / `93-inline-toolbar.js` / `94-lang-runtime.js` | toolbar wiring / appearance controls / text style panel / selection toolbar / language switching |
+| `99-tail.html` | closing `</script>`, `</body>`, `</html>` |
+
+See `MANIFEST` in `scripts/build.mjs` for the complete, ordered list.
 
 > **Text styling (shipped in v56-v58)**: node text, boundary titles, group-frame titles and relationship labels all support global / by-type / per-object styling, plus styling just a few selected characters. PNG / SVG / Word / PPT / JSON / standalone HTML keep the styles; plain-text formats show a visible downgrade hint. See the v56–v58 entries in `CHANGELOG.md` for the assessment and per-phase verification; prototype figures are under `docs/prototypes/`.
 

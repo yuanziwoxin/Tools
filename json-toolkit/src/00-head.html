@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON 快速格式化工具</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --panel: #ffffff;
+    --border: #d6dce5;
+    --text: #1f2733;
+    --muted: #6b7785;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --ok: #15803d;
+    --ok-bg: #e7f6ec;
+    --err: #b91c1c;
+    --err-bg: #fdeaea;
+    --warn: #b45309;
+    --warn-bg: #fef3e2;
+    --code-bg: #f1f4f9;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+    --gutter-bg: #eef1f6;
+    --tk-key: #0b66c3;
+    --tk-str: #067d17;
+    --tk-bool: #8250df;
+    --tk-num: #b45309;
+    --tk-punct: #57606a;
+  }
+  [data-theme="dark"] {
+    --bg: #010409;
+    --panel: #0d1117;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --primary: #2f81f7;
+    --primary-hover: #1f6feb;
+    --ok: #3fb950;
+    --ok-bg: #0d2818;
+    --err: #f85149;
+    --err-bg: #2d1517;
+    --warn: #d29922;
+    --warn-bg: #2d2410;
+    --code-bg: #0d1117;
+    --shadow: none;
+    --gutter-bg: #161b22;
+    --tk-key: #58a6ff;
+    --tk-str: #7ee787;
+    --tk-bool: #d2a8ff;
+    --tk-num: #ffa657;
+    --tk-punct: #8b949e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; width: 100%;
+    overflow: hidden;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 顶部标题 */
+  header {
+    flex: 0 0 auto;
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 18px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  header h1 { margin: 0; font-size: 17px; font-weight: 650; }
+  header p { margin: 0; font-size: 12px; opacity: .9; flex: 1 1 auto; }
+  header .theme-btn {
+    background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35);
+    border-radius: 7px; padding: 4px 12px; cursor: pointer; font-size: 13px; font-weight: 500;
+  }
+  header .theme-btn:hover { background: rgba(255,255,255,.28); }
+  [data-theme="dark"] header { background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border); }
+  [data-theme="dark"] header .theme-btn { background: rgba(255,255,255,.10); color: var(--text); border-color: var(--border); }
+  [data-theme="dark"] header .theme-btn:hover { background: rgba(255,255,255,.20); }
+
+  /* 工具条 */
+  .toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .toolbar .actions-divider { width: 1px; align-self: stretch; background: var(--border); margin: 2px 4px; }
+  .toolbar .opts { margin-left: auto; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: flex-end; }
+  button {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 6px 13px; border-radius: 7px; cursor: pointer; font-size: 13px; font-weight: 500;
+    transition: all .12s ease;
+  }
+  [data-theme="dark"] button { background: #161b22; }
+  button:hover { border-color: var(--primary); color: var(--primary); }
+  button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  button.primary:hover { background: var(--primary-hover); color: #fff; }
+  button.ghost { background: transparent; }
+  button.active-toggle { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .opts label { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+  select {
+    border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 13px;
+    background: #fff; color: var(--text);
+  }
+  [data-theme="dark"] select { background: #161b22; }
+  input[type="text"] {
+    border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 13px;
+    width: 220px; font-family: monospace; color: var(--text); background: #fff;
+  }
+  [data-theme="dark"] input[type="text"] { background: #161b22; }
+  input[type="checkbox"] { accent-color: var(--primary); }
+
+  /* 主区域：左右两栏各占一半，铺满剩余高度 */
+  .panes {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    gap: 0;
+  }
+  .pane {
+    flex: 1 1 50%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+  }
+  .pane + .pane { border-left: 1px solid var(--border); }
+  .pane-head {
+    flex: 0 0 auto;
+    min-height: 52px;
+    padding: 8px 14px;
+    font-size: 13px; font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    background: #fafbfc;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap;
+  }
+  [data-theme="dark"] .pane-head { background: #161b22; }
+  .pane-head .right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pane-head .head-hint { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .seg {
+    border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer;
+    font-size: 12px; font-weight: 500; color: var(--muted); background: #fff; user-select: none;
+  }
+  [data-theme="dark"] .seg { background: #161b22; }
+  .seg.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .pill { display:inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; background:#eef2f7; color:var(--muted); font-weight: 400; }
+  [data-theme="dark"] .pill { background: #21262d; }
+  .pill:empty { display: none; }
+  /* 输出结果后的醒目成功/失败标识：成功绿色、失败红色，一眼可见 */
+  .result-tag { font-size: 12.5px; font-weight: 700; margin-left: 10px; vertical-align: 1px; }
+  .result-tag.ok { color: var(--ok); }
+  .result-tag.err { color: var(--err); }
+  .result-tag.warn { color: var(--warn); }
+
+  /* 输入区（带行号） */
+  .editor {
+    flex: 1 1 auto; min-height: 0; display: flex; background: var(--code-bg);
+    position: relative;
+  }
+  .gutter {
+    flex: 0 0 auto; width: 52px; overflow: hidden; text-align: right;
+    padding: 12px 6px 12px 0; color: var(--muted);
+    font-family: "SF Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    font-size: 13px; line-height: 20px; user-select: none;
+    border-right: 1px solid var(--border); background: var(--gutter-bg);
+  }
+  .gutter .ln { padding: 0 8px; cursor: pointer; white-space: pre; }
+  .gutter .ln:hover { background: rgba(127,127,127,.12); }
+  .gutter .ln.err { color: var(--err); font-weight: 700; background: var(--err-bg); }
+  textarea#input {
+    flex: 1 1 auto; min-height: 0; width: 100%; border: none; border-radius: 0;
+    padding: 12px 14px; line-height: 20px;
+    font-family: "SF Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    font-size: 13px; color: var(--text); background: var(--code-bg);
+    resize: none; tab-size: 2;
+  }
+  textarea#input:focus { outline: none; }
+  .editor.dragover { outline: 2px dashed var(--primary); outline-offset: -4px; }
+  .input-wrap { position: relative; flex: 1 1 auto; min-width: 0; display: flex; }
+  /* 错误位置直接在原文（输入框）里标记：透明镜像覆盖层，高亮问题字符 + 列定位符 ^，不挡编辑 */
+  .input-mark, .cmperr {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 3;
+    pointer-events: none; overflow-y: auto; overflow-x: hidden;
+    color: transparent; background: transparent; box-sizing: border-box;
+    display: none; scrollbar-width: none;
+  }
+  .input-mark.show, .cmperr.show { display: block; }
+  .input-mark .mk-inner, .cmperr .mk-inner { position: relative; }
+  .input-mark .mk-ch, .cmperr .mk-ch { position: relative; color: #fff; background: var(--err); border-radius: 2px; box-shadow: 0 0 0 1px var(--err); }
+  .input-mark .mk-caret, .cmperr .mk-caret { position: absolute; left: 0; top: 100%; color: var(--err); font-weight: 700; line-height: 1; font-size: 12px; pointer-events: none; }
+  .input-mark::-webkit-scrollbar, .cmperr::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+  /* 输出区 */
+  .pane-body {
+    flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative;
+  }
+  .status {
+    position: absolute; top: 0; left: 0; right: 0;
+    margin: 0; padding: 10px 14px; font-size: 13px;
+    white-space: pre-wrap; word-break: break-word; font-family: monospace;
+    display: none; z-index: 5; max-height: 100%; overflow: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,.10);
+  }
+  .status.show { display: block; }
+  .status.ok { background: var(--ok-bg); color: var(--ok); border-bottom: 2px solid #b6e2c4; }
+  .status.err { background: var(--err-bg); color: var(--err); }
+  .status.warn { background: var(--warn-bg); color: var(--warn); border-bottom: 2px solid #f5d6a8; }
+  .status .caret { color: var(--err); font-weight: 700; }
+  .errjump {
+    margin-top: 8px; border: 1px solid currentColor; background: transparent; color: inherit;
+    border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer;
+  }
+  .out { flex: 1 1 auto; min-height: 0; display: block; }
+  pre.outbox {
+    margin: 0; height: 100%; background: var(--code-bg);
+    padding: 12px 14px; max-height: 100%; overflow: auto; white-space: pre;
+    font-family: "SF Mono", "Cascadia Code", Consolas, "Courier New", monospace; font-size: 13px; line-height: 20px;
+    /* 禁用字距与连字：避免连续 * 等符号因字距调整出现高低不齐（脱敏 *** 显示对齐） */
+    font-kerning: none; font-variant-ligatures: none; font-feature-settings: "kern" 0, "liga" 0, "calt" 0;
+  }
+  pre.outbox:empty::before { content: "（输出将显示在这里）"; color: var(--muted); }
+  .tk-key { color: var(--tk-key); }
+  .tk-str { color: var(--tk-str); }
+  .tk-bool { color: var(--tk-bool); }
+  .tk-num { color: var(--tk-num); }
+  .tk-punct { color: var(--tk-punct); }
+
+  /* 解析错误视图（高亮问题行 + 列定位符） */
+  .errview { height: 100%; overflow: auto; padding: 12px 14px; background: var(--code-bg); font-family: "SF Mono","Cascadia Code",Consolas,"Courier New",monospace; font-size: 13px; }
+  .errview-head { color: var(--err); font-weight: 600; white-space: pre-wrap; word-break: break-word; display: flex; align-items: flex-start; gap: 10px; }
+  .errview-head .ejump { flex: 0 0 auto; border: 1px solid currentColor; background: transparent; color: var(--err); border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer; font-weight: 400; }
+  .errview-sub { color: var(--err); margin: 6px 0 10px; font-size: 12px; opacity: .92; }
+  .errview-hint { color: var(--muted); margin: 0 0 10px; font-size: 12px; }
+  .errcode { line-height: 20px; }
+  .errln { display: flex; }
+  .errln .errno { flex: 0 0 44px; text-align: right; padding-right: 12px; color: var(--muted); user-select: none; }
+  .errln .errtext { white-space: pre; flex: 1 1 auto; min-width: 0; }
+  .errln.err { background: var(--err-bg); }
+  .errln.err .errtext, .errln.err .errno { color: var(--err); font-weight: 600; }
+  .errln.caretln .errtext { color: var(--err); font-weight: 700; }
+  /* 对比模式错误覆盖层 .cmperr 已改为透明镜像（见上方 .input-mark/.cmperr 共用规则），直接在原输入框文本上标记问题字符 + ^ */
+  /* diff 行 */
+  .diff-line { white-space: pre; font-family: "SF Mono", "Cascadia Code", Consolas, "Courier New", monospace; font-size: 13px; line-height: 1.5; padding: 0 6px; display: block; }
+  .diff-eq { color: var(--text); }
+  .diff-del { background: var(--err-bg); color: var(--err); }
+  .diff-add { background: var(--ok-bg); color: var(--ok); }
+
+  /* 对比模式：左右两个并列输入框，内联高亮差异 */
+  .compare { display: none; flex: 1 1 auto; min-height: 0; flex-direction: column; background: var(--panel); }
+  .compare.show { display: flex; }
+  .compare-bar { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border); font-size: 13px; }
+  .compare-bar .legend { display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
+  .lg-del { color: var(--err); } .lg-add { color: var(--ok); }
+  .cmp-status { font-size: 12px; color: var(--err); }
+  .cmp-status.ok { color: var(--ok); }
+  .compare-cols { flex: 1 1 auto; min-height: 0; display: flex; }
+  .compare-col { flex: 1 1 50%; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .compare-col + .compare-col { border-left: 1px solid var(--border); }
+  .col-head { flex: 0 0 auto; padding: 8px 14px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--border); background: #fafbfc; display: flex; align-items: center; gap: 8px; }
+  [data-theme="dark"] .col-head { background: #161b22; }
+  .col-head .cnt { font-weight: 400; color: var(--muted); }
+  .cmp-editor { flex: 1 1 auto; min-height: 0; position: relative; background: var(--code-bg); }
+  textarea.cmp-input { flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: none; border-radius: 0; padding: 12px 14px; line-height: 20px; font-family: "SF Mono","Cascadia Code",Consolas,"Courier New",monospace; font-size: 13px; color: var(--text); background: var(--code-bg); resize: none; tab-size: 2; }
+  textarea.cmp-input:focus { outline: none; }
+  .diffview { position: absolute; inset: 0; overflow: auto; background: var(--code-bg); padding: 12px 14px; font-family: "SF Mono","Cascadia Code",Consolas,"Courier New",monospace; font-size: 13px; line-height: 20px; white-space: pre; cursor: pointer; }
+  .diffview .dl { display: block; padding: 0 4px; }
+  .diffview .dl.eq { color: var(--text); }
+  .diffview .dl.del { background: var(--err-bg); color: var(--err); }
+  .diffview .dl.add { background: var(--ok-bg); color: var(--ok); }
+  .diffview .dl .lno { display: inline-block; width: 40px; text-align: right; margin-right: 12px; color: var(--muted); user-select: none; }
+
+  /* 树视图 */
+  .treeview { display: none; height: 100%; overflow: auto; background: var(--code-bg); padding: 10px 14px; font-family: "SF Mono","Cascadia Code",Consolas,monospace; font-size: 13px; line-height: 1.7; }
+  .tree-tools { margin-bottom: 8px; display: flex; gap: 8px; }
+  .tree-tools button { font-size: 12px; padding: 3px 10px; }
+  .tv-toggle { cursor: pointer; display: inline-block; width: 14px; color: var(--muted); user-select: none; }
+  .tv-key { color: var(--tk-key); }
+  .tv-str { color: var(--tk-str); }
+  .tv-num { color: var(--tk-num); }
+  .tv-bool { color: var(--tk-bool); }
+  .tv-null { color: var(--muted); font-style: italic; }
+  .tv-meta { color: var(--muted); }
+  .tv-children { margin-left: 14px; border-left: 1px dashed var(--border); padding-left: 10px; }
+  .tree-node.collapsed > .tv-children { display: none; }
+
+  /* 底部路径条 */
+  .pathbar {
+    flex: 0 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    padding: 8px 14px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+  }
+  .pathbar .path-title { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .pathbar input[type="text"] {
+    flex: 1 1 320px; min-width: 180px;
+    border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 13px;
+    font-family: monospace; color: var(--text); background: #fff;
+  }
+  [data-theme="dark"] .pathbar input[type="text"] { background: #161b22; }
+  .pathbar .hint { color: var(--muted); }
+  .getmsg {
+    display: none; margin: 0;
+    padding: 8px 34px 8px 12px; border-radius: 8px; font-size: 13px; white-space: pre-wrap; word-break: break-word; font-family: monospace;
+  }
+  .getmsg.show { display: block; }
+  .getmsg.ok { background: var(--ok-bg); color: var(--ok); }
+  .getmsg.err { background: var(--err-bg); color: var(--err); }
+  .getmsg.warn { background: var(--warn-bg); color: var(--warn); }
+  .getmsg-wrap { flex: 1 1 100%; display: none; position: relative; }
+  .getmsg-wrap.show { display: block; }
+  .get-close {
+    position: absolute; top: 6px; right: 6px; width: 22px; height: 22px;
+    border: none; background: transparent; color: inherit; cursor: pointer;
+    font-size: 16px; line-height: 1; border-radius: 5px; opacity: .65;
+  }
+  .get-close:hover { opacity: 1; background: rgba(127,127,127,.18); }
+  .hint { font-size: 12px; color: var(--muted); }
+  code { font-family: "SF Mono", Consolas, monospace; background: #eef2f7; padding: 1px 5px; border-radius: 4px; }
+  [data-theme="dark"] code { background: #21262d; }
+
+  /* 解码辅助弹窗 */
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: flex-start; justify-content: center; z-index: 50; padding-top: 12vh; }
+  .modal-box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; width: min(560px, 92vw); box-shadow: var(--shadow); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .modal input[type="text"] { width: 100%; }
+
+  /* 自适应：窄屏改为上下堆叠 */
+  @media (max-width: 820px) {
+    .panes { flex-direction: column; }
+    .pane + .pane { border-left: none; border-top: 1px solid var(--border); }
+    .compare-cols { flex-direction: column; }
+    .compare-col + .compare-col { border-left: none; border-top: 1px solid var(--border); }
+    .toolbar .actions-divider { display: none; }
+    .toolbar .opts { margin-left: 0; justify-content: flex-start; width: 100%; }
+  }
+  /* 历史弹窗头部在极窄屏下整体换行，但按钮组仍保持一行水平 */
+  @media (max-width: 520px) {
+    .hist-box .modal-head { flex-wrap: wrap; }
+    #histSearch { width: 100%; flex: 1 1 100%; }
+  }
+
+  /* 历史记录面板 */
+  .hist-box { width: min(660px, 94vw); max-height: 82vh; display: flex; flex-direction: column; }
+  .hist-box .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hist-box .head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; }
+  /* 用 ID 提高优先级，覆盖 .modal input[type=text]{width:100%}，避免搜索框抢占整行导致按钮换行 */
+  #histSearch { width: 160px; flex: 0 0 auto; }
+  .hist-box .head-actions .ghost { white-space: nowrap; flex: 0 0 auto; }
+  .hist-list { overflow-y: auto; margin-top: 6px; padding-right: 2px; }
+  .hist-empty { color: var(--muted); text-align: center; padding: 30px 0; font-size: 13px; }
+  .hist-item {
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto auto; gap: 4px 8px;
+    padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+    cursor: pointer; background: var(--panel); transition: all .12s ease;
+  }
+  .hist-item:hover { border-color: var(--primary); background: var(--code-bg); }
+  .hist-item .hist-row1 { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .hist-item .hist-snip { grid-column: 1; grid-row: 2; font-family: "SF Mono",Consolas,monospace; font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hist-item .hist-meta { grid-column: 1; grid-row: 3; font-size: 11px; color: var(--muted); }
+  .hist-item .hist-right { grid-column: 2; grid-row: 1 / span 3; align-self: start; justify-self: end; display: flex; align-items: center; gap: 6px; }
+  .hist-item .hist-status { font-size: 11px; font-weight: 600; line-height: 1; }
+  .hist-item .hist-status.ok { color: var(--ok); }
+  .hist-item .hist-status.err { color: var(--err); }
+  .hist-item .hist-del { border: none; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; opacity: .55; padding: 0 4px; border-radius: 6px; }
+  .hist-item .hist-del:hover { color: var(--err); opacity: 1; background: var(--err-bg); }
+  .hist-badge { flex: 0 0 auto; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; color: #fff; }
+  .hist-badge.fmt { background: var(--primary); }
+  .hist-badge.cmp { background: #7c3aed; }
+  .hist-title { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .hist-close { border: none; background: transparent; font-size: 20px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 6px; border-radius: 6px; }
+  .hist-close:hover { color: var(--text); background: rgba(127,127,127,.16); }
+
+  /* ---------------- 新增功能样式 ---------------- */
+  /* 全文搜索 */
+  .search-bar { display: inline-flex; align-items: center; gap: 6px; }
+  .search-bar input[type="text"] { width: 150px; }
+  .search-bar .sbtn { padding: 3px 9px; font-size: 12px; }
+  .search-bar .scount { font-size: 12px; color: var(--muted); min-width: 46px; text-align: center; }
+  .search-bar .sreg { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 3px; }
+  mark.srch { background: #ffe58a; color: #000; border-radius: 2px; }
+  mark.srch.cur { background: var(--primary); color: #fff; }
+  [data-theme="dark"] mark.srch { background: #6e5b00; color: #fff7d6; }
+  [data-theme="dark"] mark.srch.cur { background: var(--primary); color: #fff; }
+  .input-search { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 4; pointer-events: none; overflow: hidden; color: transparent; background: transparent; display: none; box-sizing: border-box; }
+  .input-search.show { display: block; }
+  .input-search .mk-inner { position: relative; }
+  .input-search mark.srch { color: transparent; background: rgba(255,229,138,.7); box-shadow: 0 0 0 1px #d4a017; border-radius: 2px; }
+  .input-search mark.srch.cur { background: var(--primary); }
+  [data-theme="dark"] .input-search mark.srch { background: rgba(110,91,0,.6); box-shadow: 0 0 0 1px #8a6d00; }
+  .input-search mark.srch.cur { background: var(--primary); }
+  /* 光标行列 */
+  .caret-info { font-size: 12px; color: var(--muted); font-family: monospace; white-space: nowrap; }
+  /* 树搜索 */
+  .tree-search { margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .tree-search input[type="text"] { flex: 1 1 auto; width: auto; }
+  .tree-node.dim > .tv-children { opacity: .35; }
+  .tree-node.match > .tree-line > .tv-key,
+  .tree-node.match > .tree-line > .tv-str,
+  .tree-node.match > .tree-line > .tv-num { background: #ffe58a; border-radius: 2px; }
+  [data-theme="dark"] .tree-node.match > .tree-line > .tv-key,
+  [data-theme="dark"] .tree-node.match > .tree-line > .tv-str,
+  [data-theme="dark"] .tree-node.match > .tree-line > .tv-num { background: #6e5b00; }
+  /* 结构化 diff 摘要 */
+  .diff-summary { flex: 0 0 auto; margin: 0 14px 8px; padding: 8px 12px; border-radius: 8px; background: var(--code-bg); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.7; max-height: 160px; overflow: auto; }
+  .diff-summary .ds-title { font-weight: 600; margin-bottom: 4px; }
+  .diff-summary .ds-a { color: var(--err); }
+  .diff-summary .ds-b { color: var(--ok); }
+  .diff-summary .ds-c { color: var(--warn); }
+  .diff-summary code { user-select: text; }
+  .diff-summary code.ds-path { cursor: pointer; border-bottom: 1px dashed currentColor; padding: 0 1px; border-radius: 3px; }
+  .diff-summary code.ds-path:hover { background: var(--warn); color: #fff; border-bottom-color: transparent; }
+  .diffview .dl.flash { box-shadow: inset 0 0 0 9999px rgba(255, 193, 7, 0.4); transition: box-shadow .2s; }
+  /* 对比栏新增控件 */
+  .compare-bar .cb-opt { display: inline-flex; align-items: center; gap: 4px; }
+  .compare-bar #btnPatch { margin-left: 4px; }
+  .cmp-search { display: inline-flex; align-items: center; gap: 6px; }
+  .cmp-search input[type="text"] { width: 150px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--code-bg); color: var(--text); font-size: 13px; }
+  .cmp-search input[type="text"]:focus { outline: none; border-color: var(--primary); }
+  .cmp-search .cnt { min-width: 38px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cmp-search .ghost { padding: 3px 8px; line-height: 1.2; }
+  /* 历史搜索 */
+  .hist-list .hist-item.hidden { display: none; }
+  /* 脱敏/导出按钮行 */
+  .toolbar .actions .btn-redact { }
+  /* Schema 校验弹窗 */
+  .schema-panel .schema-input { width: 100%; height: 200px; resize: vertical; font-family: monospace; }
+  .schema-result { margin-top: 10px; white-space: pre-wrap; font-family: monospace; font-size: 13px; border-radius: 8px; padding: 10px 12px; }
+  .schema-result.ok { background: var(--ok-bg); color: var(--ok); }
+  .schema-result.err { background: var(--err-bg); color: var(--err); }
+  /* 帮助弹窗 */
+  .help-box { width: min(720px, 94vw); max-height: 84vh; display: flex; flex-direction: column; }
+  .help-box .help-body { overflow: auto; padding: 4px 16px 16px; font-size: 13px; line-height: 1.7; }
+  .help-box h3 { margin: 16px 0 6px; font-size: 14px; }
+  .help-box kbd { font-family: monospace; background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 12px; }
+  .help-box ul { margin: 4px 0; padding-left: 20px; }
+  .help-box code { user-select: text; }
+  /* 通用 modal 复用 .modal 已有样式；确保弹窗内容区可滚动 */
+  .modal { align-items: center; justify-content: center; }
+  /* ==== v2 styles start ==== */
+  /* R02/R03/R04：非致命风险提示条（独立于 status，不干扰成功/失败判定） */
+  .notice { display: none; margin: 0 14px 8px; padding: 8px 12px; border-radius: 8px; font-size: 12.5px; line-height: 1.65; background: var(--warn-bg); color: var(--warn); border: 1px solid #f0d3a0; }
+  .notice.show { display: block; }
+  .notice.info { background: var(--ok-bg); color: var(--ok); border-color: #b6e2c4; }
+  .notice code { font-family: "SF Mono", Consolas, monospace; user-select: text; }
+  .notice .nt-close { float: right; cursor: pointer; border: none; background: transparent; color: inherit; font-size: 15px; line-height: 1; padding: 0 2px; }
+  /* R07 命令面板 */
+  .cmd-box { width: min(560px, 94vw); max-height: 70vh; display: flex; flex-direction: column; }
+  .cmd-box .cmd-input { width: 100%; box-sizing: border-box; font-size: 15px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--text); }
+  .cmd-list { overflow: auto; margin-top: 8px; }
+  .cmd-item { padding: 8px 12px; cursor: pointer; border-radius: 6px; display: flex; justify-content: space-between; gap: 10px; }
+  .cmd-item:hover, .cmd-item.sel { background: var(--code-bg); }
+  .cmd-item small { color: var(--muted); }
+  /* R08 搜索扩展 */
+  .pane-head { position: relative; }
+  .search-bar .sopt { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; }
+  .search-bar .replace-in { width: 82px; }
+  .search-list { position: absolute; right: 0; top: 100%; z-index: 20; max-height: 230px; overflow: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.15); min-width: 250px; display: none; font-size: 12px; }
+  .search-list.show { display: block; }
+  .search-list div { padding: 5px 10px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-list div:hover { background: var(--code-bg); }
+  /* R11 可读性 */
+  body.wrap-out pre.outbox { white-space: pre-wrap; word-break: break-word; }
+  body.single-pane #panes { flex-direction: column; }
+  body.single-pane .pane + .pane { border-left: none; border-top: 1px solid var(--border); }
+  body.max-out #inputPane { display: none; }
+  pre.outbox, textarea#input { font-size: var(--code-fs, 13px); }
+  /* R05/R22 小面板 */
+  .mini-panel .mini-body { overflow: auto; font-size: 13px; line-height: 1.7; }
+  .mini-panel label { display: block; margin: 8px 0; }
+  .mini-panel input[type="text"], .mini-panel select { width: 100%; box-sizing: border-box; }
+  .q-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 14px; margin: 8px 0; }
+  .q-grid b { color: var(--text); }
+  .q-warn { color: var(--warn); }
+  /* R27 分段加载 */
+  .chunk-more, .tv-lazy { display: block; margin: 10px 0; padding: 7px 12px; cursor: pointer; }
+  /* R13 摘要展开 / 返回 */
+  .diff-summary .ds-path.ds-extra { display: none; }
+  .diff-summary.expanded .ds-path.ds-extra { display: inline; }
+  .diff-summary .ds-expand { cursor: pointer; border: none; background: transparent; color: var(--primary); font-size: 12px; margin-left: 8px; }
+  #backToSummary { position: fixed; right: 22px; bottom: 22px; z-index: 30; display: none; }
+  #backToSummary.show { display: block; }
+  /* R10 输出就地编辑 */
+  .out-edit { width: 100%; height: 100%; min-height: 260px; box-sizing: border-box; background: var(--code-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-family: "SF Mono", Consolas, monospace; font-size: var(--code-fs, 13px); line-height: 20px; }
+  /* R23 历史增强 / R24 工作区 / R30 关于 */
+  .hist-filterbar { display: flex; gap: 8px; align-items: center; padding: 6px 2px; font-size: 12px; flex-wrap: wrap; }
+  .hist-item.pinned { border-left: 3px solid var(--warn); }
+  .hist-pin { border: none; background: transparent; cursor: pointer; color: var(--muted); font-size: 13px; }
+  .hist-pin.on { color: var(--warn); }
+  .ws-item { padding: 6px 8px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
+  .about-ver { font-size: 18px; font-weight: 700; color: var(--primary); }
+  .decode-ext { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .codec-out { white-space: pre-wrap; word-break: break-all; font-family: monospace; font-size: 12.5px; margin-top: 8px; }
+  /* ==== v2 styles end ==== */
+</style>
+</head>
+<body>
+  <header>
+    <h1>JSON 快速格式化工具</h1>
+    <p>校验 · 格式化 · 压缩 · 点路径取值 · 结构统计 · 树视图 · YAML/CSV 互转 · 对比 Diff · 时间戳/Base64 解码 — 纯本地运行，不上传任何数据</p>
+    <button class="theme-btn" id="btnAbout">关于</button>
+    <button class="theme-btn" id="btnHelp">帮助</button>
+    <button class="theme-btn" id="btnTheme">暗色</button>
+  </header>
+
+  <div class="toolbar">
+    <div class="actions">
+      <button class="primary" id="btnFormat">格式化</button>
+      <button id="btnMinify">压缩成单行</button>
+      <button id="btnValidate">校验合法性</button>
+      <div class="actions-divider"></div>
+      <button id="btnStats">结构统计</button>
+      <button id="btnYaml">转 YAML</button>
+      <button id="btnCsv">转 CSV</button>
+      <button id="btnFromYaml">解析 YAML</button>
+      <button id="btnFromCsv">解析 CSV</button>
+      <div class="actions-divider"></div>
+      <button id="btnSchema">Schema 校验</button>
+      <button id="btnRedact">脱敏</button>
+      <button id="btnToXml">转 XML</button>
+      <button id="btnFromXml">解析 XML</button>
+      <div class="actions-divider"></div>
+      <button id="btnDiff">对比模式</button>
+      <button id="btnDecode">解码辅助</button>
+      <div class="actions-divider"></div>
+      <button id="btnHistory">历史记录</button>
+      <button class="ghost" id="btnClear">清空</button>
+    </div>
+    <div class="opts">
+      <label>缩进
+        <select id="indent">
+          <option value="2">2 空格</option>
+          <option value="4">4 空格</option>
+          <option value="tab">Tab</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="sortKeys"> 按字母排序键名</label>
+      <label><input type="checkbox" id="escapeUnicode"> 转义非 ASCII 为 \u</label>
+      <label title="允许注释、单引号、无引号键、尾逗号（NaN/Infinity 将转为 null）"><input type="checkbox" id="looseMode"> 宽松模式 (JSON5)</label>
+      <label title="输入合法 JSON 时自动格式化（防抖，保存滚动位置）"><input type="checkbox" id="autoFormat"> 自动格式化</label>
+      <label title="超过 2^53 的大整数改为以字符串保留原文，避免 JSON.parse 静默改写数值"><input type="checkbox" id="preciseNums"> 精度安全模式</label>
+      <label title="输出区自动换行"><input type="checkbox" id="wrapOut"> 自动换行</label>
+      <label>字号
+        <select id="fontSize"><option value="12">12</option><option value="13" selected>13</option><option value="14">14</option><option value="16">16</option></select>
+      </label>
+      <label>布局
+        <select id="layoutMode"><option value="dual">双栏</option><option value="single">单栏</option></select>
+      </label>
+      <label title="隐藏输入区，输出区铺满"><input type="checkbox" id="maxOut"> 最大化输出</label>
+      <select id="moreOps" title="更多操作（Ctrl+K 可搜索全部命令）">
+        <option value="">更多操作…</option>
+        <option value="ndjson">解析 NDJSON / JSON Lines</option>
+        <option value="tondjson">导出 NDJSON</option>
+        <option value="quality">数据质量扫描</option>
+        <option value="redactCfg">脱敏配置</option>
+        <option value="toquery">JSON → QueryString</option>
+        <option value="fromquery">解析 QueryString</option>
+        <option value="totoml">JSON → TOML</option>
+        <option value="fromtoml">解析 TOML</option>
+        <option value="mock">由 Schema 生成 Mock</option>
+        <option value="fold">按层级折叠输出</option>
+        <option value="editout">就地编辑输出</option>
+        <option value="workspace">工作区 / 多会话</option>
+        <option value="about">关于 / 版本</option>
+        <option value="cmd">命令面板</option>
+      </select>
+      <label title="折叠输出时保留的层级">折叠到
+        <select id="foldLevel"><option value="1">1 层</option><option value="2">2 层</option><option value="3" selected>3 层</option><option value="4">4 层</option></select>
+      </label>
+    </div>
+  </div>
+
+  <!-- 对比模式：左右两个并列输入框，内联高亮差异 -->
+  <section class="compare" id="compareView">
+    <div class="compare-bar">
+      <strong>对比模式</strong>
+      <span class="hint">左右分别输入 JSON A / B，点击「对比」自动格式化并在两侧高亮差异（红＝仅 A 有，绿＝仅 B 有）</span>
+      <span class="legend"><span class="lg-del">■ 仅 A</span> <span class="lg-add">■ 仅 B</span></span>
+      <label class="cb-opt" title="递归排序对象键后比对，键顺序变化不再产生噪声差异"><input type="checkbox" id="ignoreOrder" checked> 忽略键顺序（结构化）</label>
+      <label class="cb-opt"><input type="checkbox" id="onlyDiff"> 只看差异</label>
+      <label class="cb-opt"><input type="checkbox" id="syncScroll" checked> 同步滚动</label>
+      <label class="cb-opt" title="编辑任一侧后自动重新对比"><input type="checkbox" id="autoCmp"> 自动重对比</label>
+      <label class="cb-opt" title="逗号分隔，如 a.b,a.c[0]；这些路径不参与对比"><input type="text" id="ignorePaths" placeholder="忽略路径…" style="width:118px;"></label>
+      <button id="btnSwapAB" class="ghost" title="交换 A / B">⇄ 交换</button>
+      <span class="cmp-search">
+        <input type="text" id="cmpSearchInput" placeholder="搜索差异…" title="Ctrl+F 聚焦">
+        <button id="cmpSearchPrev" class="ghost" title="上一个 (Shift+Enter)">↑</button>
+        <button id="cmpSearchNext" class="ghost" title="下一个 (Enter)">↓</button>
+        <span class="cnt" id="cmpSearchCount"></span>
+        <label class="sreg" title="正则模式"><input type="checkbox" id="cmpSearchRegex"> .*</label>
+      </span>
+      <span class="cmp-status" id="cmpStatus"></span>
+      <span style="margin-left:auto; display:flex; gap:8px;">
+        <button class="primary" id="btnDiffRun">对比</button>
+        <button id="btnPatch" style="display:none;">导出 JSON Patch</button>
+        <button id="btnDiffEdit" style="display:none;">编辑</button>
+        <button class="ghost" id="btnDiffClose">退出对比</button>
+      </span>
+    </div>
+    <div class="diff-summary" id="diffSummary" style="display:none;"></div>
+    <div class="compare-cols">
+      <div class="compare-col">
+        <div class="col-head">JSON A（基准）<span class="cnt" id="cntA"></span></div>
+        <div class="cmp-editor">
+          <textarea id="inputA" class="cmp-input" placeholder="在此粘贴用于对比的 JSON A（支持宽松模式）..." spellcheck="false"></textarea>
+          <div class="diffview" id="diffA" style="display:none;"></div>
+          <div class="cmperr" id="errA" style="display:none;"></div>
+        </div>
+      </div>
+      <div class="compare-col">
+        <div class="col-head">JSON B（对比）<span class="cnt" id="cntB"></span></div>
+        <div class="cmp-editor">
+          <textarea id="inputB" class="cmp-input" placeholder="在此粘贴用于对比的 JSON B（支持宽松模式）..." spellcheck="false"></textarea>
+          <div class="diffview" id="diffB" style="display:none;"></div>
+          <div class="cmperr" id="errB" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="panes" id="panes">
+    <!-- 输入 -->
+    <section class="pane" id="inputPane">
+      <div class="pane-head">
+        <span>① 输入 JSON</span>
+        <span class="right">
+          <span class="head-hint">支持多行 · 自动跳过 UTF-8 BOM · 拖拽 .json 文件可载入</span>
+          <span class="caret-info" id="caretInfo">行 1, 列 1</span>
+          <select id="sample">
+            <option value="">载入示例…</option>
+            <option value="api">API 响应</option>
+            <option value="schema">json_schema</option>
+            <option value="deep">深层嵌套</option>
+          </select>
+        </span>
+      </div>
+      <div class="editor" id="editor">
+        <div class="gutter" id="gutter"><div class="ln">1</div></div>
+          <div class="input-wrap" id="inputWrap">
+            <textarea id="input" placeholder='粘贴或输入 JSON，例如：{"name":"张三","age":30,"tags":["a","b"]}（支持多行，自动跳过 UTF-8 BOM）' spellcheck="false"></textarea>
+            <div class="input-mark" id="inputMark"><div class="mk-inner"></div></div>
+            <div class="input-search" id="searchMark"><div class="mk-inner"></div></div>
+          </div>
+      </div>
+    </section>
+
+    <!-- 输出 -->
+    <section class="pane" id="outputPane">
+      <div class="pane-head">
+        <span>② 输出结果<span class="result-tag" id="resultTag"></span></span>
+        <span class="right">
+          <span class="search-bar" id="searchBar">
+            <input type="text" id="searchInput" placeholder="搜索…" title="Ctrl+F 聚焦">
+            <button class="sbtn" id="searchPrev" title="上一个">↑</button>
+            <button class="sbtn" id="searchNext" title="下一个">↓</button>
+            <span class="scount" id="searchCount"></span>
+            <label class="sreg" title="正则模式"><input type="checkbox" id="searchRegex"> .*</label>
+            <label class="sopt" title="区分大小写"><input type="checkbox" id="searchCase"> Aa</label>
+            <label class="sopt" title="全词匹配"><input type="checkbox" id="searchWhole"> W</label>
+            <input type="text" id="replaceInput" class="replace-in" placeholder="替换为…">
+            <button class="sbtn" id="btnReplace" title="替换当前命中">替换</button>
+            <button class="sbtn" id="btnReplaceAll" title="替换全部命中">全部</button>
+          </span>
+          <div class="search-list" id="searchList"></div>
+          <span class="seg active" id="segText">高亮</span>
+          <span class="seg" id="segTree">树</span>
+          <span class="pill" id="meta">等待操作</span>
+          <button id="btnToInput" title="把当前结果回填到输入框">回填输入</button>
+          <button id="btnCopy">复制结果</button>
+          <button id="btnDownload">下载</button>
+        </span>
+      </div>
+      <div class="pane-body">
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        <div class="out" id="outWrap">
+          <pre class="outbox" id="output"></pre>
+          <textarea id="outEdit" class="out-edit" style="display:none;" spellcheck="false"></textarea>
+          <div id="outEditBar" style="display:none; gap:8px; margin:8px 0;">
+            <button class="primary" id="btnApplyOutEdit">应用并回填输入</button>
+            <button id="btnCancelOutEdit">取消</button>
+          </div>
+          <div class="errview" id="errView" style="display:none;"></div>
+          <div class="treeview" id="tree">
+            <div class="tree-tools">
+              <input type="text" id="treeSearch" placeholder="搜索节点（键名/值）…">
+              <button id="treeExpand">展开全部</button>
+              <button id="treeCollapse">折叠全部</button>
+            </div>
+            <div id="treeRoot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 路径取值 -->
+  <div class="pathbar">
+    <span class="path-title">③ 点路径取值</span>
+    <label class="hint" title="勾选后支持 JSONPath 语法（如 $..price、$.list[?(@.score>=90)]、[0:2]、[*]）；以 $ 开头会自动启用"><input type="checkbox" id="jsonPathMode"> JSONPath</label>
+    <label class="hint" title="使用 RFC 6901 JSON Pointer 取值（如 /a/b/0、- 取根）；以 / 开头会自动启用"><input type="checkbox" id="pointerMode"> Pointer</label>
+    <input type="text" id="path" placeholder="点路径 a.b[0].c ｜ 或 JSONPath $..price / $.list[?(@.score>=90)]">
+    <button id="btnGet">取值</button>
+    <button id="btnGetToInput" title="把取值结果回填到输入框">回填</button>
+    <span class="hint">点路径：<code>.</code> 进对象键，<code>[N]</code> 进数组；JSONPath：<code>$</code> 根，<code>..</code> 递归，<code>[?()]</code> 过滤，<code>[0:2]/[*]</code> 切片/通配</span>
+    <div class="getmsg-wrap" id="getWrap">
+      <div class="getmsg" id="getStatus"></div>
+      <button class="get-close" id="getClose" title="关闭" aria-label="关闭">×</button>
+    </div>
+  </div>
+
+  <!-- 解码辅助弹窗 -->
+  <div class="modal" id="decodePanel">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>时间戳 / Base64 辅助解码</strong>
+        <button id="btnDecodeClose" class="ghost">关闭</button>
+      </div>
+      <input type="text" id="decodeInput" placeholder="粘贴一个值，如 1700000000 或 base64 字符串">
+      <div class="getmsg" id="decodeResult"></div>
+      <div class="hint" style="margin-top:8px;">说明：自动识别 10 位(秒)/13 位(毫秒) Unix 时间戳，以及标准 Base64 字符串并尝试 UTF-8 解码为可读文本。</div>
+      <div style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
+        <strong>JWT 解码</strong>
+        <input type="text" id="jwtInput" placeholder="粘贴 JWT（header.payload.signature）" style="width:100%;margin-top:6px;">
+        <div class="getmsg" id="jwtResult" style="margin-top:8px;"></div>
+      </div>
+      <div style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
+        <strong>批量解码 / 编码互转</strong>
+        <div class="decode-ext">
+          <button id="btnBatchDecode">批量解码</button>
+          <button id="btnUrlEnc">URL 编码</button>
+          <button id="btnUrlDec">URL 解码</button>
+          <button id="btnHtmlEnc">HTML 实体</button>
+          <button id="btnUniEsc">Unicode 转义</button>
+          <button id="btnUniUnesc">反转义</button>
+        </div>
+        <div class="codec-out" id="codecOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 历史记录面板 -->
+  <div class="modal" id="historyPanel" style="display:none;">
+    <div class="modal-box hist-box">
+      <div class="modal-head">
+        <strong>历史记录</strong>
+        <div class="head-actions">
+          <input type="text" id="histSearch" class="hist-search" placeholder="筛选历史…">
+          <button id="histExport" class="ghost">导出</button>
+          <button id="histImport" class="ghost">导入</button>
+          <input type="file" id="histImportFile" accept="application/json" style="display:none;">
+          <button id="histClear" class="ghost">清空历史</button>
+          <button id="historyClose" class="hist-close" title="关闭">×</button>
+        </div>
+      </div>
+      <div class="hist-filterbar">
+        <label>筛选
+          <select id="histFilter"><option value="all">全部</option><option value="ok">仅成功</option><option value="fail">仅失败</option><option value="compare">仅对比</option><option value="fmt">仅格式化</option></select>
+        </label>
+        <label>保留条数 <input type="number" id="histMax" min="10" max="500" value="30" style="width:64px;"></label>
+        <span class="hint" id="histCount"></span>
+      </div>
+      <div class="hist-list" id="histList"></div>
+    </div>
+  </div>
+
+  <!-- Schema 校验弹窗 -->
+  <div class="modal" id="schemaPanel" style="display:none;">
+    <div class="modal-box schema-panel">
+      <div class="modal-head">
+        <strong>JSON Schema 校验</strong>
+        <button id="schemaClose" class="ghost">关闭</button>
+      </div>
+      <div class="hint" style="margin:8px 0;">用左侧输入框的 JSON 数据，校验下方 Schema（轻量 draft-07 核心：type / required / properties / items / enum / format / 长度与数值范围等）。</div>
+      <textarea class="schema-input" id="schemaInput" placeholder='{"type":"object","required":["name"],"properties":{"name":{"type":"string"},"age":{"type":"integer","minimum":0}}}'></textarea>
+      <div style="margin-top:10px; display:flex; gap:8px;">
+        <button class="primary" id="btnSchemaRun">校验</button>
+        <button id="btnSchemaMock">生成 Mock 数据</button>
+      </div>
+      <div class="schema-result" id="schemaResult" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- 帮助弹窗 -->
+  <div class="modal" id="helpPanel" style="display:none;">
+    <div class="modal-box help-box">
+      <div class="modal-head">
+        <strong>使用帮助 / 快捷键</strong>
+        <button id="helpClose" class="ghost">关闭</button>
+      </div>
+      <div class="help-body">
+        <h3>核心功能</h3>
+        <ul>
+          <li><b>格式化 / 压缩 / 校验 / 统计</b>：对左侧 JSON 做处理，结果在右侧输出。</li>
+          <li><b>转 YAML / CSV 与反向解析</b>：结构化数据格式互转。</li>
+          <li><b>对比模式</b>：左右输入 A/B，自动格式化并高亮差异；勾选「忽略键顺序（结构化）」可消除键序变化噪声，并给出结构化差异摘要与「导出 JSON Patch」。</li>
+          <li><b>点路径取值 / JSONPath / JSON Pointer</b>：从数据中抽取子集。</li>
+          <li><b>历史记录</b>：保留最近 30 条操作（含成功/失败），可搜索、导入/导出、点击恢复。</li>
+          <li><b>解码辅助</b>：时间戳、Base64、JWT 解码。</li>
+          <li><b>脱敏</b>：一键将 phone/email/token/password 等替换为 <code>***</code>。</li>
+        </ul>
+        <h3>快捷键</h3>
+        <ul>
+          <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd>：格式化</li>
+          <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>：压缩　<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>：校验</li>
+          <li><kbd>Ctrl</kbd>+<kbd>K</kbd>：命令面板　<kbd>Ctrl</kbd>+<kbd>F</kbd>：聚焦搜索　<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>：复制结果</li>
+          <li><kbd>Ctrl</kbd>+<kbd>Z</kbd>：撤销自动格式化改写　<kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd>：下一个/上一个搜索命中</li>
+          <li><kbd>Esc</kbd>：关闭弹窗/面板　<kbd>?</kbd>：打开本帮助</li>
+        </ul>
+        <h3>小贴士</h3>
+        <ul>
+          <li>解析失败时，错误位置会在原文（输入框）中以红底白字 + <code>^</code> 标记，便于定位。</li>
+          <li>勾选「自动格式化」可边输入边格式化（合法时）。</li>
+          <li>选项（缩进、排序键、转义、宽松模式、自动格式化、主题）会被记住。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- R07 命令面板 -->
+  <div class="modal" id="cmdPanel" style="display:none;">
+    <div class="modal-box cmd-box">
+      <div class="modal-head"><strong>命令面板</strong><button class="hist-close" id="cmdClose" title="关闭">×</button></div>
+      <input type="text" id="cmdInput" class="cmd-input" placeholder="输入命令名，如「格式化」「NDJSON」…" autocomplete="off">
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- R05 脱敏配置 -->
+  <div class="modal" id="redactPanel" style="display:none;">
+    <div class="modal-box mini-panel" style="width:min(480px,94vw);">
+      <div class="modal-head"><strong>脱敏配置</strong><button class="hist-close" id="redactClose" title="关闭">×</button></div>
+      <div class="mini-body">
+        <label>额外敏感字段名（逗号分隔）<input type="text" id="redactKeys" placeholder="如 accessToken, idNo"></label>
+        <label>掩码样式
+          <select id="redactMask">
+            <option value="fixed">固定 ***</option>
+            <option value="same">等长星号</option>
+            <option value="partial">保留首 2 尾 2（如 138****1234）</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="redactByValue" checked> 按值形态识别（邮箱/手机/身份证/银行卡/长 token）</label>
+        <div class="hint">内置规则仍匹配 password / token / secret / phone / email 等字段名。</div>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button class="primary" id="btnRedactApply">执行脱敏</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R22 数据质量扫描 -->
+  <div class="modal" id="qualityPanel" style="display:none;">
+    <div class="modal-box mini-panel" style="width:min(560px,94vw);">
+      <div class="modal-head"><strong>数据质量扫描</strong><button class="hist-close" id="qualityClose" title="关闭">×</button></div>
+      <div class="mini-body" id="qualityBody"></div>
+    </div>
+  </div>
+
+  <button class="primary" id="backToSummary" title="返回结构化差异摘要">↑ 返回摘要</button>
+
+  <!-- R30 关于 / 版本 -->
+  <div class="modal" id="aboutPanel" style="display:none;">
+    <div class="modal-box mini-panel" style="width:min(480px,94vw);">
+      <div class="modal-head"><strong>关于</strong><button class="hist-close" id="aboutClose" title="关闭">×</button></div>
+      <div class="mini-body">
+        <div class="about-ver" id="aboutVersion">v2.1.0</div>
+        <div>JSON 快速格式化工具 · 纯本地单文件离线运行，不上传任何数据。</div>
+        <h3>本版更新</h3>
+        <ul>
+          <li>P0：自动格式化撤销栈与光标重映射、重复键告警、大整数精度安全模式</li>
+          <li>P1：命令面板、搜索增强、Schema 增强、可读性开关、对比操作链、NDJSON、质量扫描、分段渲染</li>
+          <li>P2：树搜索联动、输出就地编辑/折叠、摘要展开、QueryString/TOML、Mock 生成、YAML 提示、CSV 嵌套、XML 属性往返、解码扩展、历史增强、工作区、无障碍</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- R24 工作区 / 多会话 -->
+  <div class="modal" id="wsPanel" style="display:none;">
+    <div class="modal-box mini-panel" style="width:min(520px,94vw);">
+      <div class="modal-head"><strong>工作区 / 命名会话</strong><button class="hist-close" id="wsClose" title="关闭">×</button></div>
+      <div class="mini-body">
+        <label>会话名称 <input type="text" id="wsName" placeholder="如：订单接口响应"></label>
+        <div style="display:flex; gap:8px;"><button class="primary" id="btnWsSave">保存当前输入</button></div>
+        <div id="wsList" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+<script>

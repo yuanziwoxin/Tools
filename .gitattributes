@@ -1,6 +1,10 @@
 # Let Git auto-detect text files and normalize line endings to LF in the repository
 * text=auto eol=lf
 
+# Built single-file artifacts are generated from <tool>/src/ by scripts/build.mjs;
+# keep them out of language statistics on GitHub
+*/dist/*.html linguist-generated=true
+
 # Keep CRLF for Windows batch files
 *.bat text eol=crlf
 *.cmd text eol=crlf

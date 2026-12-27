@@ -26,7 +26,11 @@ __pycache__/
 # Build output / caches
 # ---------------------------------------------------------------------------
 dist/
-# Schedule Manager's built single-file artifact is committed for direct download
+# Built single-file artifacts are committed for direct download
+!mind-map/dist/
+!mind-map/dist/**
+!json-toolkit/dist/
+!json-toolkit/dist/**
 !schedule-manager/dist/
 !schedule-manager/dist/**
 dist-ssr/

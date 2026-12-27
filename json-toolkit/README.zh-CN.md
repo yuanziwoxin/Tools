@@ -8,9 +8,9 @@
 ![tests](https://img.shields.io/badge/tests-448%20passing-brightgreen)
 
 > **一个 HTML 文件，替代一整个标签页的 JSON 在线工具站。**
-> 无需构建、无需服务端、无 CDN、无埋点。你的数据不会离开本机。
+> 无需打包器、无需服务端、无 CDN、无埋点。你的数据不会离开本机。
 
-`src/json-toolkit.html` 是一个自包含的离线 JSON 工作台：在同一个浏览器标签页里完成格式化、校验、转换、取值、对比、脱敏与排错。双击文件即可使用——飞机上、内网隔离环境、U 盘里都能跑。
+`dist/json-toolkit.html` 是一个自包含的离线 JSON 工作台：在同一个浏览器标签页里完成格式化、校验、转换、取值、对比、脱敏与排错。双击文件即可使用——飞机上、内网隔离环境、U 盘里都能跑。
 
 ---
 
@@ -41,21 +41,21 @@
 
 **方式 A —— 直接用**
 
-下载 [`src/json-toolkit.html`](src/json-toolkit.html)，用任意现代浏览器打开。这就是全部安装步骤。
+下载 [`dist/json-toolkit.html`](dist/json-toolkit.html)，用任意现代浏览器打开。这就是全部安装步骤。
 
 **方式 B —— 克隆仓库**
 
 ```bash
 git clone https://github.com/yuanziwoxin/Tools.git
 cd Tools/json-toolkit
-# 用 Chrome / Edge / Firefox / Safari 打开 src/json-toolkit.html
+# 用 Chrome / Edge / Firefox / Safari 打开 dist/json-toolkit.html
 ```
 
 **不需要**本地服务器。如果你习惯起一个：
 
 ```bash
 python -m http.server 8080
-# 然后访问 http://localhost:8080/src/json-toolkit.html
+# 然后访问 http://localhost:8080/dist/json-toolkit.html
 ```
 
 无需 npm install、无需打包、无需登录、无需账号。
@@ -113,7 +113,7 @@ python -m http.server 8080
 
 ## 阈值与已知边界
 
-以下均为有意设定的范围边界，而非缺陷。具体见 `src/json-toolkit.html` 中的 `LIMITS` 常量表。
+以下均为有意设定的范围边界，而非缺陷。具体见 `src/10-limits.js` 中的 `LIMITS` 常量表。
 
 | 阈值 | 默认值 | 用途 |
 |---|---|---|
@@ -135,16 +135,43 @@ python -m http.server 8080
 
 ```
 json-toolkit/
-├─ src/json-toolkit.html          # 全部应用代码（HTML + CSS + JS）
-├─ tests/structure.test.mjs       # 零依赖结构检查（CI 运行）
+├─ src/                           # 43 个源码分片（HTML + JS），按 MANIFEST 顺序拼接
+├─ scripts/build.mjs              # 构建脚本：src/ → dist/json-toolkit.html
+├─ dist/json-toolkit.html         # 已提交的单文件产物（HTML + CSS + JS）
+├─ tests/build.test.mjs           # 构建可复现性与结构检查（CI 运行）
 ├─ README.md / README.zh-CN.md    # 英文 / 简体中文文档
 ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
 └─ VERSION                        # 版本号唯一事实来源
 ```
 
+### 从源码构建
+
+对外分发的是单个自包含 HTML 文件，但源码按职责拆在 `src/` 下。**改代码请改分片再重新构建，不要直接改 `dist/json-toolkit.html`：**
+
+```bash
+node scripts/build.mjs           # 把 src/ 按 MANIFEST 顺序拼接成 dist/json-toolkit.html
+node scripts/build.mjs --check   # 只校验 dist/ 与 src/ 是否一致，不写盘
+```
+
+分片之间是**纯字符串拼接**，不使用打包器或转译器；权威顺序以 `scripts/build.mjs` 中的 `MANIFEST` 为准：
+
+| 分片 | 职责 |
+| --- | --- |
+| `00-head.html` | DOCTYPE、样式、页面骨架与 `<script>` 起始标签 |
+| `10-limits.js` | 阈值表（`LIMITS`） |
+| `12-parse-strict.js` / `14-parse-loose.js` | 带行列定位的严格 JSON 解析器 / 宽松 JSON5 解析器 |
+| `16-json-pointer.js` / `18-jsonpath.js` | JSON Pointer（RFC 6901）/ JSONPath 引擎 |
+| `20-decode.js` / `22-diff.js` | 时间戳与 Base64 辅助 / 行级 JSON 对比 |
+| `24-yaml.js` / `26-csv.js` / `28-highlight.js` | JSON ⇄ YAML / JSON ⇄ CSV / 语法高亮 |
+| `30-dom-state.js` / `32-tree.js` / `34-get-stats.js` | DOM 引用、编辑器状态与输入处理 / 树视图 / 路径取值与结构统计 |
+| `36-theme.js` / `38-compare.js` / `40-decode-panel.js` / `42-storage-history.js` | 主题 / 对比模式界面 / 解码面板 / 存储与历史记录 |
+| `50-ext-diff.js` … `66-ext-events.js` | 差异摘要、JSON Patch、JWT、全文搜索、XML、脱敏、Schema 校验、选项持久化、事件绑定 |
+| `70-v2-precision.js` … `94-v2-about.js` | 精度安全模式、命令面板、查找替换、NDJSON、质量扫描、TOML / QueryString、Mock 生成、工作区、无障碍、关于 |
+| `96-boot.js` / `99-tail.html` | 启动初始化与监听 / 闭合标签 |
+
 ## 运行测试
 
-本仓库提供零依赖的结构测试，校验单文件应用、离线约束、版本清单与双语文档：
+本仓库提供零依赖测试套件，校验 `dist/json-toolkit.html` 可由 `src/` 逐字节复现，并检查单文件应用、离线约束、版本清单与双语文档：
 
 ```bash
 # Node.js 18+，无需安装任何依赖
@@ -161,9 +188,9 @@ node --test tests/*.test.mjs
 
 欢迎提 Issue 与 Pull Request。项目有几条不可妥协的约束：
 
-1. **保持单文件**：所有应用代码留在 `src/json-toolkit.html`，不引入 CDN、外部资源或运行时依赖。
+1. **保持单文件**：对外产物仍是单个自包含的 `dist/json-toolkit.html`；改代码请编辑 `src/` 下的分片并用 `node scripts/build.mjs` 重新构建。不引入 CDN、外部资源或运行时依赖。
 2. **不联网**：不得引入 `fetch`、远程字体、统计或埋点。
-3. **保持测试通过**：运行 `node --test tests/*.test.mjs`，行为变更时同步补充断言。
+3. **保持测试通过**：运行 `node --test tests/*.test.mjs`（其中包含 `node scripts/build.mjs --check`），行为变更时同步补充断言。
 4. **记录重要变更**：在 `CHANGELOG.md` 与 `CHANGELOG.zh-CN.md` 中补充条目；发版由维护者按仓库发版指南执行。
 
 提交 Bug 时，请附上输入 JSON（必要时先脱敏）、浏览器及版本、复现步骤与期望结果。

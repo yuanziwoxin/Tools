@@ -229,6 +229,14 @@ function cmdCheck() {
     if (testFiles.length === 0) errors.push(`${tool}: missing tests/*.test.mjs`);
     const entry = [`src/${tool}.html`, `dist/${tool}.html`].find((rel) => existsSync(join(dir, rel)));
     if (!entry) errors.push(`${tool}: missing entry file (expected src/${tool}.html or dist/${tool}.html)`);
+    const buildScript = join(dir, 'scripts', 'build.mjs');
+    if (existsSync(buildScript)) {
+      const fragments = existsSync(srcDir) ? readdirSync(srcDir) : [];
+      if (fragments.length === 0) errors.push(`${tool}: scripts/build.mjs exists but src/ has no source fragments`);
+      if (!existsSync(join(dir, 'dist', `${tool}.html`))) {
+        errors.push(`${tool}: scripts/build.mjs exists but dist/${tool}.html is missing`);
+      }
+    }
     if (!rootReadme.includes(`\`${tool}/\``)) errors.push(`${tool}: not listed in root README.md tools table`);
     if (!rootReadmeZh.includes(`\`${tool}/\``)) errors.push(`${tool}: not listed in root README.zh-CN.md tools table`);
     rows.push(`  ${tool.padEnd(20)} ${version.padEnd(10)} ${(entry || '-').padEnd(32)} ${testFiles.length} test file(s)`);

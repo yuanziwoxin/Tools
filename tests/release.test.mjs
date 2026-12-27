@@ -80,3 +80,19 @@ test('every tool version has a matching changelog section', () => {
     assert.ok(notes.includes(version), `${tool}@v${version} notes should mention the version`);
   }
 });
+
+test('every tool ships a build script, source fragments and a committed artifact', () => {
+  const tools = readdirSync(ROOT).filter((name) => {
+    const full = join(ROOT, name);
+    return !name.startsWith('.') && statSync(full).isDirectory() && existsSync(join(full, 'VERSION'));
+  });
+  assert.ok(tools.length > 0, 'expected at least one tool');
+  for (const tool of tools) {
+    assert.ok(existsSync(join(ROOT, tool, 'scripts', 'build.mjs')), `${tool}/scripts/build.mjs should exist`);
+    assert.ok(existsSync(join(ROOT, tool, 'dist', `${tool}.html`)), `${tool}/dist/${tool}.html should be committed`);
+    const fragments = readdirSync(join(ROOT, tool, 'src'));
+    assert.ok(fragments.length > 1, `${tool}/src should hold numbered source fragments`);
+    assert.ok(fragments.includes('00-head.html'), `${tool}/src should start with 00-head.html`);
+    assert.ok(fragments.includes('99-tail.html'), `${tool}/src should end with 99-tail.html`);
+  }
+});

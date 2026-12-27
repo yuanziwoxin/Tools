@@ -15,11 +15,12 @@
 仓库规范化后的首个语义化版本发布。版本号从 **1.0.0** 重新起算；下方 `v72` … `v1` 为历史轮次编号，保留作记录（轮次号，不是 SemVer）。
 
 ### 新增
-- `mind-map/VERSION` 版本清单、`tests/structure.test.mjs`（零依赖结构检查，CI 运行），以及中英文 README / CHANGELOG 入口；发布 tag 采用 `mind-map@vX.Y.Z`。
+- `mind-map/VERSION` 版本清单、`tests/build.test.mjs`（零依赖的构建可复现性与结构检查，CI 运行），以及中英文 README / CHANGELOG 入口；发布 tag 采用 `mind-map@vX.Y.Z`。
+- 源码拆分为 `src/` 下 50 个带编号的分片（HTML 头部、i18n、数据模型、布局、功能模块、导出、界面绑定），由 `scripts/build.mjs` 按 `MANIFEST` 顺序拼接为已提交的单文件产物 `dist/mind-map.html`。
 
 ### 变更
-- 仓库目录按标准项目结构组织：入口文件位于 `src/mind-map.html`，文档分列 `docs/en/` 与 `docs/zh-CN/`，截图位于 `assets/screenshots/`，示例导图位于 `examples/Gateway.xmind`；README、使用说明与界面提示同步更新为新路径。
-- 产品行为与 v72 轮次一致，本次发布不包含功能改动。
+- 仓库目录按标准项目结构组织：分片源码在 `src/`，构建脚本在 `scripts/build.mjs`，构建产物在 `dist/mind-map.html`，文档分列 `docs/en/` 与 `docs/zh-CN/`，截图位于 `assets/screenshots/`，示例导图位于 `examples/Gateway.xmind`；README、使用说明与界面提示同步更新为新路径。
+- 产品行为与 v72 轮次一致，本次发布不包含功能改动；重新构建的 `dist/mind-map.html` 与拆分前的单文件源码逐字节一致。
 
 ---
 
