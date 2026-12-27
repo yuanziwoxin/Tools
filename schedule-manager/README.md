@@ -1,162 +1,164 @@
-# Schedule Manager（日程管理 · 单文件本地版）
+# Schedule Manager (Single-File, Local-First)
 
-[English](README.en.md) | 简体中文
+**English** | [简体中文](README.zh-CN.md) | [Changelog](CHANGELOG.md)
 
-一个**零依赖、单 HTML 文件**的个人 + 小团队日程管理工具。双击用浏览器打开即用——无需安装、无需联网、无需服务端，所有数据保存在浏览器本地存储中。
+A **zero-dependency, single-HTML-file** schedule manager for individuals and small teams. Just double-click the file in a browser — no installation, no network, no server. All data lives in your browser's local storage.
 
-![version](https://img.shields.io/badge/version-v2.52-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![size](https://img.shields.io/badge/size-~502KB-orange) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-v0.1.0-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![size](https://img.shields.io/badge/size-~502KB-orange) ![license](https://img.shields.io/badge/license-MIT-green)
 
-- **文件**：`schedule-manager.html`（约 502 KB / 9000+ 行，不引用任何 CDN、字体、图标库）
-- **适用**：10 人左右小团队的日常排期、进度跟踪、阻塞链分析与周报导出
-- **推荐浏览器**：Chrome / Edge（Firefox / Safari 可用，个别功能自动降级，见「已知限制」）
-
----
-
-## 🚀 快速开始
-
-1. 下载 `schedule-manager.html`（或 `git clone` 本仓库），**用系统浏览器直接双击打开**。
-2. 首次打开会载入一套演示数据（成员「我」+ 9 位同事），可直接修改，或清空后录入自己的日程。
-3. 所有改动实时写入 `localStorage`；页面底部状态栏显示版本号、存储状态、日程总数与最近保存时间。
-
-> ⚠️ 部分环境的「预览面板」不允许写 localStorage（如隐私模式、部分内置浏览器）。此时页面顶部会出现红色提示条，修改只在内存里生效、刷新即丢。**请务必用系统浏览器直接打开本文件。**
+- **File**: `schedule-manager.html` (~502 KB / 9,000+ lines; no CDN, no web fonts, no icon libraries)
+- **Best for**: day-to-day scheduling, progress tracking, blocker-chain analysis, and weekly reports for teams of ~10 people
+- **Recommended browsers**: Chrome / Edge (Firefox / Safari work with a few features gracefully degraded — see "Known Limitations")
 
 ---
 
-## ✨ 功能总览
+## 🚀 Quick Start
 
-### 双入口设计
+1. Download `schedule-manager.html` (or `git clone` this repo) and **open it directly in your browser**.
+2. On first launch, a set of demo data is loaded (one member "Me" plus 9 teammates). Edit it as you like, or clear it and add your own schedules.
+3. Every change is written to `localStorage` in real time. The status bar at the bottom shows the version, storage status, total tasks, and last save time.
 
-| 入口 | 内容 |
+> ⚠️ Some embedded "preview panes" and private/incognito modes block `localStorage`. In that case a red banner appears at the top and changes live in memory only — they are lost on refresh. **Always open the file directly in a system browser.**
+
+---
+
+## ✨ Features
+
+### Two Entry Points
+
+| Entry | Content |
 | --- | --- |
-| **个人日程管理**（默认） | 首页全景、到期提醒、当日/当周/当月/当年日程、日历、时间线、阻塞链、统计 |
-| **团队日程管理** | 团队概览（按小组聚合本周）、导出中心 |
+| **Personal schedules** (default) | Home overview, due reminders, day/week/month/year views, calendar, timeline, blocker chains, statistics |
+| **Team schedules** | Team overview (grouped by team for this week), export center |
 
-### 日程管理
+### Task Management
 
-- **首页日程全景**：当日 / 当周 / 当月 / 当年四块面板，左侧统计概览 + 领域分布（年份块含 12 个月分布热力图），右侧完整清单（未完成与已超时置顶，超过 10 条一键展开/收起）；可切换成员与日期，一键回到今天。
-- **归期口径**：视图与统计以「计划开始日」为唯一基准；每块面板下方另有只读的「**本期截止 · 开始于更早**」旁路区，列出上期开工、本期截止的日程，不并入统计。
-- **优先级 P1–P4**：只手填一个「重要度」，紧急度由截止日实时推导——远期的重要事项临近时自动升到 P1，无需回改。
-- **重复 / 周期日程**：按日/周/月等间隔展开，支持单次完成、跳过、改期、单独编辑（例外不动整条系列）。
-- **子任务**：一层明细（≤20 项），可参与父任务完成度自动计算。
-- **行内调进度**：点/拖清单里的进度条即改，键盘 `←` `→` 微调 5%，100% 自动标记完成并记录真实完成时间。
+- **Home overview**: four stacked panels — Today / This Week / This Month / This Year — each with stats + domain distribution (the year panel includes a 12-month heatmap) and a full task list (unfinished & overdue pinned; more than 10 rows can be expanded/collapsed with one click).
+- **Date-anchor semantics**: views and statistics anchor on the *planned start date* by default; each panel also shows a read-only "due in this period, started earlier" aside listing tasks that started before the period but are due within it (never merged into stats).
+- **Priority P1–P4**: you only ever set *importance* (high/mid/low); *urgency* is derived from the due date in real time — an important task automatically rises to P1 as its deadline approaches.
+- **Recurring tasks**: daily/weekly/monthly patterns with per-occurrence complete, skip, move, and edit — exceptions never touch the whole series.
+- **Subtasks**: one level of detail (up to 20 items), optionally driving the parent's progress automatically.
+- **Inline progress**: click or drag the progress bar right in the list; `←` `→` nudge by 5%; hitting 100% marks the task done and records the real completion time.
 
-### 提醒与协作
+### Reminders & Collaboration
 
-- **分级到期提醒**：按「跨度 = 截止日 − 计划日」分五档，各档独立触发点；另设「临近兜底」——剩余天数 ≤ 阈值（默认 2 天，可配置/关闭）必提醒。支持桌面通知、「稍后提醒」（snooze）、按档位已读。
-- **紧急度徽标**：今天 / 明天 / 剩 2–3 天 / 剩 4 天以上四档，底色按紧急度由深到浅，等宽等高，今天/明天带脉冲圆点。
-- **阻塞链与前置依赖**：日程可配置前置依赖，任一前置未完成自动标记「等待 n 项」；「我等谁 / 谁等我」双向聚合；循环依赖自动检测标红。
-- **全局搜索与标签**：多词 AND、`p1`–`p4`、`imp:`、字段限定、`is:`、取反等语法；覆盖子任务与备注；标签可点击筛选。
+- **Tiered due reminders**: five tiers based on "span = due − start", each with its own trigger points; plus a "proximity fallback" — anything within a configurable threshold (default 2 days, can be 0 or disabled) is always reminded. Desktop notifications, snooze, and per-tier acknowledgement supported.
+- **Urgency badges**: four tiers (today / tomorrow / 2–3 days left / 4+ days left) ordered dark-to-light by urgency, uniform width and height, with a pulsing dot on the today/tomorrow tiers.
+- **Blocker chains & dependencies**: declare predecessors; a task is automatically "waiting on n items" while any predecessor is unfinished. Two-way aggregation ("what I'm waiting on" / "who's waiting on me"), with cycle detection.
+- **Global search & tags**: multi-word AND, `p1`–`p4`, `imp:`, field-scoped, `is:`, negation syntax; covers subtask text and notes; tags are clickable filters.
 
-### 视图与可视化
+### Views & Visualization
 
-- **时间线（甘特图）**：周/月/季三档粒度，横条拖拽改期（平移顺延、拉两端改起止），依赖连线（前置未完成红实线、已完成灰虚线），领域筛选、分组折叠、显式分页。
-- **日历三级下钻**：年 → 12 个月 → 月历，状态点标注，日程条目可直接拖到另一天改期。
-- **统计 / 趋势**：完成率趋势、真实完成轨迹（按完成时间分桶）、准时率、领域分布、燃尽图、工时准确度（预估 vs 实际）——全部内联 SVG 手绘，保持零依赖。
+- **Timeline (Gantt)**: week/month/quarter granularities; drag bars to reschedule (whole-bar shift or drag either end); dependency arrows (red solid = blocked by unfinished predecessor, gray dashed = done); domain filter, collapsible grouping, explicit pagination.
+- **Calendar drill-down**: year → 12 months → month grid with status dots; drag an entry to another day to reschedule.
+- **Statistics & trends**: completion-rate trend, *real* completion trajectory (bucketed by actual completion time), on-time rate, domain distribution, burndown, and estimate-vs-actual accuracy — all hand-drawn inline SVG, still zero dependencies.
 
-### 数据能力
+### Data Capabilities
 
-- **导出**：Markdown / Excel（.xlsx，手写 ZIP + OOXML）/ 数据 JSON / 日历订阅 .ics（RFC 5545，重复日程按 RRULE 输出单条事件 + EXDATE）；按年/月/日维度，全量或自定义范围。
-- **导入**：JSON / Markdown / Excel，表头中英文别名自动识别，**原子性**（一处错误一条不写入），同名成员/目标自动合并；周报/月报支持「按开始日 / 按截止日」双归期口径。
-- **自动备份**：基于 File System Access API 选一次目录，之后每次改动节流自动写盘；「最新」+ 30 分钟滚动快照双写，日程数骤降时拒绝覆盖；「从文件恢复」前自动存撤销点进回收站，可一键回滚。
-- **回收站**：删除一律软删除，保留 30 天可恢复。
-- **工时计时器**：顶栏一键开始/停止，实际工时自动累计，记录起止时间戳与按天分布。
-- **数据体检**：扫描重复日程、同名成员、孤立目标、失效引用、日期异常等 8 类问题，安全项一键修复。
-- **周报 / 月报**：按周/月 × 人/组聚合，含环比、分周进度、风险与阻塞，一键复制或下载 `.md`。
+- **Export**: Markdown / Excel (.xlsx — hand-written ZIP + OOXML) / data JSON / calendar subscription .ics (RFC 5545; recurring tasks exported as a single event with RRULE + EXDATE). By year/month/day, full or custom range.
+- **Import**: JSON / Markdown / Excel with automatic header alias detection; **atomic** (any error aborts everything); same-name members/goals are merged automatically. Weekly/monthly reports support both start-date and due-date anchoring.
+- **Auto backup**: pick a folder once (File System Access API); every change is then auto-written with throttling; a "latest" file plus 30-minute rolling snapshots (max 40); refuses to overwrite snapshots when the task count suddenly drops; restoring from a file first saves an undo point to the trash for one-click rollback.
+- **Trash**: deletions are soft, kept for 30 days, restorable.
+- **Time tracker**: one-click start/stop from the top bar; elapsed time is added to "actual hours" with start/end timestamps and per-day breakdown.
+- **Data health check**: scans for duplicates, same-name members, orphan goals, dangling references, date anomalies, and more (8 categories); safe fixes are one-click.
+- **Weekly / monthly reports**: aggregated by week or month × person/group, with period-over-period comparison, per-week progress, risks and blockers; copy or download as `.md`.
 
-### 体验细节
+### Experience Details
 
-- **键盘快捷键**：`/` 搜索、`n` 新建、`t` 回今天、`←` `→` 翻周期、`Ctrl/⌘+Z` 撤销（最多 12 步，批量操作一步撤回）、`?` 帮助。
-- **批量操作**：勾选后批量改负责人 / 领域 / 重要度 / 完成 / 顺延 / 删除。
-- **打印 / PDF**：内置打印样式（隐掉控件、保留图表配色）+ 自动页眉（版本 · 成员 · 视图 · 区间 · 打印时间）。
-- **可访问性**：弹框 `role=dialog` + 焦点管理 + Tab 陷阱，图标控件带 `aria-label`，toast / 告警带 live region。
-- **响应式**：宽屏侧栏并排，窄屏（≤760px）自动换行，甘特图横向滚动。
+- **Keyboard shortcuts**: `/` search, `n` new task, `t` back to today, `←` `→` previous/next period, `Ctrl/⌘+Z` undo (up to 12 steps; a whole batch undoes in one step), `?` help.
+- **Bulk actions**: multi-select, then change owner/domain/importance, mark done, shift dates, or delete — all in one save.
+- **Print / PDF**: dedicated print stylesheet (controls hidden, chart colors kept) with an automatic header (version · member · view · range · print time).
+- **Accessibility**: dialogs use `role=dialog` with focus management and a Tab trap; icon-only controls carry `aria-label`; toasts and alerts use live regions.
+- **Responsive**: sidebar side-by-side on wide screens, auto-wrapping at ≤760px, horizontally scrollable Gantt.
 
 ---
 
-## 💾 数据与存储
+## 💾 Data & Storage
 
-| 项目 | 说明 |
+| Item | Description |
 | --- | --- |
-| 存储位置 | 浏览器 `localStorage`（键 `sched-mgr-v2`，自动兼容迁移 v1 旧键） |
-| 读写兜底 | localStorage 不可用时降级为内存存储并显示红色提示条 |
-| 配额诊断 | 写入失败时区分「配额真满」与「环境不允许写入」，状态栏常驻显示数据体积 |
-| 备份方式 | ① 自动备份到本机文件夹（推荐）② 导出数据 JSON ③ 从文件恢复 |
-| 清空方式 | 清除浏览器站点数据，或删除 `sched-mgr-v2` 键 |
+| Storage | Browser `localStorage` (key `sched-mgr-v2`, with automatic migration from the v1 key) |
+| Fallback | Falls back to in-memory storage with a red banner if localStorage is unavailable |
+| Quota diagnostics | Write failures are classified as "quota actually full" vs "environment forbids writes"; data size is always shown in the status bar |
+| Backup | ① Auto backup to a local folder (recommended) ② Export data JSON ③ Restore from file |
+| Reset | Clear site data in the browser, or delete the `sched-mgr-v2` key (demo data reloads next time) |
 
-> 数据结构（JSON 快照格式）与字段说明见原仓库 `README.md` 的「数据与存储」一节；导出的「数据 JSON」本身即完整快照，可直接用于备份与跨设备迁移。
+> The exported "data JSON" is a full snapshot (members, goals, tasks, reminder settings, trash) and can be used directly for backup and cross-device migration.
 
 ---
 
-## 🛠 开发者须知
+## 🛠 For Developers
 
-分发产物是单文件，但源码按职责拆分在 `src/` 下。**改功能请改源码再构建，不要直接改产物**：
+The distributed artifact is a single file, but the source is split by responsibility under `src/`. **Modify the source and rebuild — never edit the artifact directly:**
 
 ```bash
-node build.js           # 把 src/ 按 manifest 顺序拼接成 schedule-manager.html
-node build.js --check   # 只校验不写盘
+node build.js           # concatenate src/ (in manifest order) into schedule-manager.html
+node build.js --check   # validate only, no write
 ```
 
-- 片段按顺序**纯拼接**，无需打包器 / 转译器；构建产物仍是零依赖、可双击打开的单文件。
-- 主要源码片段（`src/`，共 32 个文件）：
+- Fragments are **purely concatenated** in order — no bundler or transpiler; the artifact stays a zero-dependency, double-clickable single file.
+- Main source fragments (32 files in `src/`):
 
-| 片段 | 职责 |
+| Fragment | Responsibility |
 | --- | --- |
-| `00-head.html` | DOCTYPE + 样式 + 页面骨架 |
-| `10-core.js` | 常量、通用工具 |
-| `20-remind.js` / `22-notif.js` | 提醒分级引擎 / 桌面通知推送 |
-| `30-data.js` / `32-recur.js` / `35-priority.js` | 数据读写 / 重复日程 / 优先级 |
-| `40-render.js` / `50-views.js` / `52-stats.js` | 渲染主入口 / 各视图 / 统计图表 |
-| `65-exportfile.js` / `66-export-ics.js` / `90-import.js` | xlsx・md 生成 / .ics 导出 / 三格式导入 |
-| `72-backup.js` / `74-report.js` / `76-trash.js` / `77-chain.js` | 自动备份 / 周报月报 / 回收站 / 依赖链 |
-| `79-gantt.js` / `80-progress.js` / `85-events.js` / `95-boot.js` | 甘特图 / 行内进度 / 事件委托 / 启动 |
+| `00-head.html` | DOCTYPE + styles + page skeleton |
+| `10-core.js` | constants and utilities |
+| `20-remind.js` / `22-notif.js` | tiered reminder engine / desktop notifications |
+| `30-data.js` / `32-recur.js` / `35-priority.js` | data store / recurrence / priority |
+| `40-render.js` / `50-views.js` / `52-stats.js` | render entry / views / statistics charts |
+| `65-exportfile.js` / `66-export-ics.js` / `90-import.js` | xlsx & md generation / .ics export / three-format import |
+| `72-backup.js` / `74-report.js` / `76-trash.js` / `77-chain.js` | auto backup / reports / trash / dependency chains |
+| `79-gantt.js` / `80-progress.js` / `85-events.js` / `95-boot.js` | Gantt / inline progress / event delegation / bootstrap |
 
-完整清单见 `build.js` 的 `MANIFEST`。
+See the `MANIFEST` in `build.js` for the complete list.
 
-## ✅ 测试与质量
+## ✅ Testing & Quality
 
-功能改动以三层验证收口（当前规模）：
+Every change is validated in three layers (current scale):
 
-1. **语法**：提取 `<script>` 后 `node --check`。
-2. **逻辑回归（jsdom）**：**1806 项断言**——启动、编辑保存、回收站、搜索、导入导出回环、提醒分级、重复日程例外、优先级、批量操作、快捷键与撤销、依赖连线、可访问性等。
-3. **布局与视觉（真实 Chrome headless，13 档视口 1920 → 526px）**：**6479 项实测**——无横向溢出、操作列对齐、连线端点真落横条上、徽标配色与等宽、计算样式逐项比对，再截图目检。
-4. **文件格式**：xlsx 用 Python `zipfile` + `openpyxl` 回环校验；`.ics` 用独立 Python 校验器逐条查 RFC 5545。
-
----
-
-## ⚠️ 已知限制
-
-1. **数据仅存于当前浏览器**：换设备 / 清缓存会丢；请使用「自动备份」或定期导出 JSON。跨设备需手动「导出 → 导入」。
-2. **自动备份需要 Chromium 浏览器**（File System Access API 仅 Edge / Chrome 等支持）；Firefox / Safari 自动降级为手动导出。
-3. **无实时协作**：团队数据靠 JSON 文件互传合并（按「日期+标题+负责人」匹配去重）。
-4. **Excel 明细工作表上限 40 个**，超出部分只在概览表体现。
-5. **xlsx 导入依赖 `DecompressionStream`**（Chrome 80+ / Edge 80+ / Safari 16.4+）。
+1. **Syntax**: `node --check` on the extracted `<script>`.
+2. **Logic regression (jsdom)**: **1,806 assertions** — boot, edit/save, trash/restore, search, import/export round-trips, reminder tiers, recurrence exceptions, priority, bulk actions, shortcuts & undo, dependency arrows, accessibility, and more.
+3. **Layout & visuals (real Chrome headless, 13 viewports from 1920 → 526px)**: **6,479 measurements** — no horizontal overflow, aligned action columns, arrow endpoints truly on bar edges, badge colors and uniform width, per-item computed-style comparisons, plus screenshot review.
+4. **File formats**: generated xlsx validated with Python `zipfile` + `openpyxl` round-trip; `.ics` checked item-by-item against RFC 5545 by a dedicated Python validator.
 
 ---
 
-## 📋 版本历史（摘要）
+## ⚠️ Known Limitations
 
-| 版本 | 主要变化 |
+1. **Data lives only in the current browser**: switching devices or clearing site data loses it. Use auto backup or export JSON regularly; cross-device sync requires manual export → import.
+2. **Auto backup requires a Chromium browser** (File System Access API: Edge / Chrome etc.); Firefox / Safari degrade to manual JSON export.
+3. **No real-time collaboration**: team data is merged via JSON files (matched by date + title + owner to reduce duplicates).
+4. **Excel export caps detail worksheets at 40**; beyond that, use the overview sheet.
+5. **xlsx import requires `DecompressionStream`** (Chrome 80+ / Edge 80+ / Safari 16.4+).
+
+---
+
+## 📋 Changelog (Highlights)
+
+> Version numbering restarted at **v0.1.0** on 2026-12-27 under the repository-wide Semantic Versioning scheme. The round numbers below (`v1.0`–`v2.52`) are the historical iteration numbers, kept for reference; the versioned record is in [CHANGELOG.md](CHANGELOG.md).
+
+| Version | Major changes |
 | --- | --- |
-| v1.0 | 初版：7 视图单文件日程工具 |
-| v2.0 | 双入口（个人/团队）、日历三级下钻、Markdown + Excel 导出 |
-| v2.11 | 自动备份、源码拆分构建、周报/月报、甘特拖拽、依赖与阻塞链、回收站、全局搜索 |
-| v2.22–v2.30 | 重复日程、目标体系、桌面推送、统计趋势、工时计时器、数据体检、导入合并 |
-| v2.31–v2.42 | 存储配额诊断、真实完成时间、日程例外、.ics 导出、批量操作、快捷键与撤销、依赖连线、打印样式、可访问性 |
-| v2.46–v2.48 | 「本期截止 · 开始于更早」旁路区（视图 + 首页）、周报/月报双归期口径 |
-| v2.49–v2.52 | 视觉层级打磨：标题成为行内唯一主角、紧急度徽标四档按紧急度由深到浅、区块标题退到路标层、徽标统一宽度 |
+| v1.0 | Initial release: 7 views in a single file |
+| v2.0 | Dual entry (personal/team), calendar drill-down, Markdown + Excel export |
+| v2.11 | Auto backup, split source + build, weekly/monthly reports, Gantt drag, dependency chains, trash, global search |
+| v2.22–v2.30 | Recurring tasks, goals, desktop notifications, statistics, time tracker, data health check, import merge |
+| v2.31–v2.42 | Storage quota diagnostics, real completion times, recurrence exceptions, .ics export, bulk actions, shortcuts & undo, dependency arrows, print stylesheet, accessibility |
+| v2.46–v2.48 | "Due in this period, started earlier" aside (views + home), dual date-anchor reporting |
+| v2.49–v2.52 | Visual hierarchy polish: task titles as the sole protagonist, urgency badges re-ordered dark-to-light, section titles demoted, uniform badge width |
 
 ---
 
-## 🗺 路线图
+## 🗺 Roadmap
 
-**已完成**：备份恢复、甘特图、依赖链、回收站、搜索标签、重复日程、目标体系、桌面推送、统计趋势、批量操作、快捷键、.ics、可访问性等（详见版本历史）。
+**Done**: backup/restore, Gantt, dependency chains, trash, search & tags, recurrence, goals, notifications, statistics, bulk actions, shortcuts, .ics, accessibility, and more (see changelog).
 
-**远期可选（P3）**：云端同步（对象存储 / WebDAV，保持本地优先）、PWA 离线缓存、导出文件口令加密、时刻粒度、深色模式。
+**Future ideas (P3)**: optional cloud sync (object storage / WebDAV, staying local-first), PWA offline caching, password-protected export files, time-of-day granularity, dark mode.
 
-**明确不做**：多用户实时协同编辑（CRDT/OT）与自建后端账号体系——与「单文件、零依赖」定位冲突，JSON 导入合并已能满足 10 人小团队。
+**Explicitly not planned**: real-time collaborative editing (CRDT/OT) and a self-hosted backend with accounts — both conflict with the "single file, zero dependency" positioning; JSON import/merge already serves ~10-person teams.
 
 ---
 
-## 📄 许可证
+## 📄 License
 
-本项目基于 [MIT License](LICENSE) 开源。
+Released under the [MIT License](LICENSE).

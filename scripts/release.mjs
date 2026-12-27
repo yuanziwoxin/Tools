@@ -11,7 +11,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TOOL_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -208,17 +208,22 @@ function cmdCheck() {
   const errors = [];
   if (tools.length === 0) errors.push('no tool directories with a VERSION file found');
   const rootReadme = existsSync(join(ROOT, 'README.md')) ? readFileSync(join(ROOT, 'README.md'), 'utf8') : '';
+  const rootReadmeZh = existsSync(join(ROOT, 'README.zh-CN.md')) ? readFileSync(join(ROOT, 'README.zh-CN.md'), 'utf8') : '';
   if (!rootReadme) errors.push('missing root README.md');
+  if (!rootReadmeZh) errors.push('missing root README.zh-CN.md');
 
   const rows = [];
   for (const tool of tools) {
     const dir = join(ROOT, tool);
     if (!TOOL_RE.test(tool)) errors.push(`${tool}: directory name must be kebab-case`);
     const version = readVersion(tool);
-    if (!existsSync(join(dir, 'README.md'))) errors.push(`${tool}: missing README.md`);
+    for (const doc of ['README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'CHANGELOG.zh-CN.md']) {
+      if (!existsSync(join(dir, doc))) errors.push(`${tool}: missing ${doc}`);
+    }
     const html = readdirSync(dir).filter((name) => name.endsWith('.html') && statSync(join(dir, name)).isFile());
     if (html.length === 0) errors.push(`${tool}: no entry HTML file at tool root`);
     if (!rootReadme.includes(`\`${tool}/\``)) errors.push(`${tool}: not listed in root README.md tools table`);
+    if (!rootReadmeZh.includes(`\`${tool}/\``)) errors.push(`${tool}: not listed in root README.zh-CN.md tools table`);
     rows.push(`  ${tool.padEnd(20)} ${version.padEnd(10)} ${html.join(', ') || '-'}`);
   }
 
@@ -292,25 +297,32 @@ function cmdRelease(tool, bump, flags) {
   }
 }
 
-const [command, ...rest] = process.argv.slice(2);
-const flags = {
-  push: rest.includes('--push'),
-  dryRun: rest.includes('--dry-run'),
-};
-const positional = rest.filter((arg) => !arg.startsWith('--'));
+function main(argv) {
+  const [command, ...rest] = argv;
+  const flags = {
+    push: rest.includes('--push'),
+    dryRun: rest.includes('--dry-run'),
+  };
+  const positional = rest.filter((arg) => !arg.startsWith('--'));
 
-if (!command || command === '--help' || command === '-h') {
-  console.log(`Usage:
+  if (!command || command === '--help' || command === '-h') {
+    console.log(`Usage:
   node scripts/release.mjs check
   node scripts/release.mjs verify <tool>@v<semver>
   node scripts/release.mjs notes  <tool>@v<semver>
   node scripts/release.mjs <tool> <bump> [--push] [--dry-run]`);
-} else if (command === 'check') {
-  cmdCheck();
-} else if (command === 'verify') {
-  cmdVerify(positional[0]);
-} else if (command === 'notes') {
-  cmdNotes(positional[0]);
-} else {
-  cmdRelease(command, positional[0], flags);
+  } else if (command === 'check') {
+    cmdCheck();
+  } else if (command === 'verify') {
+    cmdVerify(positional[0]);
+  } else if (command === 'notes') {
+    cmdNotes(positional[0]);
+  } else {
+    cmdRelease(command, positional[0], flags);
+  }
 }
+
+const isMain = process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
+if (isMain) main(process.argv.slice(2));
+
+export { parseSemver, compareSemver, bumpVersion, hasToken, parseTag, changelogSection, buildNotes, cmdCheck, main };

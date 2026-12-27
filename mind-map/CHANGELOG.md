@@ -11,6 +11,19 @@
 
 ---
 
+## [1.0.0] - 2026-12-27
+
+First Semantic Versioning release after the repository-wide standardization. Version numbering restarts at **1.0.0**; the earlier iteration rounds `v72` … `v1` below are kept as a historical record (round numbers, not SemVer).
+
+### Added
+- `mind-map/VERSION` manifest and bilingual README / CHANGELOG entry points; releases are tagged `mind-map@vX.Y.Z`.
+
+### Changed
+- Repository directory and entry file unified to `mind-map/` and `mind-map.html`; README, usage guide and in-app hints updated to the new file name.
+- Product behaviour is identical to round v72; this release contains no feature changes.
+
+---
+
 ## v72 · 2026-12-06 (Exported HTML carries the full preference set)
 
 User request: exporting a standalone HTML page should also carry the preference settings, not just the pinned toolbar buttons.

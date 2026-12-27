@@ -1,63 +1,79 @@
-# Tools · 本地小工具集
+# Tools · Local-First Micro Tools
 
-一组零依赖、离线可用的本地小工具，放在同一个仓库里，但**每个工具独立维护版本号、独立打 tag、独立发布 Release**。
+**English** | [简体中文](README.zh-CN.md)
 
-## 工具一览
+A collection of zero-dependency, offline-ready tools kept in one repository. Every tool is maintained and released **independently**: it has its own version, changelog, Git tag namespace and GitHub Release.
 
-| 工具 | 目录 | 当前版本 | 形态 | 入口文件 | 说明 |
+## Tools
+
+| Tool | Directory | Version | Form | Entry file | Description |
 | --- | --- | --- | --- | --- | --- |
-| MindMap 思维导图 | [`mind-map/`](mind-map/) | 72.0.0 | 单文件 HTML | `mind-map/mind-map.html` | 本地思维导图：12 种导出格式、XMind / OPML 互转、边界 / 概要 / 关联线 |
-| JSON Toolkit | [`json-toolkit/`](json-toolkit/) | 2.1.0 | 单文件 HTML | `json-toolkit/json-toolkit.html` | JSON 格式化、校验、转换、查询、对比、脱敏 |
-| Schedule Manager | [`schedule-manager/`](schedule-manager/) | 2.52.0 | 单文件 HTML + 分片源码 | `schedule-manager/schedule-manager.html` | 个人 / 小团队日程排期、进度跟踪、阻塞链分析与周报导出 |
+| MindMap | [`mind-map/`](mind-map/) | 1.0.0 | Single-file HTML | `mind-map/mind-map.html` | Local mind mapping: 12 export formats, XMind / OPML interop, boundaries / summaries / relationships |
+| JSON Toolkit | [`json-toolkit/`](json-toolkit/) | 0.1.0 | Single-file HTML | `json-toolkit/json-toolkit.html` | Format, validate, convert, query, diff and redact JSON |
+| Schedule Manager | [`schedule-manager/`](schedule-manager/) | 0.1.0 | Single-file HTML + split source | `schedule-manager/schedule-manager.html` | Personal / small-team scheduling, progress tracking, dependency chains and reports |
 
-每个工具的版本以各自目录下的 `VERSION` 文件为唯一事实来源；详细用法、截图和更新日志见各工具自己的 README 与 CHANGELOG。
+Each tool's version lives in its own `VERSION` file, the single source of truth for that tool. Usage guides, screenshots and changelogs live inside each tool directory (`README.md` for English, `README.zh-CN.md` for Chinese).
 
-## 快速开始
+> Version note: `mind-map` starts its Semantic Versioning history at `1.0.0`; `json-toolkit` and `schedule-manager` start at `0.1.0`. Earlier iteration numbers are kept in each tool's changelog as history.
+
+## Quick start
 
 ```bash
 git clone https://github.com/yuanziwoxin/Tools.git
 cd Tools
 
-# 不需要安装任何依赖：直接双击对应工具的 HTML 文件即可
-# 例：用浏览器打开 mind-map/mind-map.html
+# No build step and no dependencies: open the tool's HTML file in a browser.
+# Example: open mind-map/mind-map.html
 ```
 
-## 仓库结构
+## Repository layout
 
 ```text
 .
-├─ .github/workflows/        CI 与 tag 触发的 Release 工作流
-├─ docs/RELEASING.md         版本管控与发版操作指南
-├─ scripts/release.mjs       校验、发版、生成 Release notes（零依赖）
-├─ mind-map/                 工具：思维导图
-│  ├─ VERSION                当前版本（72.0.0）
+├─ .github/                  Workflows, issue / PR templates, CODEOWNERS, Dependabot
+├─ docs/
+│  ├─ en/                    English documentation (releasing guide)
+│  └─ zh-CN/                 Simplified Chinese documentation
+├─ scripts/release.mjs       Repo tooling: check / verify / notes / release
+├─ tests/                    Unit tests for the release tooling
+├─ mind-map/                 Tool: MindMap (VERSION 1.0.0)
 │  ├─ README.md / README.zh-CN.md
 │  ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
-│  ├─ docs/                  使用说明与原型图
-│  └─ mind-map.html          入口文件
-├─ json-toolkit/             工具：JSON 工具箱
-│  ├─ VERSION
+│  ├─ docs/                  Usage guide and design prototypes
+│  ├─ screenshots/           UI screenshots
+│  └─ mind-map.html          Entry file
+├─ json-toolkit/             Tool: JSON Toolkit (VERSION 0.1.0)
 │  ├─ README.md / README.zh-CN.md
-│  └─ json-toolkit.html
-├─ schedule-manager/         工具：日程管理
-│  ├─ VERSION
-│  ├─ README.md / README.en.md
-│  ├─ src/                   分片源码
-│  └─ schedule-manager.html  入口文件
-├─ tmp/                      本地临时目录（已忽略，不入库）
+│  ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
+│  └─ json-toolkit.html      Entry file
+├─ schedule-manager/         Tool: Schedule Manager (VERSION 0.1.0)
+│  ├─ README.md / README.zh-CN.md
+│  ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
+│  ├─ src/                   Split source fragments
+│  └─ schedule-manager.html  Entry file
+├─ tmp/                      Local scratch area (git-ignored, never committed)
+├─ CHANGELOG.md              Repository-level changelog
+├─ CONTRIBUTING.md           How to contribute
+├─ CODE_OF_CONDUCT.md        Community code of conduct
+├─ SECURITY.md               How to report vulnerabilities
+├─ SUPPORT.md                Where to get help
 ├─ LICENSE                   MIT
-└─ README.md
+└─ README.md / README.zh-CN.md
 ```
 
-## 版本与发布
+## Versioning and releases
 
-- **不设全库统一版本号**。仓库状态由 `main` 的最新提交表示，版本归属于每个工具。
-- **tag 命名**：`<工具目录名>@v<语义化版本>`，例如 `mind-map@v72.0.0`、`schedule-manager@v2.53.0`、`json-toolkit@v2.2.0`。预发布加后缀，如 `mind-map@v73.0.0-beta.1`。
-- **发布**：打 tag 并推送到 GitHub 后，`Release` 工作流会校验 tag 与 `VERSION` 是否一致，并自动创建对应工具的 GitHub Release。
-- **提交规范**：Conventional Commits，scope 用工具 id，例如 `feat(mind-map): ...`、`fix(schedule-manager): ...`。
+- **No repository-wide version number.** The state of the repository is the latest commit on `main`; versions belong to individual tools.
+- **Tag format:** `<tool-directory>@v<semver>`, for example `mind-map@v1.0.0`, `schedule-manager@v0.2.0`, `json-toolkit@v0.1.1`. Pre-releases append a suffix such as `mind-map@v1.1.0-beta.1`.
+- **Releases:** pushing a tag runs the `Release` workflow, which checks the tag against `<tool>/VERSION` and creates a GitHub Release with notes taken from the tool's changelog (or from commits touching that tool).
+- **Commits:** Conventional Commits with the tool id as scope, e.g. `feat(mind-map): ...`, `fix(schedule-manager): ...`, `chore(repo): ...`.
 
-完整的日常开发、发版、回滚、维护分支和新增工具流程见 [docs/RELEASING.md](docs/RELEASING.md)。
+See the full guides: [Releasing guide (English)](docs/en/RELEASING.md) · [发版操作指南（中文）](docs/zh-CN/RELEASING.md).
 
-## 许可
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first. For security issues, follow [SECURITY.md](SECURITY.md); for questions and support, see [SUPPORT.md](SUPPORT.md).
+
+## License
 
 [MIT](LICENSE) © 2026 yuanziwoxin

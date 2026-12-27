@@ -20,3 +20,6 @@ jobs:
 
       - name: Check repository layout and tool manifests
         run: node scripts/release.mjs check
+
+      - name: Run unit tests
+        run: node --test tests/*.test.mjs

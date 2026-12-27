@@ -1,8 +1,8 @@
 # JSON 快速格式化工具（JSON Toolkit）
 
-**简体中文** · [English](README.md)
+**简体中文** · [English](README.md) · [更新日志](CHANGELOG.zh-CN.md)
 
-![version](https://img.shields.io/badge/version-v2.1.0-blue)
+![version](https://img.shields.io/badge/version-v0.1.0-blue)
 ![runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 ![network](https://img.shields.io/badge/network-none-success)
 ![tests](https://img.shields.io/badge/tests-448%20passing-brightgreen)

@@ -1,6 +1,6 @@
 # MindMap · 思维导图工具
 
-[简体中文](README.zh-CN.md) ｜ **English**
+[简体中文](README.zh-CN.md) ｜ **English** ｜ [Changelog](CHANGELOG.md)
 
 **One HTML file is the entire mind-mapping tool. Double-click it — no install, no sign-up, no network.**
 
@@ -9,6 +9,8 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="version 1.0.0"/>
+  &nbsp;
   <img src="https://img.shields.io/badge/single--file-zero--dependency-2f6fed" alt="single file, zero dependencies"/>
   &nbsp;
   <img src="https://img.shields.io/badge/offline-ready-16a34a" alt="works offline"/>

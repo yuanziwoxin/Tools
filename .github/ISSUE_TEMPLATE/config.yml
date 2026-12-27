@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/yuanziwoxin/Tools#readme
+    about: Check the root README and each tool's usage guide before opening an issue.
+  - name: Support
+    url: https://github.com/yuanziwoxin/Tools/blob/main/SUPPORT.md
+    about: Where to get help and how to report different kinds of problems.
+  - name: Security policy
+    url: https://github.com/yuanziwoxin/Tools/security/policy
+    about: Please report vulnerabilities privately, not through public issues.

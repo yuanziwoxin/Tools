@@ -1,6 +1,6 @@
 # 思维导图工具 · MindMap
 
-**简体中文** ｜ [English](README.md)
+**简体中文** ｜ [English](README.md) ｜ [更新日志](CHANGELOG.zh-CN.md)
 
 **一个 HTML 文件，就是整套思维导图工具。双击打开，不装软件、不注册账号、不联网。**
 
@@ -9,6 +9,8 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="版本 1.0.0"/>
+  &nbsp;
   <img src="https://img.shields.io/badge/single--file-zero--dependency-2f6fed" alt="单文件 / 零依赖"/>
   &nbsp;
   <img src="https://img.shields.io/badge/offline-ready-16a34a" alt="离线可用"/>
