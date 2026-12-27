@@ -22,6 +22,7 @@ The format of this file is based on [Keep a Changelog](https://keepachangelog.co
 - Unit tests for the release tooling under `tests/`, run by CI.
 - Standard per-tool project layout: `src/`, `tests/`, `docs/` (bilingual where applicable), `assets/`, `examples/`; all three tools ship numbered `src/` fragments, `scripts/build.mjs` and a committed `dist/<tool>.html` built artifact.
 - `.editorconfig` and `Makefile` shortcuts for common tasks.
+- README screenshots for every tool: `json-toolkit/assets/screenshots/` (workbench, compare mode, schema validation, redaction, decoding helpers) and `schedule-manager/assets/screenshots/` (home, week, Gantt, calendar, statistics, reminders), plus a screenshot section in the root README; `tests/release.test.mjs` now verifies that every README image reference resolves to a committed file.
 
 ### Changed
 - Tool entry files moved into standard locations: `mind-map/dist/mind-map.html`, `json-toolkit/dist/json-toolkit.html`, `schedule-manager/dist/schedule-manager.html`; each is rebuilt from `src/` by `node scripts/build.mjs`.
@@ -35,5 +36,5 @@ The format of this file is based on [Keep a Changelog](https://keepachangelog.co
 - `.gitignore` and `.gitattributes` cleaned up.
 
 ### Fixed
-- Pre-upload audit: `schedule-manager` now shows `v0.1.0` in its status bar, window title, print header, ICS `PRODID` and backup metadata (was the legacy `v2.52`); `json-toolkit`'s in-app About panel describes capabilities instead of internal `P0`/`P1`/`P2` rounds.
+- Pre-upload audit: `schedule-manager` now shows `v0.1.0` in its status bar, window title, print header, ICS `PRODID` and backup metadata (was the legacy `v2.52`), and its statistics footnote no longer mentions `v2.32`; `json-toolkit`'s in-app About panel describes capabilities instead of internal `P0`/`P1`/`P2` rounds.
 - Documentation consistency: `mind-map` READMEs report the actual artifact size (~880 KB, 15,678 lines); root READMEs describe where iteration history is archived; the releasing guide no longer allows a single-file tool without a build script, and `scripts/release.mjs check` now enforces fragments, build script and `dist/` for every tool; the pull request template asks for a rebuilt `dist/<tool>.html`.

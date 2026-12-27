@@ -30,6 +30,28 @@ Each tool directory is a self-contained project:
 
 > Version note: `mind-map` starts its Semantic Versioning history at `1.0.0`; `json-toolkit` and `schedule-manager` start at `0.1.0`. Earlier iteration numbers (`v1`–`v72`, etc.) are archived under `docs/<lang>/CHANGELOG-history.md` in `mind-map` and `schedule-manager`; `json-toolkit` keeps a single complete `0.1.0` record.
 
+## Screenshots
+
+**MindMap** — local mind mapping with 12 export formats, boundaries, summaries and relationships:
+
+<p align="center">
+  <img src="mind-map/assets/screenshots/mindmap-hero.en.png" width="860" alt="MindMap main window: a horizontal mind map with three branches"/>
+</p>
+
+**JSON Toolkit** — format, compare, validate, redact and decode JSON in one file:
+
+<p align="center">
+  <img src="json-toolkit/assets/screenshots/jtk-hero.png" width="860" alt="JSON Toolkit: raw JSON on the left, formatted and highlighted output on the right"/>
+</p>
+
+**Schedule Manager** — home overview, timeline, calendar, statistics and tiered reminders:
+
+<p align="center">
+  <img src="schedule-manager/assets/screenshots/sched-home.png" width="860" alt="Schedule Manager home view with data-safety banner and due-reminder list"/>
+</p>
+
+> JSON Toolkit and Schedule Manager currently ship a Chinese-only interface; MindMap has a built-in English / 中文 switch. Each tool's README has more screenshots.
+
 ## Quick start
 
 ```bash
@@ -73,6 +95,7 @@ node scripts/build.mjs --check  # verify dist/ matches src/ without writing
 │  ├─ scripts/build.mjs      Build script: src/ → dist/
 │  ├─ dist/json-toolkit.html Committed single-file artifact
 │  ├─ tests/                 Build reproducibility and structure checks
+│  ├─ assets/screenshots/    UI screenshots
 │  ├─ README.md / README.zh-CN.md
 │  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ schedule-manager/         Tool: Schedule Manager (VERSION 0.1.0)
@@ -81,6 +104,7 @@ node scripts/build.mjs --check  # verify dist/ matches src/ without writing
 │  ├─ dist/schedule-manager.html  Committed single-file artifact
 │  ├─ tests/                 Build reproducibility and structure checks
 │  ├─ docs/en, docs/zh-CN    Archived pre-0.1.0 changelog history
+│  ├─ assets/screenshots/    UI screenshots
 │  ├─ README.md / README.zh-CN.md
 │  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ tmp/                      Local scratch area (git-ignored, never committed)

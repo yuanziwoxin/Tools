@@ -4214,7 +4214,7 @@ function vStats(){
   var cov=doneCoverage(base),q=doneQuality(base);
   h+='<div class="note">当前统计<b>'+esc(who)+'</b>在 <b>'+span.from+' — '+span.to+'</b> 区间的日程；'
     +'按<b>'+unitName+'</b>聚合。'
-    +'口径：本工具<b>自 v2.32 起记录「完成时间」</b>，下面的燃尽与完成轨迹优先用<b>真实完成时刻</b>；'
+    +'口径：本工具<b>自 0.1.0 起记录「完成时间」</b>，下面的燃尽与完成轨迹优先用<b>真实完成时刻</b>；'
     +'已完成条目中<b>'+cov.pct+'%（'+cov.real+'/'+cov.done+'）</b>已带完成时间，'
     +'其余仍按计划日 / 截止日推算<b>且不与真实数据混算</b>。'
     +(statAnchor?'（已切换时间轴，点「回到本期」可复位）':'')+'</div>';

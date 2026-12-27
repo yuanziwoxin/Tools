@@ -4,6 +4,10 @@
 
 一个**零依赖、单 HTML 文件**的个人 + 小团队日程管理工具。双击用浏览器打开即用——无需安装、无需联网、无需服务端，所有数据保存在浏览器本地存储中。
 
+<p align="center">
+  <img src="assets/screenshots/sched-home.png" width="880" alt="日程管理首页：数据安全提醒、数据体检提示与即将超时提醒列表"/>
+</p>
+
 ![version](https://img.shields.io/badge/version-v0.1.0-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![size](https://img.shields.io/badge/size-~502KB-orange) ![license](https://img.shields.io/badge/license-MIT-green)
 
 - **文件**：`dist/schedule-manager.html`（约 502 KB / 9000+ 行，不引用任何 CDN、字体、图标库）
@@ -73,6 +77,42 @@
 
 ---
 
+## 🖼 界面截图
+
+以下均为真实界面（首页全景见页首）。
+
+**当周日程**——统计卡片、快速添加栏与按天分组的日程清单（含行内进度）：
+
+<p align="center">
+  <img src="assets/screenshots/sched-week.png" width="880" alt="当周日程：统计卡片、快速添加栏与按天分组的日程清单"/>
+</p>
+
+**时间线（甘特图）**——月 / 周 / 季粒度，横条可拖拽，带依赖连线：
+
+<p align="center">
+  <img src="assets/screenshots/sched-gantt.png" width="880" alt="甘特图：月视图网格上的日程横条与依赖连线"/>
+</p>
+
+**日历**——年份总览 → 12 个月 → 月历，含年度统计与导出：
+
+<p align="center">
+  <img src="assets/screenshots/sched-cal.png" width="880" alt="日历年份总览：十二个月份卡片带状态点，下方为年度统计与导出按钮"/>
+</p>
+
+**统计 / 趋势**——完成率趋势、真实完成轨迹、燃尽图与工时准确度，全部内联 SVG 手绘：
+
+<p align="center">
+  <img src="assets/screenshots/sched-stats.png" width="880" alt="统计视图：完成率趋势折线图与统计卡片"/>
+</p>
+
+**分级到期提醒**——紧急度分档、稍后提醒与逐项确认：
+
+<p align="center">
+  <img src="assets/screenshots/sched-remind.png" width="760" alt="到期提醒弹窗：六条到期日程，带紧急度徽标、进度条与稍后提醒按钮"/>
+</p>
+
+---
+
 ## 💾 数据与存储
 
 | 项目 | 说明 |
@@ -102,6 +142,7 @@ schedule-manager/
 ├─ scripts/build.mjs            ← 构建脚本：src/ → dist/schedule-manager.html
 ├─ dist/schedule-manager.html   ← 已提交的单文件产物，供直接下载
 ├─ tests/build.test.mjs         ← 构建可复现性与结构检查（CI 运行）
+├─ assets/screenshots/          ← README 截图
 ├─ docs/
 │  ├─ en/CHANGELOG-history.md   ← 归档的 0.1.0 之前历史轮次记录（English）
 │  └─ zh-CN/CHANGELOG-history.md ← 归档的 0.1.0 之前历史轮次记录（简体中文）

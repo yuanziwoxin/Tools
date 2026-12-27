@@ -12,6 +12,10 @@
 
 `dist/json-toolkit.html` 是一个自包含的离线 JSON 工作台：在同一个浏览器标签页里完成格式化、校验、转换、取值、对比、脱敏与排错。双击文件即可使用——飞机上、内网隔离环境、U 盘里都能跑。
 
+<p align="center">
+  <img src="assets/screenshots/jtk-hero.png" width="880" alt="JSON Toolkit 主工作台：左侧原始 JSON，右侧格式化并高亮的输出"/>
+</p>
+
 ---
 
 ## 目录
@@ -19,6 +23,7 @@
 - [为什么做这个](#为什么做这个)
 - [快速开始](#快速开始)
 - [功能一览](#功能一览)
+- [界面截图](#界面截图)
 - [格式转换矩阵](#格式转换矩阵)
 - [快捷键](#快捷键)
 - [隐私与数据安全](#隐私与数据安全)
@@ -75,6 +80,34 @@ python -m http.server 8080
 | **历史与工作区** | 最近操作记录，含成功/失败状态、筛选、置顶、单条删除、导入/导出、点击恢复（默认 30 条，可调 10–500）；命名会话保存输入框及对比两侧内容 |
 | **交互体验** | 明/暗主题、字号、自动换行、单/双栏、输出区最大化、命令面板（`Ctrl/Cmd + K`）、按层级折叠输出、输出就地编辑、拖拽载入 `.json`、复制/下载、光标行列号、ARIA 标注与树节点键盘可达 |
 | **工程** | 单文件零运行时依赖、大文本分段渲染 + Web Worker 解析兜底、集中式 `LIMITS` 阈值表、11 个 jsdom 测试套件 / 448 条断言 |
+
+## 界面截图
+
+以下均为真实界面（主工作台见页首）。
+
+**对比模式**——顶部为结构化差异摘要，两侧行级高亮，可导出 JSON Patch：
+
+<p align="center">
+  <img src="assets/screenshots/jtk-diff.png" width="880" alt="对比模式：结构化差异摘要与两侧行级高亮"/>
+</p>
+
+**JSON Schema 校验**——错误按 JSON Pointer 路径逐条列出：
+
+<p align="center">
+  <img src="assets/screenshots/jtk-schema.png" width="700" alt="JSON Schema 校验面板：缺少必填字段、邮箱格式非法、数量低于最小值三处错误"/>
+</p>
+
+**脱敏**——手机号、邮箱、令牌一键替换为 `***`：
+
+<p align="center">
+  <img src="assets/screenshots/jtk-redact.png" width="880" alt="脱敏后的输出：手机号与邮箱被替换为 ***，其余字段保持原样"/>
+</p>
+
+**解码辅助**——Unix 时间戳、JWT 头与载荷，以及 URL / HTML / Unicode 编码互转：
+
+<p align="center">
+  <img src="assets/screenshots/jtk-decode.png" width="620" alt="解码面板：Unix 时间戳识别结果、JWT 头与载荷、URL / HTML / Unicode 编解码按钮"/>
+</p>
 
 ## 格式转换矩阵
 
@@ -139,6 +172,7 @@ json-toolkit/
 ├─ scripts/build.mjs              # 构建脚本：src/ → dist/json-toolkit.html
 ├─ dist/json-toolkit.html         # 已提交的单文件产物（HTML + CSS + JS）
 ├─ tests/build.test.mjs           # 构建可复现性与结构检查（CI 运行）
+├─ assets/screenshots/            # README 截图
 ├─ README.md / README.zh-CN.md    # 英文 / 简体中文文档
 ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
 └─ VERSION                        # 版本号唯一事实来源

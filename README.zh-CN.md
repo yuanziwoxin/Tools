@@ -30,6 +30,28 @@
 
 > 版本说明：`mind-map` 的语义化版本从 `1.0.0` 起算，`json-toolkit` 与 `schedule-manager` 从 `0.1.0` 起算；更早的轮次编号（`v1`–`v72` 等）归档在 `mind-map` 与 `schedule-manager` 的 `docs/<lang>/CHANGELOG-history.md` 中；`json-toolkit` 只保留一份完整的 `0.1.0` 记录。
 
+## 界面截图
+
+**MindMap 思维导图**——本地思维导图，支持 12 种导出格式、外框、概要与关联线：
+
+<p align="center">
+  <img src="mind-map/assets/screenshots/mindmap-hero.png" width="860" alt="MindMap 主界面：左右布局的思维导图"/>
+</p>
+
+**JSON Toolkit**——一个文件里完成 JSON 的格式化、对比、校验、脱敏与解码：
+
+<p align="center">
+  <img src="json-toolkit/assets/screenshots/jtk-hero.png" width="860" alt="JSON Toolkit：左侧原始 JSON，右侧格式化并高亮的输出"/>
+</p>
+
+**Schedule Manager 日程管理**——首页全景、时间线、日历、统计与分级提醒：
+
+<p align="center">
+  <img src="schedule-manager/assets/screenshots/sched-home.png" width="860" alt="日程管理首页：数据安全提醒与即将超时提醒列表"/>
+</p>
+
+> JSON Toolkit 与 Schedule Manager 目前为中文界面；MindMap 内置中英文切换。更多截图见各工具的 README。
+
 ## 快速开始
 
 ```bash
@@ -73,6 +95,7 @@ node scripts/build.mjs --check  # 只校验 dist/ 与 src/ 是否一致，不写
 │  ├─ scripts/build.mjs      构建脚本：src/ → dist/
 │  ├─ dist/json-toolkit.html 已提交的单文件产物
 │  ├─ tests/                 构建可复现性与结构检查
+│  ├─ assets/screenshots/    界面截图
 │  ├─ README.md / README.zh-CN.md
 │  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ schedule-manager/         工具：日程管理（VERSION 0.1.0）
@@ -81,6 +104,7 @@ node scripts/build.mjs --check  # 只校验 dist/ 与 src/ 是否一致，不写
 │  ├─ dist/schedule-manager.html  已提交的单文件产物
 │  ├─ tests/                 构建可复现性与结构检查
 │  ├─ docs/en、docs/zh-CN    归档的 0.1.0 之前历史变更日志
+│  ├─ assets/screenshots/    界面截图
 │  ├─ README.md / README.zh-CN.md
 │  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ tmp/                      本地临时目录（已忽略，不入库）

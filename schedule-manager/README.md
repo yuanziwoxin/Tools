@@ -4,6 +4,10 @@
 
 A **zero-dependency, single-HTML-file** schedule manager for individuals and small teams. Just double-click the file in a browser — no installation, no network, no server. All data lives in your browser's local storage.
 
+<p align="center">
+  <img src="assets/screenshots/sched-home.png" width="880" alt="Schedule Manager home view: data-safety and health-check banners above the due-reminder list"/>
+</p>
+
 ![version](https://img.shields.io/badge/version-v0.1.0-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![size](https://img.shields.io/badge/size-~502KB-orange) ![license](https://img.shields.io/badge/license-MIT-green)
 
 - **File**: `dist/schedule-manager.html` (~502 KB / 9,000+ lines; no CDN, no web fonts, no icon libraries)
@@ -73,6 +77,42 @@ A **zero-dependency, single-HTML-file** schedule manager for individuals and sma
 
 ---
 
+## 🖼 Screenshots
+
+The interface is currently in Chinese only; every picture below is the real UI (the home view is at the top of this page).
+
+**Week view** — stat cards, quick-add bar and the grouped task list with inline progress:
+
+<p align="center">
+  <img src="assets/screenshots/sched-week.png" width="880" alt="Week view: summary cards, quick-add bar and tasks grouped by day with inline progress"/>
+</p>
+
+**Timeline (Gantt)** — month / week / quarter granularity, draggable bars, dependency arrows:
+
+<p align="center">
+  <img src="assets/screenshots/sched-gantt.png" width="880" alt="Gantt timeline: tasks on a monthly grid with coloured bars and dependency arrows"/>
+</p>
+
+**Calendar** — year overview → 12 months → month grid, with per-year statistics and export:
+
+<p align="center">
+  <img src="assets/screenshots/sched-cal.png" width="880" alt="Calendar year overview: twelve month cards with status dots, statistics and export button"/>
+</p>
+
+**Statistics** — completion trend, real completion trajectory, burndown and estimate accuracy, drawn as inline SVG:
+
+<p align="center">
+  <img src="assets/screenshots/sched-stats.png" width="880" alt="Statistics view: completion-rate trend chart and statistics cards"/>
+</p>
+
+**Tiered due reminders** — urgency tiers, snooze and per-item acknowledgement:
+
+<p align="center">
+  <img src="assets/screenshots/sched-remind.png" width="760" alt="Reminder dialog listing six due items with urgency badges, progress bars and snooze buttons"/>
+</p>
+
+---
+
 ## 💾 Data & Storage
 
 | Item | Description |
@@ -102,6 +142,7 @@ schedule-manager/
 ├─ scripts/build.mjs            ← build script: src/ → dist/schedule-manager.html
 ├─ dist/schedule-manager.html   ← committed single-file artifact for direct download
 ├─ tests/build.test.mjs         ← build reproducibility and structure checks (run in CI)
+├─ assets/screenshots/          ← README screenshots
 ├─ docs/
 │  ├─ en/CHANGELOG-history.md   ← archived pre-0.1.0 iteration history (English)
 │  └─ zh-CN/CHANGELOG-history.md ← archived pre-0.1.0 iteration history (简体中文)

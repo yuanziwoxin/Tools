@@ -12,6 +12,10 @@
 
 `dist/json-toolkit.html` is a self-contained, offline JSON workbench: format, validate, convert, query, diff, redact and debug JSON in a single browser tab. Double-click the file and it works — on a plane, in an air-gapped network, or from a USB stick.
 
+<p align="center">
+  <img src="assets/screenshots/jtk-hero.png" width="880" alt="JSON Toolkit main workbench: raw JSON on the left, formatted and syntax-highlighted output on the right"/>
+</p>
+
 ---
 
 ## Table of contents
@@ -19,6 +23,7 @@
 - [Why this exists](#why-this-exists)
 - [Quick start](#quick-start)
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Format conversion matrix](#format-conversion-matrix)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Privacy & data safety](#privacy--data-safety)
@@ -75,6 +80,34 @@ No npm install, no bundler, no login, no account.
 | **History & workspace** | Recent operations with success/fail status, filtering, pinning, single-item delete, import/export, click to restore (30 by default, adjustable 10–500); named sessions storing the input and both diff sides |
 | **UX** | Light/dark theme, font size, word wrap, single/dual layout, maximize output, command palette (`Ctrl/Cmd + K`), output folding, in-place output editing, drag & drop `.json`, copy/download, caret line/column, ARIA labels and keyboard-reachable tree nodes |
 | **Engineering** | One file, zero runtime dependencies, chunked rendering and a Web Worker parse fallback for large inputs, centralized `LIMITS` thresholds, 11 jsdom suites / 448 assertions |
+
+## Screenshots
+
+The interface is currently in Chinese only; every picture below is the real UI. The main workbench is shown at the top of this page.
+
+**Compare mode** — structural summary on top, line-level highlights on both sides, JSON Patch export:
+
+<p align="center">
+  <img src="assets/screenshots/jtk-diff.png" width="880" alt="Compare mode: structural difference summary and line-level highlights for two JSON documents"/>
+</p>
+
+**JSON Schema validation** — violations reported with their JSON Pointer paths:
+
+<p align="center">
+  <img src="assets/screenshots/jtk-schema.png" width="700" alt="JSON Schema validation panel reporting three violations: missing required field, invalid e-mail and qty below minimum"/>
+</p>
+
+**Redaction** — phone numbers, e-mails and tokens replaced with `***` in one click:
+
+<p align="center">
+  <img src="assets/screenshots/jtk-redact.png" width="880" alt="Redacted output: phone and e-mail replaced with *** while the rest of the JSON is untouched"/>
+</p>
+
+**Decoding helpers** — Unix timestamps, JWT header / payload and codec buttons:
+
+<p align="center">
+  <img src="assets/screenshots/jtk-decode.png" width="620" alt="Decode panel showing a decoded Unix timestamp, a JWT header and payload, and URL / HTML / Unicode codec buttons"/>
+</p>
 
 ## Format conversion matrix
 
@@ -139,6 +172,7 @@ json-toolkit/
 ├─ scripts/build.mjs              # Build script: src/ → dist/json-toolkit.html
 ├─ dist/json-toolkit.html         # Committed single-file artifact (HTML + CSS + JS)
 ├─ tests/build.test.mjs           # Build reproducibility and structure checks (run in CI)
+├─ assets/screenshots/            # README screenshots
 ├─ README.md / README.zh-CN.md    # English / 简体中文 docs
 ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
 └─ VERSION                        # Single source of truth for the version number

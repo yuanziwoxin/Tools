@@ -81,6 +81,34 @@ test('every tool version has a matching changelog section', () => {
   }
 });
 
+test('README image references resolve to committed files', () => {
+  const readmes = [join(ROOT, 'README.md'), join(ROOT, 'README.zh-CN.md')];
+  const tools = readdirSync(ROOT).filter((name) => {
+    const full = join(ROOT, name);
+    return !name.startsWith('.') && statSync(full).isDirectory() && existsSync(join(full, 'VERSION'));
+  });
+  for (const tool of tools) {
+    readmes.push(join(ROOT, tool, 'README.md'), join(ROOT, tool, 'README.zh-CN.md'));
+  }
+  let checked = 0;
+  for (const file of readmes) {
+    const text = readFileSync(file, 'utf8');
+    const refs = [
+      ...text.matchAll(/<img[^>]+src="([^"]+)"/g),
+      ...text.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g),
+    ].map((m) => m[1]);
+    for (const ref of refs) {
+      if (/^(https?:|data:)/.test(ref)) continue;
+      const target = resolve(dirname(file), ref);
+      assert.ok(existsSync(target), `${file} references missing image ${ref}`);
+      const minBytes = ref.endsWith('.svg') ? 1000 : 10000;
+      assert.ok(statSync(target).size > minBytes, `${file} image ${ref} looks empty`);
+      checked++;
+    }
+  }
+  assert.ok(checked >= 10, `expected the READMEs to embed local screenshots (found ${checked})`);
+});
+
 test('every tool ships a build script, source fragments and a committed artifact', () => {
   const tools = readdirSync(ROOT).filter((name) => {
     const full = join(ROOT, name);
