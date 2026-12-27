@@ -8,6 +8,13 @@
 # Do not convert binary files
 *.png binary
 *.jpg binary
+*.jpeg binary
 *.gif binary
+*.webp binary
+*.ico binary
 *.pdf binary
 *.jar binary
+*.zip binary
+*.xmind binary
+*.woff binary
+*.woff2 binary
