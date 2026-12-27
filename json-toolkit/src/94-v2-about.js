@@ -1,5 +1,5 @@
 /* ---------- R30 版本 / 关于 ---------- */
-const APP_VERSION = 'v2.1.0';
+const APP_VERSION = 'v0.1.0';
 window.APP_VERSION = APP_VERSION;
 $('aboutVersion').textContent = APP_VERSION;
 $('btnAbout').addEventListener('click', function () { $('aboutPanel').style.display = 'flex'; });
