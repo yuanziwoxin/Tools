@@ -20,9 +20,11 @@ The format of this file is based on [Keep a Changelog](https://keepachangelog.co
 - Bilingual documentation under `docs/en/` and `docs/zh-CN/`, including the releasing and versioning guide.
 - Bilingual root README (`README.md` in English, `README.zh-CN.md` in Chinese).
 - Unit tests for the release tooling under `tests/`, run by CI.
+- Standard per-tool project layout: `src/`, `tests/`, `docs/` (bilingual where applicable), `assets/`, `examples/`; `schedule-manager` gains `scripts/build.mjs` and a committed `dist/schedule-manager.html`.
 - `.editorconfig` and `Makefile` shortcuts for common tasks.
 
 ### Changed
+- Tool entry files moved into standard locations: `mind-map/src/mind-map.html`, `json-toolkit/src/json-toolkit.html`, `schedule-manager/dist/schedule-manager.html`.
 - Tool directories unified to kebab-case (`mind-map/`, `json-toolkit/`, `schedule-manager/`).
 - Tool versions restarted under the repository-wide Semantic Versioning scheme: `mind-map` at `1.0.0`, `json-toolkit` and `schedule-manager` at `0.1.0`.
 - Every tool now ships `README.md` (English) + `README.zh-CN.md` (Chinese) and `CHANGELOG.md` + `CHANGELOG.zh-CN.md`.

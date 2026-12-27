@@ -137,7 +137,7 @@ git tag -l 'mind-map@v*' --sort=-v:refname
 
 # History of one tool only
 git log --oneline -- mind-map/
-git log --follow -- mind-map/mind-map.html
+git log --follow -- mind-map/src/mind-map.html
 
 # Diff one tool between two versions
 git diff mind-map@v1.0.0 mind-map@v1.1.0 -- mind-map/
@@ -160,9 +160,9 @@ Download links on GitHub:
 ## 7. Adding a new tool
 
 1. Create a kebab-case directory, e.g. `new-tool/`.
-2. Add the entry HTML (or project source), `README.md` (English), `README.zh-CN.md` (Chinese), `CHANGELOG.md`, `CHANGELOG.zh-CN.md` and `VERSION` (start at `0.1.0`).
+2. Follow the standard tool layout: `src/` (entry `src/new-tool.html`, or `src/` fragments + `scripts/build.mjs` + `dist/new-tool.html` for a built tool), `tests/` (at least one `*.test.mjs` runnable with `node --test`), `README.md` (English), `README.zh-CN.md` (Chinese), `CHANGELOG.md`, `CHANGELOG.zh-CN.md` and `VERSION` (start at `0.1.0`). Add `docs/`, `assets/` or `examples/` when the tool needs them.
 3. Add a row to the tools table in the root `README.md` and `README.zh-CN.md` (directory written as `` `new-tool/` ``).
-4. Run `node scripts/release.mjs check` and make sure it passes.
+4. Run `node scripts/release.mjs check` and `node --test tests/*.test.mjs */tests/*.test.mjs`, and make sure both pass.
 5. Commit and create the baseline tag:
 
 ```bash

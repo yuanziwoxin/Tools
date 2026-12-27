@@ -5,7 +5,7 @@
 **一个 HTML 文件，就是整套思维导图工具。双击打开，不装软件、不注册账号、不联网。**
 
 <p align="center">
-  <img src="screenshots/mindmap-hero.png" width="900" alt="思维导图工具主界面：左右布局的思维导图"/>
+  <img src="assets/screenshots/mindmap-hero.png" width="900" alt="思维导图工具主界面：左右布局的思维导图"/>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@
 从「已经写下的文字」到「能交付的文档」，中间要走的路它都铺好了。
 
 <p align="center">
-  <img src="docs/feature-map.svg" width="900" alt="能力全景：输入 → 编辑与整理 → 12 种输出，底层是三层数据安全"/>
+  <img src="docs/zh-CN/feature-map.svg" width="900" alt="能力全景：输入 → 编辑与整理 → 12 种输出，底层是三层数据安全"/>
 </p>
 
 ---
@@ -97,27 +97,27 @@
 - **节点图片**：右键节点「**插入图片…**」，图以 96px 缩略图落在节点上，文字在下面照旧 —— 图和字可以同在一个节点，也可以只剩其中一样。鼠标**移上去**看原图、滚轮缩放，单击进大图（适应窗口 / 原始大小 / 以指针为锚滚轮缩放、拖动平移 —— **按住图拖动时背后的导图也跟着走**，遮罩调得很淡，任何缩放档位都拖得动）。**原图逐字保真**：节点上只留 320px 的轻量副本供排版，原图进 IndexedDB（不重编码、GIF 不丢帧），所以放大到 100%、PNG 与 SVG 导出看到的都是原始字节；小图更直接原样收、零重编码。导出「独立网页 .html / 导图 .json」会把原图内联进去，**把单个 HTML 发给别人，对方打开照样看到原图**，单文件流转一点不丢。只收内嵌图，断网可用；图片随复制 / 粘贴 / 撤销 / 存档一起走，纯文本导出留一句「（图片）」占位
 
 <p align="center">
-  <img src="screenshots/mindmap-boundary.png" width="820" alt="外框：一条分支带标题「核心范围」，另一条只留虚线边框"/>
+  <img src="assets/screenshots/mindmap-boundary.png" width="820" alt="外框：一条分支带标题「核心范围」，另一条只留虚线边框"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/mindmap-summary.png" width="820" alt="概要：括线把前两支括在一起，右侧的概要主题「共同要求」下还挂着两个子节点"/>
+  <img src="assets/screenshots/mindmap-summary.png" width="820" alt="概要：括线把前两支括在一起，右侧的概要主题「共同要求」下还挂着两个子节点"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/mindmap-group.png" width="820" alt="外框：一圈虚线跨分支框住「12 种格式导出」与「项目计划与周报」，框内顶部写着外框标题"/>
+  <img src="assets/screenshots/mindmap-group.png" width="820" alt="外框：一圈虚线跨分支框住「12 种格式导出」与「项目计划与周报」，框内顶部写着外框标题"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/mindmap-rlink.png" width="820" alt="联系：一条带说明的曲线从「核心功能」拉向「独特优势」，标签停在卡片之外"/>
+  <img src="assets/screenshots/mindmap-rlink.png" width="820" alt="联系：一条带说明的曲线从「核心功能」拉向「独特优势」，标签停在卡片之外"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/mindmap-image.png" width="820" alt="节点图片：一个节点的 96px 缩略图位于文字上方，另一个节点只放图不放字"/>
+  <img src="assets/screenshots/mindmap-image.png" width="820" alt="节点图片：一个节点的 96px 缩略图位于文字上方，另一个节点只放图不放字"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/mindmap-org.png" width="780" alt="上下布局（组织结构图）：同层中心线对齐，汇报关系自上而下"/>
+  <img src="assets/screenshots/mindmap-org.png" width="780" alt="上下布局（组织结构图）：同层中心线对齐，汇报关系自上而下"/>
 </p>
 
 ### 输出：12 种格式，备注和标记一起走
@@ -125,7 +125,7 @@
 `导出 ▾` 面板按用途分了**图片类 / Office 办公 / 数据与互通**三组，前 9 个格式带数字快捷键 `1`~`9`。
 
 <p align="center">
-  <img src="screenshots/mindmap-export.png" width="720" alt="导出面板：三组共 12 种格式"/>
+  <img src="assets/screenshots/mindmap-export.png" width="720" alt="导出面板：三组共 12 种格式"/>
 </p>
 
 | 格式 | 典型用途 | 备注怎么带 |
@@ -146,12 +146,12 @@
 
 ## 快速开始
 
-1. 下载 `mind-map.html`，放到一个固定的文件夹
+1. 下载 [`src/mind-map.html`](src/mind-map.html)，放到一个固定的文件夹
 2. **双击打开**（或在浏览器里 `Ctrl+O` 选择它）
 3. 首次打开是欢迎页，四条路任选
 
 <p align="center">
-  <img src="screenshots/mindmap-welcome.png" width="780" alt="欢迎页：从文档生成 / 空白白板 / 打开已有导图 / 从模板开始"/>
+  <img src="assets/screenshots/mindmap-welcome.png" width="780" alt="欢迎页：从文档生成 / 空白白板 / 打开已有导图 / 从模板开始"/>
 </p>
 
 | 入口 | 适合场景 |
@@ -174,7 +174,7 @@
 - **你自己写的内容一个字都不动**：节点文字、备注、链接、你起的导图名 —— 切多少次语言都原样保留。切回中文时逐字还原（原文留在页面上，不做反向查表，所以「标准」这种一词多义不会串到别的面板去）
 - 语言是**偏好**：记在本机，下次打开还是上次那个；不进导图数据、不占撤销栈，换语言不会让「撤销」凭空多一步
 - 全新用户还没动过手时，中心主题也跟着语言走（「中心主题」↔「Central topic」）
-- 本文件里的配图都是**中文界面**（`screenshots/*.png`）；英文 README 用的是英文界面那一套（`*.en.png`），
+- 本文件里的配图都是**中文界面**（`assets/screenshots/*.png`）；英文 README 用的是英文界面那一套（`*.en.png`），
   这样图里的语言和你正在读的文档始终一致
 
 ---
@@ -240,37 +240,34 @@ Office 和 XMind 文件是**手写 OOXML / ZIP**（内置 store + CRC32 打包�
 搜索的三个开关（`Aa` / 全词 / 正则）不是三套各自为政的匹配代码，而是一处 `findCompile()` 把「关键词 + 开关」编译成一个 `{test, replace}`，搜索与替换共用同一口径，不会出现「搜得到但替换按另一套规则」的漂移。非法正则降级为字面量匹配并标红输入框，不抛异常。
 
 **质量保障**
-用 jsdom 真实加载页面跑端到端交互测试，**65 套、4756 条断言**，再用真实 Chrome headless 复核布局、像素与导出产物（读缩略图 canvas 的真实像素、真的把 localStorage 写满 5 MB 验配额自救、用真实 `PointerEvent` 跑双指缩放并验算锚点、真实命中测试验证移动端抽屉不被遮罩吞掉）。导出的 docx / xlsx / pptx / xmind 用 Python `zipfile` 与 `python-pptx` 独立解包校验。
+开发阶段用 jsdom 真实加载页面跑端到端交互测试，**65 套、4756 条断言**，再用真实 Chrome headless 复核布局、像素与导出产物（读缩略图 canvas 的真实像素、真的把 localStorage 写满 5 MB 验配额自救、用真实 `PointerEvent` 跑双指缩放并验算锚点、真实命中测试验证移动端抽屉不被遮罩吞掉）。导出的 docx / xlsx / pptx / xmind 用 Python `zipfile` 与 `python-pptx` 独立解包校验。
 
-每个修复都配「反证」：临时把代码还原成旧行为，确认同一批用例**真的会变红**（76 份反证脚本，跑完用 sha1 核对还原回去的确实是原件）。另有 50 组真 Chrome 探针负责 jsdom 量不到的部分。一键回归：`python _test/runall.py`。
+每个修复都配「反证」：临时把代码还原成旧行为，确认同一批用例**真的会变红**（76 份反证脚本，跑完用 sha1 核对还原回去的确实是原件）。另有 50 组真 Chrome 探针负责 jsdom 量不到的部分。上述完整套件保留在开发工作区；本仓库提供零依赖的结构检查 [`tests/structure.test.mjs`](tests/structure.test.mjs)，由 CI 运行。
 
 ---
 
 ## 项目结构
 
 ```
-mind-map.html            ← 全部功能在这一个文件里（双击即用）
-docs/USAGE.zh-CN.md      ← 完整使用手册（中文）
-docs/USAGE.md            ← 完整使用手册（English）
-docs/feature-map.svg     ← 能力全景图（中文）
-docs/feature-map.en.svg  ← 能力全景图（English）
-docs/移动端适配改造方案.md ← 移动端改造方案与设计取舍（中文）
-docs/外框与概要-改造方案.md ← 外框 / 概要的改造方案、难度与工作量（中文）
-docs/外框原型.html       ← 外框的可点原型（在真实源码上打补丁，仅屏幕渲染）
-docs/文字样式改造方案.md  ← 文字样式改造评估、三方案原型、拍板结论与 P1–P3 落地记录（中文）
-docs/prototypes/         ← 上面那份方案配套的 4 张原型图（SVG）
-screenshots/             ← README 配图：*.png（中文界面）/ *.en.png（英文界面）
-CHANGELOG.zh-CN.md       ← 版本记录（中文，最新在最前）
-CHANGELOG.md             ← 版本记录（English）
-优化分析报告.md           ← 逐版本优化分析、实测数据与落地记录
-_test/                   ← 测试源码：jsdom 套件、Chrome 探针、反证脚本
-_test/_artifacts/        ← 它们的运行产物（快照 / 探针页 / 导出样本 / profile），已 gitignore
-.gitignore               ← 本机数据与测试产物不进仓库
+mind-map/
+├─ src/mind-map.html          ← 全部功能在这一个文件里（HTML + CSS + JS，双击即用）
+├─ tests/structure.test.mjs   ← 零依赖结构检查（CI 运行）
+├─ docs/
+│  ├─ en/USAGE.md             ← 完整使用手册（English）
+│  ├─ en/feature-map.svg      ← 能力全景图（English）
+│  ├─ zh-CN/USAGE.md          ← 完整使用手册（中文）
+│  ├─ zh-CN/feature-map.svg   ← 能力全景图（中文）
+│  └─ prototypes/             ← 设计原型图（SVG）
+├─ assets/screenshots/        ← README 配图：*.png（中文界面）/ *.en.png（英文界面）
+├─ examples/Gateway.xmind     ← 示例导图
+├─ README.md / README.zh-CN.md
+├─ CHANGELOG.md / CHANGELOG.zh-CN.md
+└─ VERSION                    ← 版本号唯一事实来源
 ```
 
-`_test/_artifacts/` 里的东西跑测试时全都会重新生成，删掉不影响任何测试。
+在本目录运行 `node --test tests/*.test.mjs` 即可执行检查。
 
-> **文字样式改造（v56–v58 已落地）**：节点文字、外框标题、分组框标题、联系说明都支持全局 / 按类型 / 单对象统一调整，也支持只改选中的任意几个字；PNG / SVG / Word / PPT / JSON / 独立网页带样式，纯文字格式有可见降级提示。评估结论、工作量、三方案原型与分期验收见 `docs/文字样式改造方案.md`。**线上仍为 v48** —— 按约定本轮不发布。
+> **文字样式改造（v56–v58 已落地）**：节点文字、外框标题、分组框标题、联系说明都支持全局 / 按类型 / 单对象统一调整，也支持只改选中的任意几个字；PNG / SVG / Word / PPT / JSON / 独立网页带样式，纯文字格式有可见降级提示。评估结论、三方案原型与分期验收见 `CHANGELOG.zh-CN.md` 的 v56–v58 条目，原型图见 `docs/prototypes/`。
 
 ---
 
@@ -293,4 +290,4 @@ _test/_artifacts/        ← 它们的运行产物（快照 / 探针页 / 导出
 
 ---
 
-**完整说明见 [docs/USAGE.zh-CN.md](docs/USAGE.zh-CN.md)** —— 包括 12 种导出格式的逐项细节、箭头流程、导入预览勾选、工作区页签、外观方案搭配、全部快捷键与更多 FAQ。
+**完整说明见 [docs/zh-CN/USAGE.md](docs/zh-CN/USAGE.md)** —— 包括 12 种导出格式的逐项细节、箭头流程、导入预览勾选、工作区页签、外观方案搭配、全部快捷键与更多 FAQ。

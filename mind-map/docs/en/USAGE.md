@@ -1,13 +1,13 @@
 # MindMap · 思维导图工具 · User Guide
 
-[简体中文](USAGE.zh-CN.md) ｜ **English**
+[简体中文](../zh-CN/USAGE.md) ｜ **English**
 
 > A **single-file, zero-dependency** mind-mapping tool that runs locally: open `mind-map.html` in a browser and you are done.
 > No install, no network, no upload — every byte stays on your own machine.
-> Project overview and download: [README](../README.md).
+> Project overview and download: [README](../../README.md).
 
 <p align="center">
-  <img src="../screenshots/mindmap-hero.en.png" width="920" alt="MindMap — horizontal (mind map) layout"/>
+  <img src="../../assets/screenshots/mindmap-hero.en.png" width="920" alt="MindMap — horizontal (mind map) layout"/>
 </p>
 
 > **Sharing is the install**: send the HTML file to anyone, they double-click it and get exactly the same full tool — view, edit, export. No package, no account, no server.
@@ -41,7 +41,7 @@
 From "text I already wrote" to "a document I can hand over" — every step in between is covered:
 
 <p align="center">
-  <img src="feature-map.en.svg" width="920" alt="Capability map: input → edit &amp; organize → 12 outputs, on top of three layers of data safety"/>
+  <img src="feature-map.svg" width="920" alt="Capability map: input → edit &amp; organize → 12 outputs, on top of three layers of data safety"/>
 </p>
 
 A one-line test for whether this tool fits: **is your task "turn a pile of text into something structured, then hand it over"?** If yes, it covers the whole path.
@@ -108,7 +108,7 @@ A one-line test for whether this tool fits: **is your task "turn a pile of text 
 | **Start from a template** | You don't know the skeleton yet — reading notes, meeting minutes, project plan |
 
 <p align="center">
-  <img src="../screenshots/mindmap-welcome.en.png" width="720" alt="Welcome screen: from a document / blank canvas / open an existing map / start from a template"/>
+  <img src="../../assets/screenshots/mindmap-welcome.en.png" width="720" alt="Welcome screen: from a document / blank canvas / open an existing map / start from a template"/>
 </p>
 
 Recommended browsers: recent versions of Edge, Chrome, Firefox, Safari.
@@ -348,7 +348,7 @@ To show more: increase the node width in the toolbar, or pick **Auto** — short
 A **boundary** is a dashed frame that says "these belong together". It is decoration carried by a node, not a node of its own: put it on a branch and it wraps that node plus every **visible** descendant.
 
 <p align="center">
-  <img src="../screenshots/mindmap-boundary.en.png" width="920" alt="Two boundaries: one with the title “Core scope”, one showing only the dashed border"/>
+  <img src="../../assets/screenshots/mindmap-boundary.en.png" width="920" alt="Two boundaries: one with the title “Core scope”, one showing only the dashed border"/>
 </p>
 
 | To do this | Do that |
@@ -394,7 +394,7 @@ A **summary** is for the case "these five things are really one thing": select s
 The only difference from a boundary, in one line: **a boundary wraps one branch's whole subtree; a summary covers several siblings.**
 
 <p align="center">
-  <img src="../screenshots/mindmap-summary.en.png" width="920" alt="A bracket around the first two branches, with the summary topic “Shared by both” carrying two sub-nodes of its own"/>
+  <img src="../../assets/screenshots/mindmap-summary.en.png" width="920" alt="A bracket around the first two branches, with the summary topic “Shared by both” carrying two sub-nodes of its own"/>
 </p>
 
 | To do this | Do that |
@@ -447,7 +447,7 @@ Where it travels:
 Adding a **boundary to several nodes at once** answers "these nodes belong together, but they don't share a parent": hold `Ctrl` and click a few nodes — across branches, or just a handful of siblings — then right-click -> **Add boundary**, and one dashed frame wraps them all. **Since v65 this is the same feature as 3.10**: one menu, one name, one colour row; only the range follows single vs. multi selection.
 
 <p align="center">
-  <img src="../screenshots/mindmap-group.en.png" width="920" alt="Boundaries: one dashed frame across branches around two nodes, with the boundary title inside its top edge"/>
+  <img src="../../assets/screenshots/mindmap-group.en.png" width="920" alt="Boundaries: one dashed frame across branches around two nodes, with the boundary title inside its top edge"/>
 </p>
 
 Three frames, one line each:
@@ -495,7 +495,7 @@ Where it travels:
 **Edges are structure** — who is whose child. **A relationship is the extra layer you state yourself**: "these two back each other up", "this branch conflicts with that frame". It has nothing to do with hierarchy: it can cross branches, cross levels, and either end can be a boundary or a summary.
 
 <p align="center">
-  <img src="../screenshots/mindmap-rlink.en.png" width="920" alt="Relationship: a labelled curve from one branch to another, the label sitting in the gap between two cards"/>
+  <img src="../../assets/screenshots/mindmap-rlink.en.png" width="920" alt="Relationship: a labelled curve from one branch to another, the label sitting in the gap between two cards"/>
 </p>
 
 | Task | How |
@@ -546,7 +546,7 @@ Where it travels:
 ### 3.14 Node images (thumbnail + hover for the original)
 
 <p align="center">
-  <img src="../screenshots/mindmap-image.en.png" width="920" alt="Node images: a thumbnail sits above the node label, and one node holds an image only"/>
+  <img src="../../assets/screenshots/mindmap-image.en.png" width="920" alt="Node images: a thumbnail sits above the node label, and one node holds an image only"/>
 </p>
 
 A node can carry one image. It is shown **small**, and there are two ways to see the original: hover it, or click it.
@@ -750,7 +750,7 @@ Next to the depth control there is a **Layout** dropdown with two options:
 | **Vertical** | Central topic on top, levels stacked downward, siblings side by side | Reporting lines, org charts, WBS, family trees — when it should be read top-down |
 
 <p align="center">
-  <img src="../screenshots/mindmap-org.en.png" width="920" alt="Vertical (org chart) layout: central topic on top, levels stacked downward"/>
+  <img src="../../assets/screenshots/mindmap-org.en.png" width="920" alt="Vertical (org chart) layout: central topic on top, levels stacked downward"/>
 </p>
 
 Details:
@@ -863,7 +863,7 @@ Details worth knowing:
 - **Language is a preference, not data.** It lives in the same local settings as the theme and palette, never goes into the map data, and never pushes an undo step. Changing language will not add a phantom `Ctrl+Z`.
 - **A brand-new map** follows the language too (`中心主题` ↔ `Central topic`) — but only while you have not touched anything (empty undo stack). Once you have edited anything, node text counts as your content and is left alone.
 - **English is slightly wider**: the context menu measures 311 px in Chinese and 348 px in English (+12%). The toolbar does not overflow horizontally and no button label gets clipped — both are checked by real-Chrome measurements.
-- **This guide is illustrated in the language you are reading.** The pictures here, like the ones in [`README.md`](../README.md), are captured with the UI set to English (`screenshots/*.en.png`); [`USAGE.zh-CN.md`](USAGE.zh-CN.md) uses the Chinese set (`screenshots/*.png`). Nothing in the tool changes — only which set of screenshots a document points at.
+- **This guide is illustrated in the language you are reading.** The pictures here, like the ones in [`README.md`](../../README.md), are captured with the UI set to English (`screenshots/*.en.png`); [`USAGE.zh-CN.md`](../zh-CN/USAGE.md) uses the Chinese set (`screenshots/*.png`). Nothing in the tool changes — only which set of screenshots a document points at.
 
 ---
 
@@ -874,7 +874,7 @@ Details worth knowing:
 Click **Export ▾**. Formats are **grouped by purpose** (Images / Office / Data & interchange), two per column, which is faster to scan than a single long list. **The first nine have number shortcuts**: with the panel open, press `1`–`9`; `Esc` closes it. The format you used last gets a "last used" tag.
 
 <p align="center">
-  <img src="../screenshots/mindmap-export.en.png" width="760" alt="Export panel: Images / Office / Data &amp; interchange, 12 formats"/>
+  <img src="../../assets/screenshots/mindmap-export.en.png" width="760" alt="Export panel: Images / Office / Data &amp; interchange, 12 formats"/>
 </p>
 
 - **Only one branch?** Tick **Export selection only** and all 12 formats emit just the selected node and its subtree (the tick does not clear itself — remember to untick it).
@@ -1210,4 +1210,4 @@ Yes — see [9.4](#94-phones-and-narrow-screens). Narrow screens switch to the �
 
 ---
 
-**Back to**: [README](../README.md) · [简体中文版](USAGE.zh-CN.md)
+**Back to**: [README](../../README.md) · [简体中文版](../zh-CN/USAGE.md)

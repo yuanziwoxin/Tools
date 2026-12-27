@@ -137,7 +137,7 @@ git tag -l 'mind-map@v*' --sort=-v:refname
 
 # 只看某个工具的提交历史
 git log --oneline -- mind-map/
-git log --follow -- mind-map/mind-map.html
+git log --follow -- mind-map/src/mind-map.html
 
 # 比较某工具两个版本之间的差异
 git diff mind-map@v1.0.0 mind-map@v1.1.0 -- mind-map/
@@ -160,9 +160,9 @@ GitHub 上对应的下载地址：
 ## 7. 新增一个工具
 
 1. 新建 kebab-case 目录，如 `new-tool/`。
-2. 放入入口 HTML（或项目源码）、`README.md`（英文）、`README.zh-CN.md`（中文）、`CHANGELOG.md`、`CHANGELOG.zh-CN.md` 与 `VERSION`（首个版本建议 `0.1.0`）。
+2. 按标准工具布局放置文件：`src/`（单文件工具放 `src/new-tool.html`；需要构建的工具放 `src/` 分片 + `scripts/build.mjs` + `dist/new-tool.html`）、`tests/`（至少一个可用 `node --test` 运行的 `*.test.mjs`）、`README.md`（英文）、`README.zh-CN.md`（中文）、`CHANGELOG.md`、`CHANGELOG.zh-CN.md` 与 `VERSION`（首个版本建议 `0.1.0`）；按需增加 `docs/`、`assets/`、`examples/`。
 3. 在根 `README.md` 与 `README.zh-CN.md` 的工具表各加一行（目录写成 `` `new-tool/` ``）。
-4. 运行 `node scripts/release.mjs check`，确认通过。
+4. 运行 `node scripts/release.mjs check` 与 `node --test tests/*.test.mjs */tests/*.test.mjs`，确认全部通过。
 5. 提交并打基线 tag：
 
 ```bash

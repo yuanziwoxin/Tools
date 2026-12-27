@@ -10,12 +10,7 @@
 > **一个 HTML 文件，替代一整个标签页的 JSON 在线工具站。**
 > 无需构建、无需服务端、无 CDN、无埋点。你的数据不会离开本机。
 
-`json-toolkit.html` 是一个自包含的离线 JSON 工作台：在同一个浏览器标签页里完成格式化、校验、转换、取值、对比、脱敏与排错。双击文件即可使用——飞机上、内网隔离环境、U 盘里都能跑。
-
-<!-- ## 界面预览
-
-![主界面](docs/screenshot-main.png)
--->
+`src/json-toolkit.html` 是一个自包含的离线 JSON 工作台：在同一个浏览器标签页里完成格式化、校验、转换、取值、对比、脱敏与排错。双击文件即可使用——飞机上、内网隔离环境、U 盘里都能跑。
 
 ---
 
@@ -46,21 +41,21 @@
 
 **方式 A —— 直接用**
 
-下载 [`json-toolkit.html`](json-toolkit.html)，用任意现代浏览器打开。这就是全部安装步骤。
+下载 [`src/json-toolkit.html`](src/json-toolkit.html)，用任意现代浏览器打开。这就是全部安装步骤。
 
 **方式 B —— 克隆仓库**
 
 ```bash
 git clone https://github.com/yuanziwoxin/Tools.git
 cd Tools/json-toolkit
-# 用 Chrome / Edge / Firefox / Safari 打开 json-toolkit.html
+# 用 Chrome / Edge / Firefox / Safari 打开 src/json-toolkit.html
 ```
 
 **不需要**本地服务器。如果你习惯起一个：
 
 ```bash
 python -m http.server 8080
-# 然后访问 http://localhost:8080/json-toolkit.html
+# 然后访问 http://localhost:8080/src/json-toolkit.html
 ```
 
 无需 npm install、无需打包、无需登录、无需账号。
@@ -118,7 +113,7 @@ python -m http.server 8080
 
 ## 阈值与已知边界
 
-以下均为有意设定的范围边界，而非缺陷。具体见 `json-toolkit.html` 中的 `LIMITS` 常量表。
+以下均为有意设定的范围边界，而非缺陷。具体见 `src/json-toolkit.html` 中的 `LIMITS` 常量表。
 
 | 阈值 | 默认值 | 用途 |
 |---|---|---|
@@ -139,47 +134,26 @@ python -m http.server 8080
 ## 项目结构
 
 ```
-json-toolkit.html                 # 全部应用代码（HTML + CSS + JS）
-README.md                         # 英文文档
-README.zh-CN.md                   # 本文档（简体中文）
-json-toolkit-optimization.md      # 优化清单、优先级评估与实施/验证记录
-run-all.js                        # 一键回归入口
-test-*.js                         # 11 个 jsdom 端到端套件，共 448 条断言
+json-toolkit/
+├─ src/json-toolkit.html          # 全部应用代码（HTML + CSS + JS）
+├─ tests/structure.test.mjs       # 零依赖结构检查（CI 运行）
+├─ README.md / README.zh-CN.md    # 英文 / 简体中文文档
+├─ CHANGELOG.md / CHANGELOG.zh-CN.md
+└─ VERSION                        # 版本号唯一事实来源
 ```
-
-以下划线 `_` 开头的文件是开发单文件 HTML 时使用的本地补丁 / 临时脚本，运行和测试都不需要，发布时可不入库。
 
 ## 运行测试
 
-测试是纯 Node.js + [jsdom](https://github.com/jsdom/jsdom) 的端到端套件：加载真实 HTML、派发 DOM 事件、断言最终 DOM 状态，无需浏览器自动化。
+本仓库提供零依赖的结构测试，校验单文件应用、离线约束、版本清单与双语文档：
 
 ```bash
-# Node.js 18+
-npm install --no-save jsdom
-node run-all.js
+# Node.js 18+，无需安装任何依赖
+node --test tests/*.test.mjs
 ```
 
-`run-all.js` 会自动发现所有 `test-*.js`，汇总 PASS/FAIL 数量，并在任一失败时返回非零退出码。
-
-```
-test-autofmt-bugs.js           PASS  13   FAIL 0
-test-compare-enhance.js        PASS  19   FAIL 0
-test-compare-jump.js           PASS  22   FAIL 0
-test-hist-header.js            PASS  13   FAIL 0
-test-p0.js                     PASS  29   FAIL 0
-test-p0p1.js                   PASS  63   FAIL 0
-test-p1.js                     PASS  67   FAIL 0
-test-p2.js                     PASS 149   FAIL 0
-test-xml-redact.js             PASS  20   FAIL 0
-
-===== 汇总 =====
-套件 11 个 | 断言 PASS 448 | FAIL 0
-全部通过 ✓
-```
+更大规模的 jsdom 端到端套件（11 个套件、448 条断言）在开发阶段运行，未随本仓库分发。
 
 ## 路线图
-
-完整的 30 项评估（含理由与优先级）、P0/P1/P2 实施记录以及明确暂缓的方向，见 [`json-toolkit-optimization.md`](json-toolkit-optimization.md)。
 
 明确**不做**：多语言界面切换、云端同步 / URL 拉取 / 在线分享（与「纯本地」承诺冲突）、带脚本表达式的完整 JSONPath、三路合并 / 可视化 JSON 编辑器。
 
@@ -187,14 +161,13 @@ test-xml-redact.js             PASS  20   FAIL 0
 
 欢迎提 Issue 与 Pull Request。项目有几条不可妥协的约束：
 
-1. **保持单文件**：所有应用代码留在 `json-toolkit.html`，不引入 CDN、外部资源或运行时依赖。
+1. **保持单文件**：所有应用代码留在 `src/json-toolkit.html`，不引入 CDN、外部资源或运行时依赖。
 2. **不联网**：不得引入 `fetch`、远程字体、统计或埋点。
-3. **补回归断言**：新增行为应在 `test-*.js` 中配上对应断言。
-4. **测试通过才算完成**：`node run-all.js` 必须输出 `FAIL 0`。
-5. **更新记录**：涉及清单项的改动，同步写入 `json-toolkit-optimization.md`。
+3. **保持测试通过**：运行 `node --test tests/*.test.mjs`，行为变更时同步补充断言。
+4. **记录重要变更**：在 `CHANGELOG.md` 与 `CHANGELOG.zh-CN.md` 中补充条目；发版由维护者按仓库发版指南执行。
 
 提交 Bug 时，请附上输入 JSON（必要时先脱敏）、浏览器及版本、复现步骤与期望结果。
 
 ## 许可证
 
-MIT License，详见 [LICENSE](LICENSE)。
+MIT License，详见 [LICENSE](../LICENSE)。

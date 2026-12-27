@@ -10,12 +10,7 @@
 > **One HTML file that replaces a whole tab-full of JSON utilities.**
 > No build step. No server. No CDN. No telemetry. Your data never leaves your machine.
 
-`json-toolkit.html` is a self-contained, offline JSON workbench: format, validate, convert, query, diff, redact and debug JSON in a single browser tab. Double-click the file and it works — on a plane, in an air-gapped network, or from a USB stick.
-
-<!-- ## Preview
-
-![Main view](docs/screenshot-main.png)
--->
+`src/json-toolkit.html` is a self-contained, offline JSON workbench: format, validate, convert, query, diff, redact and debug JSON in a single browser tab. Double-click the file and it works — on a plane, in an air-gapped network, or from a USB stick.
 
 ---
 
@@ -46,21 +41,21 @@ It also tries to be honest about correctness: duplicate keys are reported instea
 
 **Option A — just use it**
 
-Download [`json-toolkit.html`](json-toolkit.html) and open it in any modern browser. That is the entire installation.
+Download [`src/json-toolkit.html`](src/json-toolkit.html) and open it in any modern browser. That is the entire installation.
 
 **Option B — clone the repository**
 
 ```bash
 git clone https://github.com/yuanziwoxin/Tools.git
 cd Tools/json-toolkit
-# Open json-toolkit.html in Chrome / Edge / Firefox / Safari
+# Open src/json-toolkit.html in Chrome / Edge / Firefox / Safari
 ```
 
 A local server is **not** required. If you prefer one anyway:
 
 ```bash
 python -m http.server 8080
-# then visit http://localhost:8080/json-toolkit.html
+# then visit http://localhost:8080/src/json-toolkit.html
 ```
 
 No npm install, no bundler, no login, no account.
@@ -118,7 +113,7 @@ No npm install, no bundler, no login, no account.
 
 ## Limits & known limitations
 
-These are intentional scope boundaries, not bugs. See the `LIMITS` constant table in `json-toolkit.html`.
+These are intentional scope boundaries, not bugs. See the `LIMITS` constant table in `src/json-toolkit.html`.
 
 | Threshold | Default | Purpose |
 |---|---|---|
@@ -139,47 +134,26 @@ These are intentional scope boundaries, not bugs. See the `LIMITS` constant tabl
 ## Project layout
 
 ```
-json-toolkit.html                 # The entire application (HTML + CSS + JS)
-README.md                         # This file (English)
-README.zh-CN.md                   # 简体中文文档
-json-toolkit-optimization.md      # Roadmap, priorities and implementation/verification log
-run-all.js                        # One-command regression runner
-test-*.js                         # 11 jsdom end-to-end suites, 448 assertions
+json-toolkit/
+├─ src/json-toolkit.html          # The entire application (HTML + CSS + JS)
+├─ tests/structure.test.mjs       # Zero-dependency structure checks (run in CI)
+├─ README.md / README.zh-CN.md    # English / 简体中文 docs
+├─ CHANGELOG.md / CHANGELOG.zh-CN.md
+└─ VERSION                        # Single source of truth for the version number
 ```
-
-Files starting with `_` are local patch/scratch scripts used while developing the single HTML file; they are not needed to run or test the app and can be excluded from a release.
 
 ## Testing
 
-Tests are plain Node.js + [jsdom](https://github.com/jsdom/jsdom) end-to-end suites that load the real HTML, dispatch DOM events and assert on the resulting DOM. No browser automation is needed.
+This repository ships a zero-dependency structure suite that checks the single-file app, its offline guarantees, the version manifest and the bilingual docs:
 
 ```bash
-# Node.js 18+
-npm install --no-save jsdom
-node run-all.js
+# Node.js 18+, nothing to install
+node --test tests/*.test.mjs
 ```
 
-`run-all.js` auto-discovers every `test-*.js`, aggregates PASS/FAIL counts and exits non-zero on any failure.
-
-```
-test-autofmt-bugs.js           PASS  13   FAIL 0
-test-compare-enhance.js        PASS  19   FAIL 0
-test-compare-jump.js           PASS  22   FAIL 0
-test-hist-header.js            PASS  13   FAIL 0
-test-p0.js                     PASS  29   FAIL 0
-test-p0p1.js                   PASS  63   FAIL 0
-test-p1.js                     PASS  67   FAIL 0
-test-p2.js                     PASS 149   FAIL 0
-test-xml-redact.js             PASS  20   FAIL 0
-
-===== 汇总 =====
-套件 11 个 | 断言 PASS 448 | FAIL 0
-全部通过 ✓
-```
+The larger jsdom end-to-end suites (11 suites, 448 assertions) were run during development and are not shipped in this repository.
 
 ## Roadmap
-
-The full evaluation (30 items with rationale and priority), the P0/P1/P2 implementation record and the list of deliberately deferred ideas live in [`json-toolkit-optimization.md`](json-toolkit-optimization.md).
 
 Explicitly **out of scope**: i18n switching, cloud sync / URL fetching / online sharing (they contradict the local-only promise), a complete JSONPath grammar with script expressions, and a three-way merge / visual JSON editor.
 
@@ -187,14 +161,13 @@ Explicitly **out of scope**: i18n switching, cloud sync / URL fetching / online 
 
 Issues and pull requests are welcome. The project has a few non-negotiable constraints:
 
-1. **Keep it one file.** All app code stays in `json-toolkit.html`; no CDN, no external assets, no runtime dependencies.
+1. **Keep it one file.** All app code stays in `src/json-toolkit.html`; no CDN, no external assets, no runtime dependencies.
 2. **No network access.** Do not introduce `fetch`, remote fonts, analytics or telemetry.
-3. **Add a regression test.** New behaviour should come with assertions in a `test-*.js` file.
-4. **Prove it.** `node run-all.js` must report `FAIL 0` before a change is considered complete.
-5. **Update the log.** Record the change in `json-toolkit-optimization.md` when it affects a roadmap item.
+3. **Keep the tests green.** Run `node --test tests/*.test.mjs` and add assertions when you change behaviour.
+4. **Record notable changes.** Add an entry to `CHANGELOG.md` and `CHANGELOG.zh-CN.md`; releases are cut by the maintainer following the repository releasing guide.
 
 For bug reports, please include the input JSON (redacted if needed), the browser/version, the exact steps and what you expected to see.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for the full text.
+MIT License. See [LICENSE](../LICENSE) for the full text.

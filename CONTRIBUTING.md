@@ -13,23 +13,25 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). For security vulnerabil
 
 ## Development setup
 
-- **Tools:** no build step and no runtime dependencies. Open the tool's HTML file directly in a modern browser (Chrome, Edge, Firefox or Safari).
-- **Repository tooling:** Node.js 18+ (Node.js 22 recommended). No `npm install` is required.
+- **Tools:** zero runtime dependencies. Single-file tools live in `src/<tool>.html`; `schedule-manager` keeps source fragments under `src/` and builds `dist/schedule-manager.html` with `node scripts/build.mjs`.
+- **Repository tooling and tests:** Node.js 18+ (Node.js 22 recommended). No `npm install` is required.
 
 ```bash
 git clone https://github.com/yuanziwoxin/Tools.git
 cd Tools
-node scripts/release.mjs check     # validate repository layout and manifests
-node --test tests/*.test.mjs                 # run the unit tests for the release tooling
+node scripts/release.mjs check                            # validate repository layout and manifests
+node --test tests/*.test.mjs */tests/*.test.mjs           # run repository and tool tests
 ```
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
-| `<tool>/` | One self-contained tool: `VERSION`, `README.md`, `README.zh-CN.md`, `CHANGELOG.md`, `CHANGELOG.zh-CN.md`, entry HTML, docs and assets |
+| `<tool>/` | One complete project: `src/` (source), `tests/` (Node.js tests), `docs/` and/or `assets/` where applicable, `VERSION`, bilingual `README` and `CHANGELOG` |
+| `<tool>/src/` | Source code. Single-file tools keep `src/<tool>.html`; `schedule-manager` keeps split fragments plus `scripts/build.mjs` and a committed `dist/schedule-manager.html` |
+| `<tool>/tests/` | Tool-level tests (`*.test.mjs`), run by CI |
 | `scripts/release.mjs` | Repository tooling: `check`, `verify`, `notes`, release |
-| `tests/` | Unit tests for the release tooling |
+| `tests/` | Unit tests for the repository tooling |
 | `docs/en/`, `docs/zh-CN/` | Bilingual documentation |
 | `.github/` | CI / release workflows, issue and PR templates |
 | `tmp/` | Local scratch area (git-ignored) |
@@ -57,7 +59,7 @@ chore(repo): update workflows
 Before opening a pull request, make sure:
 
 - [ ] `node scripts/release.mjs check` passes.
-- [ ] `node --test tests/*.test.mjs` passes (when you touched `scripts/` or `tests/`).
+- [ ] `node --test tests/*.test.mjs */tests/*.test.mjs` passes.
 - [ ] The tool's HTML file opens without console errors and existing behaviour is preserved.
 - [ ] User-facing docs are updated in both English and Chinese (`README.md` / `README.zh-CN.md`, and `CHANGELOG.md` / `CHANGELOG.zh-CN.md` for notable changes).
 - [ ] The pull request description explains **what** changed, **why**, and **how it was verified**.

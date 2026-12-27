@@ -5,7 +5,7 @@
 **One HTML file is the entire mind-mapping tool. Double-click it — no install, no sign-up, no network.**
 
 <p align="center">
-  <img src="screenshots/mindmap-hero.en.png" width="900" alt="MindMap main window: horizontal mind-map layout"/>
+  <img src="assets/screenshots/mindmap-hero.en.png" width="900" alt="MindMap main window: horizontal mind-map layout"/>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ No install, no network, no trace, no format lock-in — all four, at once:
 From "text I already wrote" to "a document I can hand over" — every step in between is covered.
 
 <p align="center">
-  <img src="docs/feature-map.en.svg" width="900" alt="Capability map: input → edit &amp; organize → 12 outputs, on top of three layers of data safety"/>
+  <img src="docs/en/feature-map.svg" width="900" alt="Capability map: input → edit &amp; organize → 12 outputs, on top of three layers of data safety"/>
 </p>
 
 ---
@@ -97,27 +97,27 @@ Big maps don't hurt because you can't draw them; they hurt because you can't fin
 - **Node images**: right-click a node → **Insert image…** and the picture lands on the node as a 96px thumbnail, with the text unchanged below it — image and text together in one node, or either one alone. **Hover** the thumbnail to see the original, scroll to zoom it, click for the full-size view (fit / actual size / pointer-anchored wheel zoom, drag to pan — **dragging the image pans the map behind it too**, with a pale backdrop, and it drags at any zoom level). **The original is kept byte-for-byte**: the node stores only a 320px lightweight copy for layout, while the original goes to IndexedDB (no re-encoding, no GIF frames lost), so 100% zoom, PNG and SVG all show the real pixels; small images are kept as-is with zero re-encoding. Exporting a **standalone .html / map .json** inlines the originals, so **handing someone a single HTML file still shows them the original** — single-file sharing is intact. Only **inline** images are accepted, so it still works offline; images ride along with copy / paste / undo / saving, and a text-only export keeps the “（图片）” placeholder
 
 <p align="center">
-  <img src="screenshots/mindmap-boundary.en.png" width="820" alt="Boundaries: one branch titled "Core scope", another showing only the dashed border"/>
+  <img src="assets/screenshots/mindmap-boundary.en.png" width="820" alt="Boundaries: one branch titled "Core scope", another showing only the dashed border"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/mindmap-summary.en.png" width="820" alt="Summaries: a bracket around the first two branches, the summary topic carrying two sub-nodes of its own"/>
+  <img src="assets/screenshots/mindmap-summary.en.png" width="820" alt="Summaries: a bracket around the first two branches, the summary topic carrying two sub-nodes of its own"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/mindmap-group.en.png" width="820" alt="Boundaries across branches: one dashed frame around the second and third items, with the boundary title inside its top edge"/>
+  <img src="assets/screenshots/mindmap-group.en.png" width="820" alt="Boundaries across branches: one dashed frame around the second and third items, with the boundary title inside its top edge"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/mindmap-rlink.en.png" width="820" alt="Relationships: a labelled curve drawn from one branch to another, its label sitting clear of the node cards"/>
+  <img src="assets/screenshots/mindmap-rlink.en.png" width="820" alt="Relationships: a labelled curve drawn from one branch to another, its label sitting clear of the node cards"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/mindmap-image.en.png" width="820" alt="Node images: a 96px thumbnail on one node with its label below it, and a second node showing an image only"/>
+  <img src="assets/screenshots/mindmap-image.en.png" width="820" alt="Node images: a 96px thumbnail on one node with its label below it, and a second node showing an image only"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/mindmap-org.en.png" width="780" alt="Vertical (org chart) layout: levels share a centre line, reporting reads top-down"/>
+  <img src="assets/screenshots/mindmap-org.en.png" width="780" alt="Vertical (org chart) layout: levels share a centre line, reporting reads top-down"/>
 </p>
 
 ### Output — 12 formats, notes and badges included
@@ -125,7 +125,7 @@ Big maps don't hurt because you can't draw them; they hurt because you can't fin
 The **Export ▾** panel groups formats by purpose — **Images / Office / Data & interchange** — and the first nine have number shortcuts `1`–`9`.
 
 <p align="center">
-  <img src="screenshots/mindmap-export.en.png" width="720" alt="Export panel: three groups, 12 formats"/>
+  <img src="assets/screenshots/mindmap-export.en.png" width="720" alt="Export panel: three groups, 12 formats"/>
 </p>
 
 | Format | Typical use | How notes travel |
@@ -146,12 +146,12 @@ One line to remember: **images / SVG / PDF / PPT·one slide** export "what you s
 
 ## Quick start
 
-1. Download `mind-map.html` and keep it in a fixed folder
+1. Download [`src/mind-map.html`](src/mind-map.html) and keep it in a fixed folder
 2. **Double-click it** (or press `Ctrl+O` in a browser and pick it)
 3. The first screen offers four ways in
 
 <p align="center">
-  <img src="screenshots/mindmap-welcome.en.png" width="780" alt="Welcome screen: from a document / blank canvas / open an existing map / start from a template"/>
+  <img src="assets/screenshots/mindmap-welcome.en.png" width="780" alt="Welcome screen: from a document / blank canvas / open an existing map / start from a template"/>
 </p>
 
 | Entry | When to use it |
@@ -174,7 +174,7 @@ The interface is **bilingual (Chinese / English)** — one click on `EN` / `中�
 - **Your own content never changes.** Node text, notes, links and the map names you typed stay exactly as written, however often you switch. Switching back to Chinese restores every label byte-for-byte — originals are kept on the DOM instead of reverse-looked-up, so an ambiguous word can never leak into the wrong panel.
 - Language is a **preference**: remembered locally, never written into the map data, and it never pushes an undo step.
 - On a still-untouched canvas the central topic follows the language too (“中心主题” ↔ “Central topic”).
-- Every screenshot in this file was taken with the UI **set to English** (`screenshots/*.en.png`); the Chinese README uses the Chinese ones, so the pictures always match the language you are reading.
+- Every screenshot in this file was taken with the UI **set to English** (`assets/screenshots/*.en.png`); the Chinese README uses the Chinese ones, so the pictures always match the language you are reading.
 
 ---
 
@@ -239,38 +239,34 @@ Office and XMind files are **hand-written OOXML / ZIP** (an internal store + CRC
 The search switches (`Aa` / whole word / regex) are not three matchers: one `findCompile()` turns "keyword + switches" into a single `{test, replace}` shared by search and replace, so they can't drift. An invalid regex degrades to literal matching and marks the input, instead of throwing.
 
 **How it is verified**
-jsdom loads the real page and runs end-to-end interaction tests — **65 suites, 4756 assertions** — then real Chrome headless covers what jsdom cannot: computed styles and true layout, real `PointerEvent` pinch zoom with anchor maths, real `elementFromPoint` hit testing (proving the mobile drawer isn't swallowed by the scrim), minimap canvas pixels, and genuinely filling localStorage to 5 MB to exercise quota recovery. Exports are unpacked and checked independently with Python `zipfile` and `python-pptx`.
+During development, jsdom loads the real page and runs end-to-end interaction tests — **65 suites, 4756 assertions** — then real Chrome headless covers what jsdom cannot: computed styles and true layout, real `PointerEvent` pinch zoom with anchor maths, real `elementFromPoint` hit testing (proving the mobile drawer isn't swallowed by the scrim), minimap canvas pixels, and genuinely filling localStorage to 5 MB to exercise quota recovery. Exports are unpacked and checked independently with Python `zipfile` and `python-pptx`.
 
-Every fix also gets a **counter-proof**: temporarily restore the old behaviour and confirm the same assertions **really turn red** — otherwise the test had no teeth (76 falsification scripts, each verifying the restored file with sha1), plus 50 real-Chrome probes for what jsdom cannot measure. One command: `python _test/runall.py`.
+Every fix also gets a **counter-proof**: temporarily restore the old behaviour and confirm the same assertions **really turn red** — otherwise the test had no teeth (76 falsification scripts, each verifying the restored file with sha1), plus 50 real-Chrome probes for what jsdom cannot measure. Those full suites are maintained in the upstream development workspace; this repository ships the zero-dependency structure checks in [`tests/structure.test.mjs`](tests/structure.test.mjs), run in CI.
 
 ---
 
 ## Project layout
 
 ```
-mind-map.html            ← everything lives in this one file (double-click to run)
-docs/USAGE.md            ← full user guide (English)
-docs/USAGE.zh-CN.md      ← full user guide (简体中文)
-docs/feature-map.en.svg  ← capability map (English)
-docs/feature-map.svg     ← capability map (中文)
-docs/移动端适配改造方案.md ← mobile roadmap and design notes (中文)
-docs/外框与概要-改造方案.md ← boundary & summary plan: cost, risks, phasing (中文)
-docs/外框原型.html       ← clickable boundary prototype (patched build, screen-only)
-docs/文字样式改造方案.md  ← text-styling assessment, prototypes, decision and P1-P3 delivery record (Chinese)
-docs/prototypes/         ← the four prototype figures for that plan (SVG)
-screenshots/             ← README images: *.png (Chinese UI) / *.en.png (English UI)
-CHANGELOG.md             ← release notes, newest first (English)
-CHANGELOG.zh-CN.md       ← release notes, newest first (中文)
-优化分析报告.md           ← per-version analysis, measurements and decision records (中文)
-_test/                   ← test sources: jsdom suites, Chrome probes, falsification scripts
-_test/_artifacts/        ← their output (snapshots, probe pages, exports, profiles) — git-ignored
-.gitignore               ← keeps local data and test output out of the repo
+mind-map/
+├─ src/mind-map.html          ← the whole app: HTML + CSS + JS, double-click to run
+├─ tests/structure.test.mjs   ← zero-dependency structure checks (run in CI)
+├─ docs/
+│  ├─ en/USAGE.md             ← full user guide (English)
+│  ├─ en/feature-map.svg      ← capability map (English)
+│  ├─ zh-CN/USAGE.md          ← full user guide (简体中文)
+│  ├─ zh-CN/feature-map.svg   ← capability map (中文)
+│  └─ prototypes/             ← design prototype figures (SVG)
+├─ assets/screenshots/        ← README images: *.png (Chinese UI) / *.en.png (English UI)
+├─ examples/Gateway.xmind     ← sample map
+├─ README.md / README.zh-CN.md
+├─ CHANGELOG.md / CHANGELOG.zh-CN.md
+└─ VERSION                    ← single source of truth for the version number
 ```
 
-Nothing in `_test/_artifacts/` is needed to run the tests: every snapshot, probe page and
-exported sample there is regenerated on the next run, so the folder can be deleted at any time.
+Run the checks with `node --test tests/*.test.mjs` from this directory.
 
-> **Text styling (shipped in v56-v58)**: node text, boundary titles, group-frame titles and relationship labels all support global / by-type / per-object styling, plus styling just a few selected characters. PNG / SVG / Word / PPT / JSON / standalone HTML keep the styles; plain-text formats show a visible downgrade hint. See `docs/文字样式改造方案.md` for the assessment, prototypes and per-phase verification. **The online release is still v48** — this round is not published.
+> **Text styling (shipped in v56-v58)**: node text, boundary titles, group-frame titles and relationship labels all support global / by-type / per-object styling, plus styling just a few selected characters. PNG / SVG / Word / PPT / JSON / standalone HTML keep the styles; plain-text formats show a visible downgrade hint. See the v56–v58 entries in `CHANGELOG.md` for the assessment and per-phase verification; prototype figures are under `docs/prototypes/`.
 
 ---
 
@@ -293,4 +289,4 @@ No — it is a local single-user tool. Collaboration means exporting `.html` or 
 
 ---
 
-**Full documentation: [docs/USAGE.md](docs/USAGE.md)** — every export format in detail, arrow flows, import preview ticking, workspace tabs, appearance combinations, all shortcuts, and more FAQ.
+**Full documentation: [docs/en/USAGE.md](docs/en/USAGE.md)** — every export format in detail, arrow flows, import preview ticking, workspace tabs, appearance combinations, all shortcuts, and more FAQ.

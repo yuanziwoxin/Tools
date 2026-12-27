@@ -6,7 +6,7 @@
 
 ![version](https://img.shields.io/badge/version-v0.1.0-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![size](https://img.shields.io/badge/size-~502KB-orange) ![license](https://img.shields.io/badge/license-MIT-green)
 
-- **文件**：`schedule-manager.html`（约 502 KB / 9000+ 行，不引用任何 CDN、字体、图标库）
+- **文件**：`dist/schedule-manager.html`（约 502 KB / 9000+ 行，不引用任何 CDN、字体、图标库）
 - **适用**：10 人左右小团队的日常排期、进度跟踪、阻塞链分析与周报导出
 - **推荐浏览器**：Chrome / Edge（Firefox / Safari 可用，个别功能自动降级，见「已知限制」）
 
@@ -14,7 +14,7 @@
 
 ## 🚀 快速开始
 
-1. 下载 `schedule-manager.html`（或 `git clone` 本仓库），**用系统浏览器直接双击打开**。
+1. 下载 `dist/schedule-manager.html`（或 `git clone` 本仓库），**用系统浏览器直接双击打开**。
 2. 首次打开会载入一套演示数据（成员「我」+ 9 位同事），可直接修改，或清空后录入自己的日程。
 3. 所有改动实时写入 `localStorage`；页面底部状态栏显示版本号、存储状态、日程总数与最近保存时间。
 
@@ -92,8 +92,19 @@
 分发产物是单文件，但源码按职责拆分在 `src/` 下。**改功能请改源码再构建，不要直接改产物**：
 
 ```bash
-node build.js           # 把 src/ 按 manifest 顺序拼接成 schedule-manager.html
-node build.js --check   # 只校验不写盘
+node scripts/build.mjs           # 把 src/ 按 MANIFEST 顺序拼接成 dist/schedule-manager.html
+node scripts/build.mjs --check   # 只校验 dist/ 与 src/ 是否一致，不写盘
+```
+
+```
+schedule-manager/
+├─ src/                         ← 32 个源码片段（HTML + JS），按 MANIFEST 顺序拼接
+├─ scripts/build.mjs            ← 构建脚本：src/ → dist/schedule-manager.html
+├─ dist/schedule-manager.html   ← 已提交的单文件产物，供直接下载
+├─ tests/build.test.mjs         ← 构建可复现性与结构检查（CI 运行）
+├─ README.md / README.zh-CN.md
+├─ CHANGELOG.md / CHANGELOG.zh-CN.md
+└─ VERSION                      ← 版本号唯一事实来源
 ```
 
 - 片段按顺序**纯拼接**，无需打包器 / 转译器；构建产物仍是零依赖、可双击打开的单文件。
@@ -110,11 +121,17 @@ node build.js --check   # 只校验不写盘
 | `72-backup.js` / `74-report.js` / `76-trash.js` / `77-chain.js` | 自动备份 / 周报月报 / 回收站 / 依赖链 |
 | `79-gantt.js` / `80-progress.js` / `85-events.js` / `95-boot.js` | 甘特图 / 行内进度 / 事件委托 / 启动 |
 
-完整清单见 `build.js` 的 `MANIFEST`。
+完整清单见 `scripts/build.mjs` 的 `MANIFEST`。
 
 ## ✅ 测试与质量
 
-功能改动以三层验证收口（当前规模）：
+本仓库提供 `tests/build.test.mjs`，校验 `dist/schedule-manager.html` 可由 `src/` 逐字节复现，并检查离线 / 单文件约束：
+
+```bash
+node --test tests/*.test.mjs
+```
+
+开发阶段每次改动还会额外完成以下验证（完整套件保留在开发工作区，不随本仓库分发）：
 
 1. **语法**：提取 `<script>` 后 `node --check`。
 2. **逻辑回归（jsdom）**：**1806 项断言**——启动、编辑保存、回收站、搜索、导入导出回环、提醒分级、重复日程例外、优先级、批量操作、快捷键与撤销、依赖连线、可访问性等。
@@ -161,4 +178,4 @@ node build.js --check   # 只校验不写盘
 
 ## 📄 许可证
 
-本项目基于 [MIT License](LICENSE) 开源。
+本项目基于 [MIT License](../LICENSE) 开源。

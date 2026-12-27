@@ -14,7 +14,7 @@ check:
 	node scripts/release.mjs check
 
 test:
-	node --test tests/*.test.mjs
+	node --test tests/*.test.mjs */tests/*.test.mjs
 
 notes:
 	@test -n "$(TAG)" || (echo "usage: make notes TAG=<tool>@v<semver>" && exit 1)

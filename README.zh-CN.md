@@ -2,17 +2,31 @@
 
 [English](README.md) | **简体中文**
 
-一组零依赖、离线可用的本地小工具，放在同一个仓库里。每个工具**独立维护、独立发版**：拥有自己的版本号、更新日志、Git tag 命名空间和 GitHub Release。
+一组零依赖、离线可用的本地小工具，放在同一个仓库里。每个工具都按**完整、独立的项目**管理：拥有标准项目目录、自己的版本号、更新日志、Git tag 命名空间和 GitHub Release。
 
 ## 工具一览
 
 | 工具 | 目录 | 版本 | 形态 | 入口文件 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| MindMap 思维导图 | [`mind-map/`](mind-map/) | 1.0.0 | 单文件 HTML | `mind-map/mind-map.html` | 本地思维导图：12 种导出格式、XMind / OPML 互转、边界 / 概要 / 关联线 |
-| JSON Toolkit | [`json-toolkit/`](json-toolkit/) | 0.1.0 | 单文件 HTML | `json-toolkit/json-toolkit.html` | JSON 格式化、校验、转换、查询、对比与脱敏 |
-| Schedule Manager | [`schedule-manager/`](schedule-manager/) | 0.1.0 | 单文件 HTML + 分片源码 | `schedule-manager/schedule-manager.html` | 个人 / 小团队日程排期、进度跟踪、依赖链分析与报表导出 |
+| MindMap 思维导图 | [`mind-map/`](mind-map/) | 1.0.0 | 单文件 HTML | `mind-map/src/mind-map.html` | 本地思维导图：12 种导出格式、XMind / OPML 互转、边界 / 概要 / 关联线 |
+| JSON Toolkit | [`json-toolkit/`](json-toolkit/) | 0.1.0 | 单文件 HTML | `json-toolkit/src/json-toolkit.html` | JSON 格式化、校验、转换、查询、对比与脱敏 |
+| Schedule Manager | [`schedule-manager/`](schedule-manager/) | 0.1.0 | 分片源码 → 单文件构建 | `schedule-manager/dist/schedule-manager.html` | 个人 / 小团队日程排期、进度跟踪、依赖链分析与报表导出 |
 
-每个工具的版本号以各自目录下的 `VERSION` 文件为唯一事实来源；详细用法、截图与更新日志见各工具目录（`README.md` 英文、`README.zh-CN.md` 中文）。
+每个工具目录都是一个自包含项目：
+
+```text
+<tool>/
+├─ src/              # 源代码（单文件工具为 src/<tool>.html）
+├─ tests/            # 自动化检查，由 CI 运行（Node.js 内置测试运行器）
+├─ docs/             # 使用手册、设计说明（适用时按 en/ 与 zh-CN/ 分列）
+├─ assets/           # 截图等媒体资源（适用时）
+├─ examples/         # 示例文件（适用时）
+├─ scripts/          # 工具专用构建脚本（schedule-manager）
+├─ dist/             # 已提交的构建产物（schedule-manager）
+├─ README.md / README.zh-CN.md
+├─ CHANGELOG.md / CHANGELOG.zh-CN.md
+└─ VERSION           # 该工具版本号的唯一事实来源
+```
 
 > 版本说明：`mind-map` 的语义化版本从 `1.0.0` 起算，`json-toolkit` 与 `schedule-manager` 从 `0.1.0` 起算；更早的轮次编号作为历史记录保留在各工具的更新日志中。
 
@@ -22,9 +36,11 @@
 git clone https://github.com/yuanziwoxin/Tools.git
 cd Tools
 
-# 不需要构建，也没有任何依赖：直接用浏览器打开对应工具的 HTML 文件
-# 例：打开 mind-map/mind-map.html
+# 无需安装任何依赖：直接用浏览器打开对应工具的入口文件
+# 例：打开 mind-map/src/mind-map.html
 ```
+
+`schedule-manager` 请修改 `src/` 下的源码后用 `node scripts/build.mjs` 重新构建（或用 `node scripts/build.mjs --check` 校验 `dist/` 是否最新）。
 
 ## 仓库结构
 
@@ -35,22 +51,27 @@ cd Tools
 │  ├─ en/                    英文文档（发版指南）
 │  └─ zh-CN/                 简体中文文档（发版指南）
 ├─ scripts/release.mjs       仓库工具：校验 / 发版 / 生成发布说明
-├─ tests/                    发布工具的单元测试
+├─ tests/                    仓库工具的单元测试
 ├─ mind-map/                 工具：思维导图（VERSION 1.0.0）
+│  ├─ src/mind-map.html      入口文件（单文件应用）
+│  ├─ tests/                 结构检查
+│  ├─ docs/en、docs/zh-CN    使用手册与能力全景图；docs/prototypes
+│  ├─ assets/screenshots/    界面截图
+│  ├─ examples/              示例 .xmind 导图
 │  ├─ README.md / README.zh-CN.md
-│  ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
-│  ├─ docs/                  使用说明与设计原型
-│  ├─ screenshots/           界面截图
-│  └─ mind-map.html          入口文件
+│  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ json-toolkit/             工具：JSON 工具箱（VERSION 0.1.0）
+│  ├─ src/json-toolkit.html  入口文件（单文件应用）
+│  ├─ tests/                 结构检查
 │  ├─ README.md / README.zh-CN.md
-│  ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
-│  └─ json-toolkit.html      入口文件
+│  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ schedule-manager/         工具：日程管理（VERSION 0.1.0）
-│  ├─ README.md / README.zh-CN.md
-│  ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
 │  ├─ src/                   分片源码
-│  └─ schedule-manager.html  入口文件
+│  ├─ scripts/build.mjs      构建脚本：src/ → dist/
+│  ├─ dist/schedule-manager.html  已提交的单文件产物
+│  ├─ tests/                 构建可复现性与结构检查
+│  ├─ README.md / README.zh-CN.md
+│  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ tmp/                      本地临时目录（已忽略，不入库）
 ├─ CHANGELOG.md              仓库级变更记录
 ├─ CONTRIBUTING.md           贡献指南

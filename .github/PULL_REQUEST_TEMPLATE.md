@@ -16,7 +16,7 @@
 ## Checklist
 
 - [ ] `node scripts/release.mjs check` passes
-- [ ] `node --test tests/*.test.mjs` passes (when touching `scripts/` or `tests/`)
+- [ ] `node --test tests/*.test.mjs */tests/*.test.mjs` passes
 - [ ] Docs updated in English and Chinese where user-facing behaviour changed
 - [ ] No `tmp/`, build output or editor files included
 - [ ] No `VERSION` bump or tag in this pull request (releases are cut by the maintainer)

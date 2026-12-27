@@ -15,10 +15,10 @@
 仓库规范化后的首个语义化版本发布。版本号从 **1.0.0** 重新起算；下方 `v72` … `v1` 为历史轮次编号，保留作记录（轮次号，不是 SemVer）。
 
 ### 新增
-- `mind-map/VERSION` 版本清单，以及中英文 README / CHANGELOG 入口；发布 tag 采用 `mind-map@vX.Y.Z`。
+- `mind-map/VERSION` 版本清单、`tests/structure.test.mjs`（零依赖结构检查，CI 运行），以及中英文 README / CHANGELOG 入口；发布 tag 采用 `mind-map@vX.Y.Z`。
 
 ### 变更
-- 仓库目录与入口文件统一为 `mind-map/` 与 `mind-map.html`，README、使用说明与界面提示同步更新为新文件名。
+- 仓库目录按标准项目结构组织：入口文件位于 `src/mind-map.html`，文档分列 `docs/en/` 与 `docs/zh-CN/`，截图位于 `assets/screenshots/`，示例导图位于 `examples/Gateway.xmind`；README、使用说明与界面提示同步更新为新路径。
 - 产品行为与 v72 轮次一致，本次发布不包含功能改动。
 
 ---
@@ -366,7 +366,7 @@ Markdown / OPML / XMind / Excel / 复制文本只有纯文字通道。现在导�
 
 ---
 
-> **第 63 轮评估记录（2026-11-07，已由 v56–v58 落地）**：字体样式改造先做了只读评估与三方案原型，推荐方案 B「纯文本投影 + 行内片段」，详见 [docs/文字样式改造方案.md](docs/文字样式改造方案.md)。同期建立首个 Git 基线提交 `0d8e87b`，把 v49–v55 与全部文档、配图、测试源码固化下来。
+> **第 63 轮评估记录（2026-11-07，已由 v56–v58 落地）**：字体样式改造先做了只读评估与三方案原型，推荐方案 B「纯文本投影 + 行内片段」，详见 [docs/prototypes/](docs/prototypes/)。同期建立首个 Git 基线提交 `0d8e87b`，把 v49–v55 与全部文档、配图、测试源码固化下来。
 
 ---
 

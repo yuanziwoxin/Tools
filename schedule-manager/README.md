@@ -6,7 +6,7 @@ A **zero-dependency, single-HTML-file** schedule manager for individuals and sma
 
 ![version](https://img.shields.io/badge/version-v0.1.0-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![size](https://img.shields.io/badge/size-~502KB-orange) ![license](https://img.shields.io/badge/license-MIT-green)
 
-- **File**: `schedule-manager.html` (~502 KB / 9,000+ lines; no CDN, no web fonts, no icon libraries)
+- **File**: `dist/schedule-manager.html` (~502 KB / 9,000+ lines; no CDN, no web fonts, no icon libraries)
 - **Best for**: day-to-day scheduling, progress tracking, blocker-chain analysis, and weekly reports for teams of ~10 people
 - **Recommended browsers**: Chrome / Edge (Firefox / Safari work with a few features gracefully degraded — see "Known Limitations")
 
@@ -14,7 +14,7 @@ A **zero-dependency, single-HTML-file** schedule manager for individuals and sma
 
 ## 🚀 Quick Start
 
-1. Download `schedule-manager.html` (or `git clone` this repo) and **open it directly in your browser**.
+1. Download `dist/schedule-manager.html` (or `git clone` this repo) and **open it directly in your browser**.
 2. On first launch, a set of demo data is loaded (one member "Me" plus 9 teammates). Edit it as you like, or clear it and add your own schedules.
 3. Every change is written to `localStorage` in real time. The status bar at the bottom shows the version, storage status, total tasks, and last save time.
 
@@ -92,8 +92,19 @@ A **zero-dependency, single-HTML-file** schedule manager for individuals and sma
 The distributed artifact is a single file, but the source is split by responsibility under `src/`. **Modify the source and rebuild — never edit the artifact directly:**
 
 ```bash
-node build.js           # concatenate src/ (in manifest order) into schedule-manager.html
-node build.js --check   # validate only, no write
+node scripts/build.mjs           # concatenate src/ (in MANIFEST order) into dist/schedule-manager.html
+node scripts/build.mjs --check   # verify dist/ matches src/, no write
+```
+
+```
+schedule-manager/
+├─ src/                         ← 32 source fragments (HTML + JS), concatenated in MANIFEST order
+├─ scripts/build.mjs            ← build script: src/ → dist/schedule-manager.html
+├─ dist/schedule-manager.html   ← committed single-file artifact for direct download
+├─ tests/build.test.mjs         ← build reproducibility and structure checks (run in CI)
+├─ README.md / README.zh-CN.md
+├─ CHANGELOG.md / CHANGELOG.zh-CN.md
+└─ VERSION                      ← single source of truth for the version number
 ```
 
 - Fragments are **purely concatenated** in order — no bundler or transpiler; the artifact stays a zero-dependency, double-clickable single file.
@@ -110,11 +121,17 @@ node build.js --check   # validate only, no write
 | `72-backup.js` / `74-report.js` / `76-trash.js` / `77-chain.js` | auto backup / reports / trash / dependency chains |
 | `79-gantt.js` / `80-progress.js` / `85-events.js` / `95-boot.js` | Gantt / inline progress / event delegation / bootstrap |
 
-See the `MANIFEST` in `build.js` for the complete list.
+See the `MANIFEST` in `scripts/build.mjs` for the complete list.
 
 ## ✅ Testing & Quality
 
-Every change is validated in three layers (current scale):
+This repository ships `tests/build.test.mjs`, which verifies that `dist/schedule-manager.html` is reproduced byte-for-byte from `src/` and checks the offline/single-file constraints:
+
+```bash
+node --test tests/*.test.mjs
+```
+
+During development every change was additionally validated in these layers (the full suites are maintained in the development workspace and are not shipped here):
 
 1. **Syntax**: `node --check` on the extracted `<script>`.
 2. **Logic regression (jsdom)**: **1,806 assertions** — boot, edit/save, trash/restore, search, import/export round-trips, reminder tiers, recurrence exceptions, priority, bulk actions, shortcuts & undo, dependency arrows, accessibility, and more.
@@ -161,4 +178,4 @@ Every change is validated in three layers (current scale):
 
 ## 📄 License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](../LICENSE).

@@ -16,10 +16,10 @@
 First Semantic Versioning release after the repository-wide standardization. Version numbering restarts at **1.0.0**; the earlier iteration rounds `v72` … `v1` below are kept as a historical record (round numbers, not SemVer).
 
 ### Added
-- `mind-map/VERSION` manifest and bilingual README / CHANGELOG entry points; releases are tagged `mind-map@vX.Y.Z`.
+- `mind-map/VERSION` manifest, `tests/structure.test.mjs` (zero-dependency structure checks run in CI), and bilingual README / CHANGELOG entry points; releases are tagged `mind-map@vX.Y.Z`.
 
 ### Changed
-- Repository directory and entry file unified to `mind-map/` and `mind-map.html`; README, usage guide and in-app hints updated to the new file name.
+- Repository layout follows the standard project structure: entry file at `src/mind-map.html`, docs under `docs/en/` and `docs/zh-CN/`, screenshots under `assets/screenshots/`, sample map at `examples/Gateway.xmind`; README, usage guide and in-app hints updated to the new paths.
 - Product behaviour is identical to round v72; this release contains no feature changes.
 
 ---
@@ -218,7 +218,7 @@ A 17th overlay, **Aa Text style**, adds four scopes: global → by type (node / 
 
 ---
 
-> **Round 63 assessment (2026-11-07, since implemented as v56-v58)**: a read-only assessment with three prototypes recommended Option B ("plain-text projection + inline runs"); see [docs/文字样式改造方案.md](docs/文字样式改造方案.md). The same round created the first Git baseline commit `0d8e87b` freezing v49-v55 plus docs, screenshots and test sources.
+> **Round 63 assessment (2026-11-07, since implemented as v56-v58)**: a read-only assessment with three prototypes recommended Option B ("plain-text projection + inline runs"); see [docs/prototypes/](docs/prototypes/). The same round created the first Git baseline commit `0d8e87b` freezing v49-v55 plus docs, screenshots and test sources.
 
 ---
 

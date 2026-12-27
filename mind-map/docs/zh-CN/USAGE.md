@@ -1,13 +1,13 @@
 # 思维导图工具 · MindMap · 使用手册
 
-**简体中文** ｜ [English](USAGE.md)
+**简体中文** ｜ [English](../en/USAGE.md)
 
 > 一个**单文件、零依赖**的本地思维导图工具：`mind-map.html`，双击用浏览器打开就能用。
 > 不安装、不联网、不上传，所有数据都留在你自己的电脑上。
-> 项目介绍与下载见 [README](../README.zh-CN.md)。
+> 项目介绍与下载见 [README](../../README.zh-CN.md)。
 
 <p align="center">
-  <img src="../screenshots/mindmap-hero.png" width="920" alt="思维导图工具主界面（左右布局）"/>
+  <img src="../../assets/screenshots/mindmap-hero.png" width="920" alt="思维导图工具主界面（左右布局）"/>
 </p>
 
 > **分享即工具**：把这个 HTML 文件发给任何人，对方双击打开，拿到的就是和你一模一样的完整工具 —— 能看、能改、能再导出。没有安装包、没有账号、没有服务器。
@@ -108,7 +108,7 @@
 | **从模板开始** | 不知道怎么搭结构？读书笔记 / 会议纪要 / 项目计划一键起手 |
 
 <p align="center">
-  <img src="../screenshots/mindmap-welcome.png" width="720" alt="首次打开的欢迎页：从文档生成 / 空白白板 / 打开已有导图 / 从模板开始"/>
+  <img src="../../assets/screenshots/mindmap-welcome.png" width="720" alt="首次打开的欢迎页：从文档生成 / 空白白板 / 打开已有导图 / 从模板开始"/>
 </p>
 
 推荐浏览器：Edge / Chrome / Firefox / Safari 的较新版本。
@@ -348,7 +348,7 @@
 **外框**是一个虚线框，用来告诉读者「这几条是一伙的」。它是挂在节点上的**装饰**，本身不是节点：加在哪条分支上，就包住那条分支和它**看得见**的后代。
 
 <p align="center">
-  <img src="../screenshots/mindmap-boundary.png" width="920" alt="两个外框：一个带标题「核心范围」，一个只留虚线边框"/>
+  <img src="../../assets/screenshots/mindmap-boundary.png" width="920" alt="两个外框：一个带标题「核心范围」，一个只留虚线边框"/>
 </p>
 
 | 要做什么 | 怎么做 |
@@ -392,7 +392,7 @@
 和外框的区别只有一句话：**外框框的是「一条分支的整棵子树」，概要总结的是「几个兄弟」**。
 
 <p align="center">
-  <img src="../screenshots/mindmap-summary.png" width="920" alt="括线把前两支括在一起，右侧的概要主题「共同要求」下还挂着两个子节点"/>
+  <img src="../../assets/screenshots/mindmap-summary.png" width="920" alt="括线把前两支括在一起，右侧的概要主题「共同要求」下还挂着两个子节点"/>
 </p>
 
 | 要做什么 | 怎么做 |
@@ -445,7 +445,7 @@
 **多选几个节点再加外框**解决的是「这几个节点是一组的，但它们不是一个爹」：按住 `Ctrl` 点出几个节点（可以分属不同分支、也可以只是同一层的几个兄弟），右键 → **添加外框**，它们外面就多了一圈虚线。**v65 起这与 3.10 的单节点外框是同一个功能点**：一个菜单、一个名字、一排颜色，只是范围由单选 / 多选自动决定。
 
 <p align="center">
-  <img src="../screenshots/mindmap-group.png" width="920" alt="外框：一圈虚线跨分支框住「12 种格式导出」与「项目计划与周报」，框内顶部写着外框标题「这俩是一组的」"/>
+  <img src="../../assets/screenshots/mindmap-group.png" width="920" alt="外框：一圈虚线跨分支框住「12 种格式导出」与「项目计划与周报」，框内顶部写着外框标题「这俩是一组的」"/>
 </p>
 
 三个框，一句话分清：
@@ -492,7 +492,7 @@
 它和层级无关，可以跨分支、跨层级，甚至一端是外框或概要。
 
 <p align="center">
-  <img src="../screenshots/mindmap-rlink.png" width="920" alt="联系：一条带说明的曲线从「核心功能」拉向「独特优势」，标签停在两张卡片之间的空白处"/>
+  <img src="../../assets/screenshots/mindmap-rlink.png" width="920" alt="联系：一条带说明的曲线从「核心功能」拉向「独特优势」，标签停在两张卡片之间的空白处"/>
 </p>
 
 | 要做什么 | 怎么做 |
@@ -552,7 +552,7 @@
 ### 3.14 节点配图（缩略图 + 悬停看原图）
 
 <p align="center">
-  <img src="../screenshots/mindmap-image.png" width="920" alt="节点图片：缩略图在文字上方；第三个节点只放图、没有文字"/>
+  <img src="../../assets/screenshots/mindmap-image.png" width="920" alt="节点图片：缩略图在文字上方；第三个节点只放图、没有文字"/>
 </p>
 
 一个节点可以带一张图。图**以小图显示**，想看原图有两条路：鼠标移上去、或者单击进大图。
@@ -770,7 +770,7 @@
 | **上下** | 中心主题在最上面，一层层往下铺，同一层的兄弟并排 | 汇报关系、组织架构、任务分解（WBS）、家谱 —— 要「从上往下读」的时候 |
 
 <p align="center">
-  <img src="../screenshots/mindmap-org.png" width="920" alt="上下布局（组织结构图）：中心主题在上，层级自上而下铺开，同一层兄弟并排"/>
+  <img src="../../assets/screenshots/mindmap-org.png" width="920" alt="上下布局（组织结构图）：中心主题在上，层级自上而下铺开，同一层兄弟并排"/>
 </p>
 
 几个说明：
@@ -883,7 +883,7 @@
 - **语言是偏好，不是数据**：记在本机（和主题、配色同一份设置），不进导图数据、不压撤销栈。换语言不会让 `Ctrl+Z` 凭空多出一步。
 - **全新用户**还没动过手时，中心主题也跟着换（`中心主题` ↔ `Central topic`）；一旦改过任何东西（撤销栈里有记录），节点文字就当用户内容，一个字都不动。
 - **英文下界面会宽一点**：右键菜单中文 311px、英文 348px（+12%），顶栏不横向溢出、按钮里的字也不会被裁 —— 这两条都有真 Chrome 的量测守着。
-- **手册配图用你说的那种语言**：本文与 [README.zh-CN.md](../README.zh-CN.md) 的图都是**中文界面**（`screenshots/*.png`）；英文版手册与 README 用的是英文界面那一套（`*.en.png`）。工具本身没差别，只是各语言文档指向各自那套图。
+- **手册配图用你说的那种语言**：本文与 [README.zh-CN.md](../../README.zh-CN.md) 的图都是**中文界面**（`screenshots/*.png`）；英文版手册与 README 用的是英文界面那一套（`*.en.png`）。工具本身没差别，只是各语言文档指向各自那套图。
 
 ---
 
@@ -894,7 +894,7 @@
 点顶部 **「导出 ▾」**。面板里的格式**按用途分成三组**（图片类 / Office 办公 / 数据与互通），每组内两个一列排开，找起来比一整列快。**前 9 个格式带数字快捷键**：面板开着时直接按 `1`~`9` 就导；`Esc` 关闭面板。上次用过的格式，下次打开面板会标一个「上次用到」角标。
 
 <p align="center">
-  <img src="../screenshots/mindmap-export.png" width="760" alt="导出面板：图片类 / Office 办公 / 数据与互通三组，共 12 种格式"/>
+  <img src="../../assets/screenshots/mindmap-export.png" width="760" alt="导出面板：图片类 / Office 办公 / 数据与互通三组，共 12 种格式"/>
 </p>
 
 - **只导出某个分支？** 勾上 **「仅导出选中分支」**，12 种格式就都只输出当前选中节点及其子树（注意：勾选后不会自动取消，导完记得取消）。
@@ -1230,4 +1230,4 @@ PPT 用的是矢量图形，不依赖字体渲染差异；如果对方没装中�
 
 ---
 
-**回到**：[README](../README.zh-CN.md) · [English version](USAGE.md)
+**回到**：[README](../../README.zh-CN.md) · [English version](../en/USAGE.md)

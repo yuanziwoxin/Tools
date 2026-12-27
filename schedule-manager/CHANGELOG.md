@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 First public release under the repository-wide Semantic Versioning scheme. The version number restarts at **0.1.0** (the previous working version was labelled `v2.52`; this release contains no functional change). Earlier iteration rounds (`v1.0`–`v2.52`) are summarised in the README's version history table.
 
 ### Added
-- Single-file, zero-dependency `schedule-manager.html` for individuals and small teams: personal / team dual entry, calendar drill-down, task scheduling and progress tracking, dependency and blocking chains, Gantt view, weekly / monthly reports, Markdown + Excel export, `.ics` export, JSON backup / restore and auto backup, recurring tasks, goals, desktop notifications, global search, trash, bulk actions, keyboard shortcuts and undo, print stylesheet and accessibility support.
-- Split source fragments under `src/` used to assemble the single HTML file.
+- Single-file, zero-dependency `dist/schedule-manager.html` for individuals and small teams: personal / team dual entry, calendar drill-down, task scheduling and progress tracking, dependency and blocking chains, Gantt view, weekly / monthly reports, Markdown + Excel export, `.ics` export, JSON backup / restore and auto backup, recurring tasks, goals, desktop notifications, global search, trash, bulk actions, keyboard shortcuts and undo, print stylesheet and accessibility support.
+- Split source fragments under `src/` with a zero-dependency build script `scripts/build.mjs` that concatenates them into `dist/schedule-manager.html`.
+- `tests/build.test.mjs` (build reproducibility and structure checks run in CI).
 - Bilingual README (`README.md`, `README.zh-CN.md`) and bilingual changelog.
+
+### Changed
+- Repository layout follows the standard project structure: source under `src/`, build script under `scripts/`, committed artifact under `dist/`.

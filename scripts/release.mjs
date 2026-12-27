@@ -220,11 +220,18 @@ function cmdCheck() {
     for (const doc of ['README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'CHANGELOG.zh-CN.md']) {
       if (!existsSync(join(dir, doc))) errors.push(`${tool}: missing ${doc}`);
     }
-    const html = readdirSync(dir).filter((name) => name.endsWith('.html') && statSync(join(dir, name)).isFile());
-    if (html.length === 0) errors.push(`${tool}: no entry HTML file at tool root`);
+    const srcDir = join(dir, 'src');
+    if (!existsSync(srcDir) || !statSync(srcDir).isDirectory()) errors.push(`${tool}: missing src/ directory`);
+    const testsDir = join(dir, 'tests');
+    const testFiles = existsSync(testsDir)
+      ? readdirSync(testsDir).filter((name) => name.endsWith('.test.mjs'))
+      : [];
+    if (testFiles.length === 0) errors.push(`${tool}: missing tests/*.test.mjs`);
+    const entry = [`src/${tool}.html`, `dist/${tool}.html`].find((rel) => existsSync(join(dir, rel)));
+    if (!entry) errors.push(`${tool}: missing entry file (expected src/${tool}.html or dist/${tool}.html)`);
     if (!rootReadme.includes(`\`${tool}/\``)) errors.push(`${tool}: not listed in root README.md tools table`);
     if (!rootReadmeZh.includes(`\`${tool}/\``)) errors.push(`${tool}: not listed in root README.zh-CN.md tools table`);
-    rows.push(`  ${tool.padEnd(20)} ${version.padEnd(10)} ${html.join(', ') || '-'}`);
+    rows.push(`  ${tool.padEnd(20)} ${version.padEnd(10)} ${(entry || '-').padEnd(32)} ${testFiles.length} test file(s)`);
   }
 
   if (errors.length > 0) {
@@ -232,7 +239,7 @@ function cmdCheck() {
     process.exit(1);
   }
   console.log('Repository check passed:');
-  console.log(`  ${'tool'.padEnd(20)} ${'version'.padEnd(10)} entry`);
+  console.log(`  ${'tool'.padEnd(20)} ${'version'.padEnd(10)} ${'entry'.padEnd(32)} tests`);
   for (const row of rows) console.log(row);
 }
 

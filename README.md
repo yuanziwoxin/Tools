@@ -2,17 +2,31 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A collection of zero-dependency, offline-ready tools kept in one repository. Every tool is maintained and released **independently**: it has its own version, changelog, Git tag namespace and GitHub Release.
+A collection of zero-dependency, offline-ready tools kept in one repository. Every tool is treated as a **complete, independent project**: it has its own standard project layout, version, changelog, Git tag namespace and GitHub Release.
 
 ## Tools
 
 | Tool | Directory | Version | Form | Entry file | Description |
 | --- | --- | --- | --- | --- | --- |
-| MindMap | [`mind-map/`](mind-map/) | 1.0.0 | Single-file HTML | `mind-map/mind-map.html` | Local mind mapping: 12 export formats, XMind / OPML interop, boundaries / summaries / relationships |
-| JSON Toolkit | [`json-toolkit/`](json-toolkit/) | 0.1.0 | Single-file HTML | `json-toolkit/json-toolkit.html` | Format, validate, convert, query, diff and redact JSON |
-| Schedule Manager | [`schedule-manager/`](schedule-manager/) | 0.1.0 | Single-file HTML + split source | `schedule-manager/schedule-manager.html` | Personal / small-team scheduling, progress tracking, dependency chains and reports |
+| MindMap | [`mind-map/`](mind-map/) | 1.0.0 | Single-file HTML | `mind-map/src/mind-map.html` | Local mind mapping: 12 export formats, XMind / OPML interop, boundaries / summaries / relationships |
+| JSON Toolkit | [`json-toolkit/`](json-toolkit/) | 0.1.0 | Single-file HTML | `json-toolkit/src/json-toolkit.html` | Format, validate, convert, query, diff and redact JSON |
+| Schedule Manager | [`schedule-manager/`](schedule-manager/) | 0.1.0 | Split source → single-file build | `schedule-manager/dist/schedule-manager.html` | Personal / small-team scheduling, progress tracking, dependency chains and reports |
 
-Each tool's version lives in its own `VERSION` file, the single source of truth for that tool. Usage guides, screenshots and changelogs live inside each tool directory (`README.md` for English, `README.zh-CN.md` for Chinese).
+Each tool directory is a self-contained project:
+
+```text
+<tool>/
+├─ src/              # source code (single-file tools: src/<tool>.html)
+├─ tests/            # automated checks run in CI (Node.js built-in test runner)
+├─ docs/             # usage guides, design notes (en/ + zh-CN/ where applicable)
+├─ assets/           # screenshots and other media (where applicable)
+├─ examples/         # sample files (where applicable)
+├─ scripts/          # tool-specific build scripts (schedule-manager)
+├─ dist/             # committed build artifact (schedule-manager)
+├─ README.md / README.zh-CN.md
+├─ CHANGELOG.md / CHANGELOG.zh-CN.md
+└─ VERSION           # single source of truth for the tool's version
+```
 
 > Version note: `mind-map` starts its Semantic Versioning history at `1.0.0`; `json-toolkit` and `schedule-manager` start at `0.1.0`. Earlier iteration numbers are kept in each tool's changelog as history.
 
@@ -22,9 +36,11 @@ Each tool's version lives in its own `VERSION` file, the single source of truth 
 git clone https://github.com/yuanziwoxin/Tools.git
 cd Tools
 
-# No build step and no dependencies: open the tool's HTML file in a browser.
-# Example: open mind-map/mind-map.html
+# No install step is needed: open the tool's entry file in a browser.
+# Example: open mind-map/src/mind-map.html
 ```
+
+For `schedule-manager`, edit fragments in `src/` and rebuild with `node scripts/build.mjs` (or `node scripts/build.mjs --check` to verify `dist/` is up to date).
 
 ## Repository layout
 
@@ -35,22 +51,27 @@ cd Tools
 │  ├─ en/                    English documentation (releasing guide)
 │  └─ zh-CN/                 Simplified Chinese documentation
 ├─ scripts/release.mjs       Repo tooling: check / verify / notes / release
-├─ tests/                    Unit tests for the release tooling
+├─ tests/                    Unit tests for the repository tooling
 ├─ mind-map/                 Tool: MindMap (VERSION 1.0.0)
+│  ├─ src/mind-map.html      Entry file (single-file app)
+│  ├─ tests/                 Structure checks
+│  ├─ docs/en, docs/zh-CN    Usage guides and feature maps; docs/prototypes
+│  ├─ assets/screenshots/    UI screenshots
+│  ├─ examples/              Sample .xmind map
 │  ├─ README.md / README.zh-CN.md
-│  ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
-│  ├─ docs/                  Usage guide and design prototypes
-│  ├─ screenshots/           UI screenshots
-│  └─ mind-map.html          Entry file
+│  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ json-toolkit/             Tool: JSON Toolkit (VERSION 0.1.0)
+│  ├─ src/json-toolkit.html  Entry file (single-file app)
+│  ├─ tests/                 Structure checks
 │  ├─ README.md / README.zh-CN.md
-│  ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
-│  └─ json-toolkit.html      Entry file
+│  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ schedule-manager/         Tool: Schedule Manager (VERSION 0.1.0)
-│  ├─ README.md / README.zh-CN.md
-│  ├─ CHANGELOG.md / CHANGELOG.zh-CN.md
 │  ├─ src/                   Split source fragments
-│  └─ schedule-manager.html  Entry file
+│  ├─ scripts/build.mjs      Build script: src/ → dist/
+│  ├─ dist/schedule-manager.html  Committed single-file artifact
+│  ├─ tests/                 Build reproducibility and structure checks
+│  ├─ README.md / README.zh-CN.md
+│  └─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ tmp/                      Local scratch area (git-ignored, never committed)
 ├─ CHANGELOG.md              Repository-level changelog
 ├─ CONTRIBUTING.md           How to contribute
